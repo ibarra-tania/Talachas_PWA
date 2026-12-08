@@ -1,0 +1,59 @@
+{
+  "url": "http://localhost:8080",
+  "fecha": "2026-12-08T18:16:54.241Z",
+  "version_esperada": "v1.0.0",
+  "aprobados": 6,
+  "total": 7,
+  "latencia_portada_ms": 213,
+  "resultados": [
+    {
+      "nombre": "Página principal responde",
+      "ok": true,
+      "critico": true,
+      "ms": 213,
+      "detalle": "HTTP 200, 5370 bytes"
+    },
+    {
+      "nombre": "Versión publicada",
+      "ok": true,
+      "critico": true,
+      "ms": 14,
+      "detalle": "v1.0.0 (commit local, 2026-12-08T18:16:34.684Z)"
+    },
+    {
+      "nombre": "Manifest instalable",
+      "ok": true,
+      "critico": true,
+      "ms": 8,
+      "detalle": "Talachas, 5 íconos, standalone"
+    },
+    {
+      "nombre": "Service Worker versionado",
+      "ok": true,
+      "critico": true,
+      "ms": 10,
+      "detalle": "BUILD_ID=f972bce593c8"
+    },
+    {
+      "nombre": "Ruta profunda de la SPA (/m/<slug>)",
+      "ok": true,
+      "critico": true,
+      "ms": 14,
+      "detalle": "devuelve la App Shell"
+    },
+    {
+      "nombre": "Backend: Auth de Supabase",
+      "ok": true,
+      "critico": true,
+      "ms": 694,
+      "detalle": "HTTP 200"
+    },
+    {
+      "nombre": "Backend: vista pública del directorio",
+      "ok": false,
+      "critico": true,
+      "ms": 325,
+      "detalle": "HTTP 404 (¿faltan las migraciones?)"
+    }
+  ]
+}

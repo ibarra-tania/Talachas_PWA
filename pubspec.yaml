@@ -1,0 +1,79 @@
+name: talachas
+description: >-
+  Talachas â€“ Pasaporte digital de oficios. App nativa (Android/iOS) y PWA
+  (Flutter Web) sobre una sola base de cÃ³digo Dart y Supabase.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Arquitectura y estado
+  flutter_bloc: ^9.1.1
+  bloc_concurrency: ^0.3.0
+  equatable: ^2.0.7
+  get_it: ^8.0.3
+  go_router: ^14.8.1
+
+  # Nube
+  supabase_flutter: ^2.9.1
+  flutter_secure_storage: ^10.0.0 # 10.x: implementación web compatible con wasm
+  sentry_flutter: ^9.0.0
+
+  # Offline-first (mÃ³vil: SQLite Â· web: IndexedDB vÃ­a Hive CE)
+  sqflite: ^2.4.2
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  hive_ce: ^2.11.1
+  hive_ce_flutter: ^2.3.1
+  connectivity_plus: ^6.1.4
+  http: ^1.4.0
+  workmanager: ^0.6.0
+  uuid: ^4.5.1
+
+  # Hardware
+  camera: ^0.11.1
+  geolocator: ^14.0.1
+  local_auth: ^2.3.0
+  # Privacidad: detección de rostros en el dispositivo (sin red) para difuminarlos
+  google_mlkit_face_detection: ^0.13.1
+
+  # Evidencia y QR
+  image: ^4.5.4
+  crypto: ^3.0.6
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.0.1
+  url_launcher: ^6.3.1
+  # Tipografía: Big Shoulders Display (rótulo) + Atkinson Hyperlegible (lectura)
+  google_fonts: ^6.2.1
+
+  # DTO
+  freezed_annotation: ^3.0.0
+  json_annotation: ^4.12.0
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  build_runner: ^2.4.15
+  freezed: ^3.0.6
+  json_serializable: ^6.9.5
+  mocktail: ^1.0.4
+  bloc_test: ^10.0.0
+  sqflite_common_ffi: ^2.3.5
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

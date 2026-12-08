@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "name": "Talachas – Maestros con trabajos verificados",
+  "short_name": "Talachas",
+  "description": "Directorio de maestros de oficio con trabajos comprobados: fotos selladas en obra, confirmación del cliente por QR y avales entre maestros. Contacto por WhatsApp o cotización sin crear cuenta.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#EEF0EB",
+  "theme_color": "#EEF0EB",
+  "categories": ["business", "productivity", "lifestyle"],
+  "prefer_related_applications": false,
+  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "handle_links": "preferred",
+  "icons": [
+    { "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "icons/screenshot-narrow.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "Busca un maestro completando una frase" },
+    { "src": "icons/screenshot-wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Búsqueda de maestros por oficio y colonia en escritorio" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buscar maestro",
+      "short_name": "Buscar",
+      "description": "Directorio por oficio y colonia",
+      "url": "/?source=shortcut",
+      "icons": [{ "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Confirmar un trabajo",
+      "short_name": "Confirmar",
+      "description": "Escanea el QR del maestro",
+      "url": "/confirmar?source=shortcut",
+      "icons": [{ "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

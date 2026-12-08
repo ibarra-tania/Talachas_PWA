@@ -1,0 +1,30 @@
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 120
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - build/**
+    - web/**
+    - android/**
+    - ios/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    invalid_annotation_target: ignore   # @JsonKey dentro de factories de freezed
+    missing_required_param: error
+    missing_return: error
+
+linter:
+  rules:
+    public_member_api_docs: true        # Dartdoc obligatorio en la API pública
+    always_declare_return_types: true
+    avoid_print: true
+    prefer_final_locals: true
+    prefer_const_constructors: true
+    unawaited_futures: true

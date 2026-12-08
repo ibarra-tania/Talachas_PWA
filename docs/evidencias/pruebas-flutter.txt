@@ -1,0 +1,244 @@
+﻿
+00:00 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:01 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:02 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:03 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:04 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:05 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:06 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:07 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:08 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:09 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:10 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:11 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:12 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:13 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:14 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:15 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:16 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:17 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:18 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:19 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:20 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:21 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:22 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:23 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:24 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:25 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:26 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:27 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:28 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:29 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:30 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:31 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:32 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:33 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:34 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:35 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:36 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:37 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:38 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:39 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:40 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:41 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:42 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:43 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:44 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:45 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:46 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:47 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:48 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:49 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:50 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:51 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:52 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:53 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:54 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:55 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:56 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:57 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:58 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+00:59 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:00 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:01 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:02 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:03 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:04 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:05 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:06 +0: loading C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart                                                                                                         
+01:06 +0: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sin sesión guardada no pide biometría                             
+01:06 +1: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sin sesión guardada no pide biometría                             
+01:06 +2: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sin sesión guardada no pide biometría                             
+01:06 +3: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sin sesión guardada no pide biometría                             
+01:06 +4: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sin sesión guardada no pide biometría                             
+01:06 +5: C:/Users/tass1/Downloads/Talachas/talachas/test/core/nucleo_test.dart: mapearError auth expirada → AuthFailure                                                                               
+01:06 +6: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sesión vigente: Supabase la recupera sin pedir huella             
+01:06 +7: C:/Users/tass1/Downloads/Talachas/talachas/test/core/nucleo_test.dart: Result map conserva el fallo                                                                                          
+01:06 +8: C:/Users/tass1/Downloads/Talachas/talachas/test/core/nucleo_test.dart: Result map conserva el fallo                                                                                          
+01:06 +8: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) sesión expirada: los tokens quedan retenidos hasta la huella      
+01:06 +9: C:/Users/tass1/Downloads/Talachas/talachas/test/core/nucleo_test.dart: ClaseTamano (diseño adaptativo) móvil, tableta y escritorio                                                           
+01:06 +10: C:/Users/tass1/Downloads/Talachas/talachas/test/core/nucleo_test.dart: ClaseTamano (diseño adaptativo) móvil, tableta y escritorio                                                          
+01:06 +10: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) bloquear() vuelve a exigir biometría                             
+01:06 +11: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) bloquear() vuelve a exigir biometría                             
+01:06 +11: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) un JSON ilegible se trata como expirado (falla cerrado)          
+01:06 +12: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) un JSON ilegible se trata como expirado (falla cerrado)          
+01:06 +12: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) persistir y borrar escriben en el almacén seguro                 
+01:06 +13: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) persistir y borrar escriben en el almacén seguro                 
+01:07 +13: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) persistir y borrar escriben en el almacén seguro                 
+01:08 +13: C:/Users/tass1/Downloads/Talachas/talachas/test/core/boveda_sesion_test.dart: BovedaSesion (biometría ↔ Keystore/Keychain) persistir y borrar escriben en el almacén seguro                 
+01:08 +13: loading C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart                                                                                        
+01:08 +13: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmacionQr codifica la URL pública del contrato /confirmar/<token>                        
+01:08 +14: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmacionQr codifica la URL pública del contrato /confirmar/<token>                        
+01:08 +14: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmacionQr vigencia de 48 h y caducidad                                                   
+01:08 +15: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmacionQr vigencia de 48 h y caducidad                                                   
+01:08 +15: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmacionQr mapea todos los estados del backend                                            
+01:08 +16: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmacionQr mapea todos los estados del backend                                            
+01:08 +16: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio un token malformado no llega a la red                                       
+01:08 +17: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio un token malformado no llega a la red                                       
+01:08 +17: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio normaliza el token (espacios y mayúsculas) antes de enviarlo                
+01:08 +18: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio normaliza el token (espacios y mayúsculas) antes de enviarlo                
+01:08 +18: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio el OTP debe tener 6 dígitos                                                 
+01:08 +19: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio el OTP debe tener 6 dígitos                                                 
+01:08 +19: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio acepta OTP con espacio visual ("482 913")                                   
+01:08 +20: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicio acepta OTP con espacio visual ("482 913")                                   
+01:08 +20: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: GenerarQrConfirmacion y PublicarResena rechaza ids que no son UUID                            
+01:08 +21: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: GenerarQrConfirmacion y PublicarResena rechaza ids que no son UUID                            
+01:08 +21: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: GenerarQrConfirmacion y PublicarResena la reseña exige 1–5 estrellas                          
+01:08 +22: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: GenerarQrConfirmacion y PublicarResena la reseña exige 1–5 estrellas                          
+01:08 +22: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: QrConfirmacionCubit muestra el QR y celebra la confirmación en tiempo real                    
+01:08 +23: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: QrConfirmacionCubit muestra el QR y celebra la confirmación en tiempo real                    
+01:08 +23: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: QrConfirmacionCubit si el trabajo aún no está en la nube muestra el error                     
+01:08 +24: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: QrConfirmacionCubit si el trabajo aún no está en la nube muestra el error                     
+01:08 +24: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicioCubit confirma y luego permite reseñar el mismo trabajo                      
+01:08 +25: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicioCubit confirma y luego permite reseñar el mismo trabajo                      
+01:08 +25: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicioCubit un QR ya usado por otro no habilita la reseña                          
+01:08 +26: C:/Users/tass1/Downloads/Talachas/talachas/test/features/confirmacion/confirmacion_test.dart: ConfirmarServicioCubit un QR ya usado por otro no habilita la reseña                          
+01:08 +26: loading C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart                                                                                     
+01:08 +26: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ZonasPrivadas escala la caja de ML Kit a la imagen preparada y añade 25 % de margen        
+01:08 +27: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ZonasPrivadas escala la caja de ML Kit a la imagen preparada y añade 25 % de margen        
+01:08 +27: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ZonasPrivadas recorta al borde de la imagen y descarta cajas vacías                        
+01:08 +28: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ZonasPrivadas recorta al borde de la imagen y descarta cajas vacías                        
+01:08 +28: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ZonasPrivadas el desenfoque crece con el tamaño del rostro (mínimo 8)                      
+01:08 +29: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ZonasPrivadas el desenfoque crece con el tamaño del rostro (mínimo 8)                      
+01:08 +29: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ... (respaldo y referencia) borra el detalle dentro de la zona y no toca el resto          
+01:09 +29: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/difuminado_rostros_test.dart: ... (respaldo y referencia) borra el detalle dentro de la zona y no toca el resto          
+01:09 +30: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +31: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +32: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +33: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +34: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +35: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +36: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +37: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +38: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +39: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +40: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +41: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +42: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +43: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +44: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +45: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:09 +46: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:10 +46: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:10 +47: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:11 +47: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:12 +47: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:13 +47: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:14 +47: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +47: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +48: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +49: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +50: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +51: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +52: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +53: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +54: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +55: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) (setUpAll)                                                   
+01:15 +55: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) comprime por debajo de 500 KB incluso en el peor caso        
+01:15 +56: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: (setUpAll)                                                                              
+01:15 +57: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: (setUpAll)                                                                              
+01:15 +58: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: (setUpAll)                                                                              
+01:15 +59: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: (setUpAll)                                                                              
+01:15 +59: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: ProcesadorEvidencia (HU-03) rechaza bytes que no son imagen                              
+01:15 +60: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: guarda trabajo + fotos + elemento de cola de forma atómica                              
+01:15 +61: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: guarda trabajo + fotos + elemento de cola de forma atómica                              
+01:16 +61: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: guarda trabajo + fotos + elemento de cola de forma atómica                              
+01:16 +62: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: guarda trabajo + fotos + elemento de cola de forma atómica                              
+01:16 +63: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: dHash (HU-10, fotos reutilizadas) fotos distintas quedan lejos                           
+01:16 +64: C:/Users/tass1/Downloads/Talachas/talachas/test/features/evidencia/procesador_evidencia_test.dart: dHash (HU-10, fotos reutilizadas) fotos distintas quedan lejos                           
+01:16 +65: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: el arrendamiento impide que dos procesos tomen el mismo elemento                        
+01:16 +66: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: el arrendamiento impide que dos procesos tomen el mismo elemento                        
+01:16 +67: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: el arrendamiento impide que dos procesos tomen el mismo elemento                        
+01:16 +67: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: un fallo respeta el backoff y suma el intento                                           
+01:16 +68: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: un fallo respeta el backoff y suma el intento                                           
+01:16 +68: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: completar vacía la cola y marca sincronizado; las fotos subidas se recuerdan            
+01:16 +69: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: completar vacía la cola y marca sincronizado; las fotos subidas se recuerdan            
+01:16 +69: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: agotar intentos deja el trabajo fallido y "reintentar" lo reactiva                      
+01:16 +70: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: (setUpAll)                                                                           
+01:16 +71: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: (setUpAll)                                                                           
+01:16 +71: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/local_database_service_test.dart: (tearDownAll)                                                                           
+01:16 +71: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: ... (HU-03/HU-04) guarda un trabajo válido en el repositorio offline                 
+01:16 +72: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: ... (HU-03/HU-04) guarda un trabajo válido en el repositorio offline                 
+01:16 +72: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: título demasiado corto                
+01:16 +73: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: título demasiado corto                
+01:16 +73: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: sin fotos                             
+01:16 +74: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: sin fotos                             
+01:16 +74: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: más de 9 fotos                        
+01:16 +75: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: más de 9 fotos                        
+01:16 +75: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: sin foto de "después"                 
+01:16 +76: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: sin foto de "después"                 
+01:16 +76: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: foto de otro trabajo                  
+01:16 +77: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: foto de otro trabajo                  
+01:16 +77: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: foto mayor a 500 KB                   
+01:16 +78: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: foto mayor a 500 KB                   
+01:16 +78: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: GPS impreciso                         
+01:16 +79: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) rechaza: GPS impreciso                         
+01:16 +79: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) acepta exactamente 500 KB (límite inclusivo)   
+01:16 +80: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) acepta exactamente 500 KB (límite inclusivo)   
+01:16 +80: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) propaga el fallo del almacenamiento local      
+01:16 +81: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: RegistrarTrabajoOffline (HU-03/HU-04) propaga el fallo del almacenamiento local      
+01:16 +81: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: (tearDownAll)                                                                        
+01:17 +81: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/registrar_trabajo_offline_test.dart: (tearDownAll)                                                                        
+01:17 +81: loading C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart                                                                                               
+01:17 +81: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc si la red ya estaba en línea antes de iniciar, no se queda en "sin conexión"                
+01:17 +82: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc si la red ya estaba en línea antes de iniciar, no se queda en "sin conexión"                
+01:17 +82: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc al recuperar la señal sincroniza de inmediato (HU-04: < 30 s)                               
+01:17 +83: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc al recuperar la señal sincroniza de inmediato (HU-04: < 30 s)                               
+01:17 +83: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc sin conexión nunca intenta sincronizar                                                      
+01:17 +84: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc sin conexión nunca intenta sincronizar                                                      
+01:17 +84: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc reporta fallos parciales con la fase conErrores                                             
+01:17 +85: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc reporta fallos parciales con la fase conErrores                                             
+01:17 +85: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc una excepción inesperada no tumba el bloc                                                   
+01:17 +86: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc una excepción inesperada no tumba el bloc                                                   
+01:18 +86: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc una excepción inesperada no tumba el bloc                                                   
+01:19 +86: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_bloc_test.dart: SyncBloc una excepción inesperada no tumba el bloc                                                   
+01:19 +86: loading C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_queue_repository_impl_test.dart                                                                              
+01:19 +86: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_queue_repository_impl_test.dart: (setUpAll)                                                                          
+01:19 +86: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: (setUpAll)                                                                             
+01:19 +86: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/sync_queue_repository_impl_test.dart: SyncQueueRepositoryImpl (HU-04) sin sesión no reclama nada y reporta los pendientes 
+01:19 +87: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +88: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +89: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +90: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +91: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +92: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +93: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +94: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +95: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos usa el archivo local si sigue en el teléfono (sin pedir firmas)           
+01:19 +95: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos si el JPEG ya se borró tras sincronizar, firma la ruta del bucket         
+01:19 +96: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos si el JPEG ya se borró tras sincronizar, firma la ruta del bucket         
+01:19 +96: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos reutiliza las URL firmadas (una sola petición para dos lecturas)          
+01:19 +97: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos reutiliza las URL firmadas (una sola petición para dos lecturas)          
+01:19 +97: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos sin señal la foto queda "no disponible" en vez de romper la pantalla      
+01:19 +98: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: fuentesFotos sin señal la foto queda "no disponible" en vez de romper la pantalla      
+01:19 +98: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: refrescarEstados cuando el cliente confirma, el trabajo local pasa a verificado        
+01:19 +99: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: refrescarEstados cuando el cliente confirma, el trabajo local pasa a verificado        
+01:19 +99: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: refrescarEstados no consulta trabajos que aún no se suben                              
+01:19 +100: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: refrescarEstados no consulta trabajos que aún no se suben                             
+01:19 +100: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: refrescarEstados sin red conserva lo último conocido y reporta el fallo               
+01:19 +101: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: refrescarEstados sin red conserva lo último conocido y reporta el fallo               
+01:19 +101: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: (tearDownAll)                                                                         
+01:20 +101: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: (tearDownAll)                                                                         
+01:21 +101: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: (tearDownAll)                                                                         
+01:22 +101: C:/Users/tass1/Downloads/Talachas/talachas/test/features/trabajos/trabajo_repository_impl_test.dart: (tearDownAll)                                                                         
+01:22 +101: All tests passed!                                                                                                                                                                          

@@ -1,0 +1,9 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        options:
+          field_rename: snake      # Dart camelCase ⇄ PostgreSQL snake_case
+          explicit_to_json: true
+          include_if_null: false
+          checked: true            # errores de deserialización con ruta del campo

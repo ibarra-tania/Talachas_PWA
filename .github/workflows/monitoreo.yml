@@ -1,0 +1,35 @@
+# =============================================================================
+# Talachas · Monitoreo sintético de producción
+#
+# Cada 30 minutos ejecuta las mismas pruebas de humo del despliegue contra la
+# URL pública. El historial de ejecuciones da los indicadores de operación:
+#   * Disponibilidad = ejecuciones exitosas / ejecuciones totales (objetivo 99.5 %).
+#   * Latencia de la portada (ms), guardada en verificacion.json de cada ejecución.
+# Si falla, GitHub notifica por correo a quien mantiene el repositorio.
+# =============================================================================
+name: Monitoreo
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  disponibilidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas de humo contra producción
+        run: node tool/verificar_despliegue.mjs
+        env:
+          URL_APP: ${{ vars.PUBLIC_BASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      - name: Guardar medición
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitoreo-${{ github.run_id }}
+          path: verificacion.json
+          retention-days: 30

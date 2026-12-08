@@ -1,0 +1,155 @@
+# =============================================================================
+# Talachas · Liberación y despliegue de la PWA (Opción A del trabajo final)
+#
+#   versión (tag vX.Y.Z) → pruebas → artefacto → despliegue → verificación
+#                                                          └→ reversión automática
+#
+# Se dispara al publicar una etiqueta de versión:
+#   git tag v1.0.0 && git push origin v1.0.0
+# o a mano desde la pestaña Actions (workflow_dispatch).
+# =============================================================================
+name: Liberación PWA
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión a liberar (por ejemplo v1.0.1)"
+        required: true
+
+permissions:
+  contents: write   # crear el Release con el artefacto
+
+concurrency:
+  group: liberacion-pwa
+  cancel-in-progress: false   # nunca cortar un despliegue a la mitad
+
+env:
+  FLUTTER_VERSION: "3.47.8"
+  VERSION: ${{ github.event.inputs.version || github.ref_name }}
+
+jobs:
+  # 1 ─────────────────────────────────────────────────────────────────────────
+  pruebas:
+    name: 1. Pruebas y análisis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "${{ env.FLUTTER_VERSION }}", channel: stable, cache: true }
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - name: Análisis estático (falla con errores o advertencias)
+        run: flutter analyze --no-fatal-infos --fatal-warnings
+      - name: Pruebas unitarias, de estado y de SQLite real
+        run: flutter test --coverage --reporter expanded
+      - uses: actions/upload-artifact@v4
+        with: { name: "cobertura-${{ env.VERSION }}", path: coverage/lcov.info }
+
+  # 2 ─────────────────────────────────────────────────────────────────────────
+  artefacto:
+    name: 2. Generar artefacto versionado
+    runs-on: ubuntu-latest
+    needs: pruebas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "${{ env.FLUTTER_VERSION }}", channel: stable, cache: true }
+      - run: flutter pub get && dart run build_runner build --delete-conflicting-outputs
+      - name: Compilar PWA (wasm + respaldo JS)
+        run: |
+          flutter build web --release --wasm --no-web-resources-cdn \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }} \
+            --dart-define=VAPID_PUBLIC_KEY=${{ vars.VAPID_PUBLIC_KEY }} \
+            --dart-define=SENTRY_DSN=${{ secrets.SENTRY_DSN }} \
+            --dart-define=APP_ENV=prod
+      - name: Versionar Service Worker y escribir version.json
+        run: node tool/stamp_sw.mjs build/web
+        env: { SUPABASE_URL: "${{ secrets.SUPABASE_URL }}" }
+      - name: Empaquetar artefacto inmutable
+        run: cd build/web && zip -qr ../../talachas-pwa-${VERSION}.zip . && cd ../.. && ls -lh talachas-pwa-${VERSION}.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: "pwa-${{ env.VERSION }}", path: build/web }
+      - name: Publicar Release con el artefacto
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.VERSION }}
+          name: Talachas PWA ${{ env.VERSION }}
+          files: talachas-pwa-${{ env.VERSION }}.zip
+          generate_release_notes: true
+
+  # 3 ─────────────────────────────────────────────────────────────────────────
+  despliegue:
+    name: 3. Desplegar en Vercel (producción)
+    runs-on: ubuntu-latest
+    needs: artefacto
+    environment:
+      name: produccion
+      url: ${{ vars.PUBLIC_BASE_URL }}
+    outputs:
+      version_anterior: ${{ steps.anterior.outputs.version }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recordar la versión que estaba en producción (para revertir)
+        id: anterior
+        run: |
+          v=$(curl -fsS "${{ vars.PUBLIC_BASE_URL }}/version.json" | node -pe 'JSON.parse(require("fs").readFileSync(0)).version' || echo "")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Versión previa en producción: ${v:-ninguna}"
+      - uses: actions/download-artifact@v4
+        with: { name: "pwa-${{ env.VERSION }}", path: deploy/public }
+      - name: Desplegar
+        run: npx --yes vercel@39 deploy deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+
+  # 4 ─────────────────────────────────────────────────────────────────────────
+  verificacion:
+    name: 4. Verificar la versión publicada
+    runs-on: ubuntu-latest
+    needs: despliegue
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar a que el CDN propague
+        run: sleep 20
+      - name: Pruebas de humo contra producción
+        run: node tool/verificar_despliegue.mjs
+        env:
+          URL_APP: ${{ vars.PUBLIC_BASE_URL }}
+          VERSION_ESPERADA: ${{ env.VERSION }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "verificacion-${{ env.VERSION }}", path: verificacion.json }
+
+  # 5 ─────────────────────────────────────────────────────────────────────────
+  reversion:
+    name: 5. Revertir a la versión anterior
+    runs-on: ubuntu-latest
+    needs: [despliegue, verificacion]
+    if: failure() && needs.despliegue.outputs.version_anterior != ''
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      ANTERIOR: ${{ needs.despliegue.outputs.version_anterior }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar el artefacto inmutable de la versión anterior
+        run: |
+          gh release download "$ANTERIOR" --pattern "talachas-pwa-*.zip" --dir .
+          mkdir -p deploy/public && unzip -q talachas-pwa-*.zip -d deploy/public
+      - name: Volver a desplegarlo
+        run: npx --yes vercel@39 deploy deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Confirmar que el servicio volvió
+        run: node tool/verificar_despliegue.mjs
+        env:
+          URL_APP: ${{ vars.PUBLIC_BASE_URL }}
+          VERSION_ESPERADA: ${{ env.ANTERIOR }}

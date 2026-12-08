@@ -1,0 +1,33 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+coverage/
+*.g.dart
+*.freezed.dart
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Secretos
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+android/key.properties
+android/app/*.jks
+ios/Runner/GoogleService-Info.plist
+
+# Supabase local
+supabase/.branches
+supabase/.temp
+supabase/seed/masivo.sql
+
+# Vercel
+deploy/public/
+.vercel/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store

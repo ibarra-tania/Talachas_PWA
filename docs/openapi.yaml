@@ -1,0 +1,323 @@
+openapi: 3.1.0
+info:
+  title: Talachas · API de sincronización y validación QR
+  version: 1.0.0
+  description: |
+    Contratos que consumen la app nativa (Flutter) y la PWA (Flutter Web).
+    Todo pasa por Supabase: PostgREST (`/rest/v1`), Storage (`/storage/v1`) y
+    Edge Functions (`/functions/v1`). **Cada petición se evalúa con RLS** según
+    el JWT del llamante; la llave `apikey` (anon) es pública.
+
+    Garantías de la sincronización offline:
+    - Los `id` de trabajos y fotos los genera el dispositivo (UUID v4).
+    - Las escrituras usan `Prefer: resolution=ignore-duplicates` → reintentar nunca duplica.
+    - Orden por trabajo: subir fotos a Storage → upsert trabajo → upsert filas de fotos.
+
+    Canales Realtime (WSS `/realtime/v1`):
+    - `postgres_changes` UPDATE en `public.confirmaciones_qr` filtrado por `trabajo_id` (lado maestro, RLS).
+    - `broadcast` en el tópico `perfil:<slug>`, evento `trabajo_verificado` (lado público).
+servers:
+  - url: https://{proyecto}.supabase.co
+    variables:
+      proyecto: { default: tu-proyecto }
+security:
+  - apikey: []
+    bearer: []
+
+paths:
+  /storage/v1/object/evidencias/{trabajadorId}/{trabajoId}/{fotoId}.jpg:
+    post:
+      tags: [Sincronización]
+      summary: Subir (o reemplazar) la foto de evidencia
+      description: Ruta determinista; con `x-upsert` el reintento sobrescribe el mismo objeto. Límite del bucket 512 000 bytes, solo `image/jpeg`.
+      parameters:
+        - { name: trabajadorId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: trabajoId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: fotoId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: x-upsert, in: header, schema: { type: string, enum: ["true"] } }
+      requestBody:
+        required: true
+        content:
+          image/jpeg:
+            schema: { type: string, format: binary, maxLength: 512000 }
+      responses:
+        "200": { description: Subida }
+        "403": { description: Carpeta ajena o sin consentimiento vigente (RLS de Storage) }
+        "413": { description: Supera 500 KB }
+
+  /rest/v1/trabajos:
+    post:
+      tags: [Sincronización]
+      summary: Registrar trabajo (idempotente)
+      parameters:
+        - name: Prefer
+          in: header
+          required: true
+          schema: { type: string, example: "resolution=ignore-duplicates,return=minimal" }
+        - { name: on_conflict, in: query, required: true, schema: { type: string, enum: [id] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TrabajoInsert" }
+      responses:
+        "201": { description: Creado o ya existía (sin duplicado) }
+        "400": { description: "HORA_CAPTURA_INVALIDA (más de 30 días o en el futuro)" }
+        "403": { description: "RLS: no es trabajador, sin consentimiento vigente o trabajador_id ≠ auth.uid()" }
+
+  /rest/v1/fotos_trabajo:
+    post:
+      tags: [Sincronización]
+      summary: Registrar filas de fotos (idempotente)
+      description: El servidor sella `sellada_en` con su hora y marca `estado_revision = marcada` si el dHash dista ≤ 6 bits de una foto de otro trabajo.
+      parameters:
+        - { name: Prefer, in: header, required: true, schema: { type: string, example: "resolution=ignore-duplicates" } }
+        - { name: on_conflict, in: query, required: true, schema: { type: string, enum: [id] } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              maxItems: 9
+              items: { $ref: "#/components/schemas/FotoInsert" }
+      responses:
+        "201": { description: Creadas o ya existían }
+        "403": { description: "TRABAJO_AJENO o ruta de Storage fuera de la carpeta propia" }
+
+  /rest/v1/rpc/generar_qr_confirmacion:
+    post:
+      tags: [Confirmación QR]
+      summary: Generar (o rotar) QR + OTP de un trabajo propio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [p_trabajo_id]
+              properties: { p_trabajo_id: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Se devuelve en claro UNA sola vez; la BD guarda solo hashes.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CodigoConfirmacion" }
+        "403": { description: TRABAJO_NO_CONFIRMABLE (ajeno, inexistente o ya verificado) }
+
+  /functions/v1/confirmar-servicio:
+    post:
+      tags: [Confirmación QR]
+      summary: Confirmar un trabajo (cliente autenticado, no anónimo)
+      description: |
+        Idempotente para el mismo cliente (`ya_confirmado`), por lo que el Service
+        Worker puede reintentarlo con Background Sync sin riesgo.
+      security: [{ bearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - { $ref: "#/components/schemas/ConfirmarConToken" }
+                - { $ref: "#/components/schemas/ConfirmarConOtp" }
+      responses:
+        "200": { description: confirmado | ya_confirmado, content: { application/json: { schema: { $ref: "#/components/schemas/ResultadoConfirmacion" } } } }
+        "400": { description: ENTRADA_INVALIDA }
+        "401": { description: AUTH_REQUERIDA }
+        "403": { description: propio (el maestro no puede confirmarse) }
+        "404": { description: invalido }
+        "409": { description: usado (otro cliente ya confirmó) }
+        "410": { description: expirado (> 48 h) }
+        "429": { description: bloqueado (≥ 5 intentos de OTP) }
+
+  /rest/v1/resenas:
+    post:
+      tags: [Confirmación QR]
+      summary: Reseñar un trabajo confirmado por el propio cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [trabajo_id, calificacion]
+              properties:
+                trabajo_id: { type: string, format: uuid }
+                calificacion: { type: integer, minimum: 1, maximum: 5 }
+                comentario: { type: string, maxLength: 1000 }
+      responses:
+        "201": { description: Publicada }
+        "403": { description: "resena_con_confirmacion: sin confirmación propia" }
+        "409": { description: Ya existe una reseña para ese trabajo }
+
+  /rest/v1/perfil_publico_view:
+    get:
+      tags: [Perfil público]
+      summary: Perfil público por slug (anon)
+      description: Servido con Stale-While-Revalidate por el Service Worker. Nunca contiene teléfono, domicilio ni coordenadas.
+      parameters:
+        - { name: slug, in: query, required: true, schema: { type: string, example: "eq.m-1a2b3c4d5e6f" } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/PerfilPublico" } }
+
+  /rest/v1/rpc/buscar_maestros:
+    post:
+      tags: [Perfil público]
+      summary: Buscar por oficio y colonia (HU-09)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                p_oficio: { type: [string, "null"], enum: [albanil, plomero, electricista, herrero, pintor, carpintero, yesero, soldador, otro, null] }
+                p_colonia: { type: [string, "null"] }
+                p_limite: { type: integer, maximum: 50, default: 20 }
+                p_offset: { type: integer, default: 0 }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/PerfilPublico" } } } } }
+
+  /rest/v1/consentimientos:
+    post:
+      tags: [Privacidad]
+      summary: Registrar decisión de consentimiento (append-only)
+      description: El servidor fuerza `usuario_id = auth.uid()` y `aceptado_at = now()`; solo se acepta la versión vigente del aviso.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Consentimiento" }
+      responses:
+        "201": { description: Registrado }
+        "403": { description: Versión no vigente }
+
+  /functions/v1/eliminar-cuenta:
+    post:
+      tags: [Privacidad]
+      summary: Eliminación total de la cuenta (HU-12, ARCO)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [confirmacion], properties: { confirmacion: { const: ELIMINAR } } }
+      responses:
+        "200": { description: "{eliminado: true, eliminado_en}" }
+        "503": { description: PURGA_INCOMPLETA (reintentar) }
+
+components:
+  securitySchemes:
+    apikey: { type: apiKey, in: header, name: apikey, description: Llave pública anon }
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+
+  schemas:
+    TrabajoInsert:
+      type: object
+      additionalProperties: false
+      required: [id, trabajador_id, titulo, oficio, latitud, longitud, precision_m, capturado_en]
+      properties:
+        id: { type: string, format: uuid, description: Generado en el dispositivo }
+        trabajador_id: { type: string, format: uuid, description: Debe ser auth.uid() }
+        titulo: { type: string, minLength: 3, maxLength: 120 }
+        descripcion: { type: string, maxLength: 1000 }
+        oficio: { type: string }
+        colonia: { type: string, maxLength: 80 }
+        municipio: { type: string, maxLength: 80 }
+        latitud: { type: number, minimum: -90, maximum: 90 }
+        longitud: { type: number, minimum: -180, maximum: 180 }
+        precision_m: { type: number, minimum: 0 }
+        capturado_en: { type: string, format: date-time, description: Hora del dispositivo (UTC) }
+
+    FotoInsert:
+      type: object
+      additionalProperties: false
+      required: [id, trabajo_id, trabajador_id, etapa, storage_path, sha256, phash_hex, tamano_bytes, latitud, longitud, precision_m, capturada_en]
+      properties:
+        id: { type: string, format: uuid }
+        trabajo_id: { type: string, format: uuid }
+        trabajador_id: { type: string, format: uuid }
+        etapa: { type: string, enum: [antes, durante, despues] }
+        storage_path: { type: string, pattern: "^[0-9a-f-]{36}/[0-9a-f-]{36}/[0-9a-f-]{36}\\.jpg$" }
+        sha256: { type: string, pattern: "^[0-9a-f]{64}$" }
+        phash_hex: { type: string, pattern: "^[0-9a-f]{16}$" }
+        tamano_bytes: { type: integer, minimum: 1, maximum: 512000 }
+        latitud: { type: number }
+        longitud: { type: number }
+        precision_m: { type: number }
+        capturada_en: { type: string, format: date-time }
+
+    CodigoConfirmacion:
+      type: object
+      properties:
+        token: { type: string, pattern: "^[0-9a-f]{32}$", description: "128 bits. QR = {PUBLIC_BASE_URL}/confirmar/{token}" }
+        otp: { type: string, pattern: "^\\d{6}$" }
+        expira_en: { type: string, format: date-time, description: now() + 48 h }
+
+    ConfirmarConToken:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties: { token: { type: string, pattern: "^[0-9a-f]{32}$" } }
+
+    ConfirmarConOtp:
+      type: object
+      additionalProperties: false
+      required: [slug, otp]
+      properties:
+        slug: { type: string, pattern: "^[a-z0-9-]{3,60}$" }
+        otp: { type: string, pattern: "^\\d{6}$" }
+
+    ResultadoConfirmacion:
+      type: object
+      properties:
+        estado: { type: string, enum: [confirmado, ya_confirmado, invalido, propio, usado, expirado, bloqueado] }
+        trabajo_id: { type: [string, "null"], format: uuid }
+
+    Consentimiento:
+      type: object
+      required: [aviso_version_id, publicar_fotos, mostrar_colonia, contacto_empresas, plataforma]
+      properties:
+        aviso_version_id: { type: string, format: uuid }
+        publicar_fotos: { type: boolean }
+        mostrar_colonia: { type: boolean }
+        contacto_empresas: { type: boolean }
+        plataforma: { type: string, enum: [android, ios, web] }
+
+    PerfilPublico:
+      type: object
+      description: Sin teléfono, domicilio ni coordenadas (no existen en la vista).
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        nombre_publico: { type: string }
+        oficio: { type: [string, "null"] }
+        colonia: { type: [string, "null"], description: Null si no hay consentimiento mostrar_colonia }
+        municipio: { type: [string, "null"] }
+        foto_path: { type: [string, "null"] }
+        bio: { type: [string, "null"] }
+        reputacion: { type: number, minimum: 1, maximum: 5, description: Promedio bayesiano }
+        num_resenas: { type: integer }
+        trabajos_verificados: { type: integer }
+        num_avales: { type: integer }
+        insignia_avalado: { type: boolean }
+        verificado: { type: boolean }
+        acepta_contacto_empresas: { type: boolean }
+        miembro_desde: { type: string, format: date-time }
+
+    ElementoColaLocal:
+      description: Contrato de la tabla SQLite `sync_queue` del dispositivo (no viaja por la red).
+      type: object
+      properties:
+        id: { type: integer }
+        entidad: { type: string, enum: [trabajo] }
+        entidad_id: { type: string, format: uuid }
+        intentos: { type: integer, maximum: 10 }
+        ultimo_error: { type: string }
+        proximo_intento: { type: integer, description: epoch ms; backoff 5 s·2^n con jitter, tope 30 min }
+        arrendado_hasta: { type: [integer, "null"], description: lease de 2 min entre isolates }

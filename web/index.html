@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <!--
+    $FLUTTER_BASE_HREF lo reemplaza `flutter build web --base-href`.
+
+    App Shell
+    ---------
+    Replica la portada del directorio —la frase "Busco un … en …"— y se pinta
+    en el primer frame, antes de que Flutter descargue nada:
+      * LCP lo marca el <h1> del shell: Flutter dibuja en <canvas>, que no es
+        candidato a LCP. Resultado: LCP < 1 s incluso en 4G lento.
+      * CLS ≈ 0: misma geometría y puntos de quiebre (600 px) que en Flutter.
+      * Solo CSS crítico en línea; ningún <script> en línea (CSP estricta).
+      * Sin fuentes web: el shell usa una condensada del sistema para no
+        retrasar el primer pintado; Flutter carga sus fuentes después.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Talachas · Maestros con trabajos confirmados por sus clientes</title>
+  <meta name="description" content="Busca plomeros, electricistas, albañiles y más por colonia. Solo cuentan los trabajos que el cliente confirmó. Escríbele al maestro o pide cotización sin crear cuenta.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#EEF0EB">
+  <meta name="color-scheme" content="light">
+
+  <!-- Vista previa para WhatsApp/Facebook (los perfiles /m/<slug> la sobreescriben vía /api/og) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Talachas">
+  <meta property="og:title" content="Talachas · Maestros con trabajos confirmados">
+  <meta property="og:description" content="Busco un plomero en mi colonia: solo cuentan los trabajos que el cliente confirmó.">
+  <meta property="og:image" content="/icons/Icon-512.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Talachas">
+
+  <!-- Conexiones tempranas: backend, fuentes de Flutter y arranque del motor -->
+  <link rel="preconnect" href="https://SUPABASE_PROJECT_REF.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="flutter_bootstrap.js" as="script" fetchpriority="high">
+
+  <style>
+    :root { --cemento:#EEF0EB; --papel:#FFFFFF; --borde:#C6CBC3; --grafito:#1D2228; --plomo:#56606A; --anil:#2141B5; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--cemento); color:var(--grafito);
+                 font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    #shell { position:fixed; inset:0; overflow:hidden; transition:opacity .2s ease; }
+    #shell.oculto { opacity:0; pointer-events:none; }
+    .contenedor { max-width:1160px; margin:0 auto; padding:16px 20px 0; }
+    .marca { font:800 28px/1 "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; }
+    h1 { margin:24px 0 0; max-width:900px; font:800 31px/1.1 "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; }
+    h1 span { color:var(--anil); border-bottom:2px solid var(--grafito); }
+    p  { margin:20px 0 0; max-width:560px; color:var(--plomo); font-size:17px; line-height:1.5; }
+    .boton { width:200px; height:52px; margin-top:20px; border-radius:4px; background:var(--anil); }
+
+    /* Lista en móvil, rejilla real en tableta/escritorio (igual que SliverAdaptativo) */
+    .rejilla { display:grid; grid-template-columns:1fr; gap:12px; margin-top:28px; }
+    .ficha { height:104px; border-radius:12px; border:1px solid var(--borde); background:var(--papel); }
+
+    @media (min-width:600px) {
+      h1 { margin-top:56px; font-size:49px; }
+      .rejilla { grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); margin-top:40px; }
+      .ficha { height:250px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #shell { transition:none } }
+  </style>
+</head>
+<body>
+  <!-- App Shell estático: se retira en el primer frame de Flutter (js/arranque.js) -->
+  <div id="shell" aria-busy="true">
+    <main class="contenedor">
+      <div class="marca">Talachas</div>
+      <h1>Busco un <span>maestro</span> en <span>mi colonia</span></h1>
+      <p>Aquí solo cuentan los trabajos que el cliente confirmó con un código de un solo uso. Escríbele al maestro o pídele cotización sin crear cuenta.</p>
+      <div class="boton" aria-hidden="true"></div>
+      <div class="rejilla" role="status" aria-label="Cargando maestros">
+        <div class="ficha"></div><div class="ficha"></div><div class="ficha"></div>
+        <div class="ficha"></div><div class="ficha"></div><div class="ficha"></div>
+      </div>
+    </main>
+  </div>
+
+  <noscript>
+    <p style="padding:20px">Talachas necesita JavaScript. Los perfiles de maestros también se pueden abrir desde WhatsApp.</p>
+  </noscript>
+
+  <script src="js/idb.js" defer></script>
+  <script src="js/outbox.js" defer></script>
+  <script src="js/arranque.js" defer></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
