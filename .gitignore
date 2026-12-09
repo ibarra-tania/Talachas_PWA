@@ -31,3 +31,6 @@ deploy/public/
 .vscode/
 *.iml
 .DS_Store
+
+# Salida de tool/verificar_despliegue.mjs (la evidencia se copia a docs/evidencias)
+verificacion.json

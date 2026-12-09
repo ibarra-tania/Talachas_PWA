@@ -8,7 +8,7 @@
  *     (incluye main.dart.js / main.dart.wasm / main.dart.mjs según el build).
  *  3. Sustituye el placeholder de preconnect por el host real de Supabase.
  *
- * Uso: SUPABASE_URL=https://xyz.supabase.co node tool/stamp_sw.mjs [build/web]
+ * Uso: node tool/stamp_sw.mjs [build/web]   (SUPABASE_URL de la variable de entorno o de .env)
  */
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -48,7 +48,9 @@ sw = sw.replace('"__BUILD_ID__"', JSON.stringify(buildId));
 sw = sw.replace(/\/\* __PRECACHE__ \*\/ \[[\s\S]*?\];/, `${JSON.stringify(precache)};`);
 writeFileSync(swPath, sw);
 
-const supabase = process.env.SUPABASE_URL;
+// En CI llega por variable de entorno; en local se toma de .env (solo esta clave, valor público).
+const supabase = process.env.SUPABASE_URL
+  || (existsSync(".env") ? readFileSync(".env", "utf8").match(/^SUPABASE_URL=(\S+)/m)?.[1] : undefined);
 const indexPath = join(dir, "index.html");
 if (supabase) {
   const host = new URL(supabase).origin;

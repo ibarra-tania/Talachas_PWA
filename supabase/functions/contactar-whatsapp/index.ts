@@ -17,7 +17,7 @@ import { json, preflight } from "../_shared/http.ts";
 import { clienteAdmin } from "../_shared/clientes.ts";
 import { dentroDeLimite, maestroPorSlug } from "../_shared/limites.ts";
 
-const SITIO = Deno.env.get("PUBLIC_BASE_URL") ?? "https://talachas.vercel.app";
+const SITIO = Deno.env.get("PUBLIC_BASE_URL") ?? "https://talachas-drab.vercel.app";
 
 Deno.serve(async (req) => {
   const pre = preflight(req);

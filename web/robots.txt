@@ -4,4 +4,4 @@ Disallow: /confirmar
 Disallow: /login
 Disallow: /api/
 
-Sitemap: https://talachas.vercel.app/sitemap.xml
+Sitemap: https://talachas-drab.vercel.app/sitemap.xml

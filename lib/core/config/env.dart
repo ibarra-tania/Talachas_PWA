@@ -16,7 +16,7 @@ abstract final class Env {
   /// Origen público de la PWA; base de los enlaces de perfil y de QR.
   static const String publicBaseUrl = String.fromEnvironment(
     'PUBLIC_BASE_URL',
-    defaultValue: 'https://talachas.vercel.app',
+    defaultValue: 'https://talachas-drab.vercel.app',
   );
 
   /// DSN de Sentry (vacío = telemetría desactivada).

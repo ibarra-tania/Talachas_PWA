@@ -2,7 +2,7 @@
 /**
  * Verificación posterior al despliegue de la PWA (smoke test).
  *
- *   URL_APP=https://talachas.vercel.app VERSION_ESPERADA=v1.0.0 \
+ *   URL_APP=https://talachas-drab.vercel.app VERSION_ESPERADA=v1.0.0 \
  *   SUPABASE_URL=… SUPABASE_ANON_KEY=… node tool/verificar_despliegue.mjs
  *
  * Comprueba lo mínimo para decir "la versión publicada funciona":
