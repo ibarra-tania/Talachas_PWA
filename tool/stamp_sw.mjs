@@ -41,9 +41,11 @@ function listar(base, sub = "") {
 const precache = ["./", ...SHELL_CANDIDATOS.filter((f) => existsSync(join(dir, f)))];
 const hash = createHash("sha256");
 for (const f of precache.slice(1)) hash.update(readFileSync(join(dir, f)));
-const buildId = hash.digest("hex").slice(0, 12);
-
 let sw = readFileSync(swPath, "utf8");
+// Idempotente: si el sw.js ya fue sellado, conserva su BUILD_ID (index.html cambia al sellar
+// y el hash daría otro valor, dejando version.json y sw.js desalineados).
+const yaSellado = sw.match(/BUILD_ID = "([0-9a-f]{12})"/)?.[1];
+const buildId = yaSellado ?? hash.digest("hex").slice(0, 12);
 sw = sw.replace('"__BUILD_ID__"', JSON.stringify(buildId));
 sw = sw.replace(/\/\* __PRECACHE__ \*\/ \[[\s\S]*?\];/, `${JSON.stringify(precache)};`);
 writeFileSync(swPath, sw);

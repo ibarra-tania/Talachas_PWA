@@ -1,65 +1,65 @@
 {
   "url": "https://talachas-drab.vercel.app",
-  "fecha": "2026-12-09T12:24:46.166Z",
+  "fecha": "2026-12-09T12:38:03.999Z",
   "version_esperada": "v1.0.0",
   "aprobados": 8,
   "total": 8,
-  "latencia_portada_ms": 419,
+  "latencia_portada_ms": 442,
   "resultados": [
     {
       "nombre": "Página principal responde",
       "ok": true,
       "critico": true,
-      "ms": 419,
+      "ms": 442,
       "detalle": "HTTP 200, 5370 bytes"
     },
     {
       "nombre": "Versión publicada",
       "ok": true,
       "critico": true,
-      "ms": 238,
-      "detalle": "v1.0.0 (commit 19b4b19, 2026-12-08T22:54:54.830Z)"
+      "ms": 181,
+      "detalle": "v1.0.0 (commit 2be54e2, 2026-12-09T12:37:40.470Z)"
     },
     {
       "nombre": "Manifest instalable",
       "ok": true,
       "critico": true,
-      "ms": 381,
+      "ms": 346,
       "detalle": "Talachas, 5 íconos, standalone"
     },
     {
       "nombre": "Service Worker versionado",
       "ok": true,
       "critico": true,
-      "ms": 193,
-      "detalle": "BUILD_ID=b2846fb71e56"
+      "ms": 192,
+      "detalle": "BUILD_ID=e0aa06d0fabb"
     },
     {
       "nombre": "Ruta profunda de la SPA (/m/<slug>)",
       "ok": true,
       "critico": true,
-      "ms": 84,
+      "ms": 213,
       "detalle": "devuelve la App Shell"
     },
     {
       "nombre": "Cabeceras de seguridad",
       "ok": true,
       "critico": false,
-      "ms": 82,
+      "ms": 94,
       "detalle": "HSTS, CSP y nosniff presentes"
     },
     {
       "nombre": "Backend: Auth de Supabase",
       "ok": true,
       "critico": true,
-      "ms": 359,
+      "ms": 523,
       "detalle": "HTTP 200"
     },
     {
       "nombre": "Backend: vista pública del directorio",
       "ok": true,
       "critico": true,
-      "ms": 620,
+      "ms": 430,
       "detalle": "HTTP 200, esquema publicado"
     }
   ]
