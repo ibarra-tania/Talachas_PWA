@@ -118,7 +118,7 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
                           showCheckmark: false,
                           labelStyle: TextStyle(
                             fontWeight: FontWeight.w800,
-                            color: _filtro == f ? AppColors.sobrePrimario : AppColors.tinta,
+                            color: _filtro == f ? context.colores.sobrePrimario : context.colores.tinta,
                           ),
                           onSelected: (_) => setState(() => _filtro = f),
                         ),
@@ -137,7 +137,7 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
                             Center(
                               child: Text(
                                 'No hay trabajos en "${_filtro.etiqueta}".',
-                                style: const TextStyle(color: AppColors.tintaSuave),
+                                style: TextStyle(color: context.colores.tintaSuave),
                               ),
                             ),
                           ],
@@ -173,10 +173,10 @@ class _SinTrabajos extends StatelessWidget {
               const SizedBox(height: 24),
               Text('Registra tu primer trabajo', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Toma fotos del antes, durante y después. Funciona aunque no tengas señal.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.tintaSuave),
+                style: TextStyle(color: context.colores.tintaSuave),
               ),
               const SizedBox(height: 20),
               FilledButton.icon(

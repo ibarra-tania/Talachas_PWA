@@ -32,7 +32,7 @@ class TarjetaTrabajo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = trabajo;
-    final e = EstadoVisual.de(t);
+    final e = EstadoVisual.de(t, context.colores);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -62,16 +62,16 @@ class TarjetaTrabajo extends StatelessWidget {
                         Text(
                           '${oficios[t.oficio] ?? t.oficio}, '
                           '${DateFormat.MMMd('es_MX').add_Hm().format(t.sello.capturadoEn.toLocal())}',
-                          style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13),
+                          style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
                         ),
                         const SizedBox(height: 8),
                         Row(
                           children: [
                             PastillaEstado(texto: e.etiqueta, color: e.color, icono: e.icono, compacta: true),
                             const Spacer(),
-                            const Icon(Icons.photo_library_outlined, size: 15, color: AppColors.tintaSuave),
+                            Icon(Icons.photo_library_outlined, size: 15, color: context.colores.tintaSuave),
                             const SizedBox(width: 4),
-                            Text('${t.fotos.length}', style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13)),
+                            Text('${t.fotos.length}', style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
                           ],
                         ),
                       ],
@@ -82,7 +82,7 @@ class TarjetaTrabajo extends StatelessWidget {
                   if (t.estado == EstadoTrabajo.verificado)
                     Sello(tamano: 60, semilla: t.id)
                   else
-                    const Icon(Icons.chevron_right_rounded, color: AppColors.tintaSuave),
+                    Icon(Icons.chevron_right_rounded, color: context.colores.tintaSuave),
                 ],
               ),
             ),
@@ -94,7 +94,7 @@ class TarjetaTrabajo extends StatelessWidget {
                     child: Container(
                       height: 3,
                       margin: EdgeInsets.only(right: i < 3 ? 2 : 0),
-                      color: i < e.completadas ? e.color : AppColors.borde.withValues(alpha: 0.5),
+                      color: i < e.completadas ? e.color : context.colores.borde.withValues(alpha: 0.5),
                     ),
                   ),
               ],
@@ -140,9 +140,9 @@ class _MiniaturaState extends State<_Miniatura> {
   Widget build(BuildContext context) {
     final f = widget.foto;
     if (f == null) {
-      return const ColoredBox(
-        color: AppColors.superficieAlta,
-        child: Icon(Icons.image_not_supported_outlined, color: AppColors.tintaSuave),
+      return ColoredBox(
+        color: context.colores.superficieAlta,
+        child: Icon(Icons.image_not_supported_outlined, color: context.colores.tintaSuave),
       );
     }
     return FutureBuilder(

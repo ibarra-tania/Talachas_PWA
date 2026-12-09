@@ -25,6 +25,10 @@ abstract final class Env {
   /// Llave pública VAPID para suscribirse a Web Push.
   static const String vapidPublicKey = String.fromEnvironment('VAPID_PUBLIC_KEY');
 
+  /// Enlace directo al instalador de Android (APK firmado, p. ej. un asset de
+  /// GitHub Releases). Vacío = la web solo ofrece instalar la PWA.
+  static const String apkUrl = String.fromEnvironment('APK_URL');
+
   /// `dev`, `staging` o `prod`.
   static const String appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
 

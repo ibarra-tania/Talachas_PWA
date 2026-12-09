@@ -42,12 +42,12 @@ class _SinFoto extends StatelessWidget {
   const _SinFoto();
 
   @override
-  Widget build(BuildContext context) => const ColoredBox(
-        color: AppColors.superficieAlta,
+  Widget build(BuildContext context) => ColoredBox(
+        color: context.colores.superficieAlta,
         child: Center(
           child: Tooltip(
             message: 'Foto en la nube: se ve cuando haya señal',
-            child: Icon(Icons.cloud_off_rounded, color: AppColors.tintaSuave),
+            child: Icon(Icons.cloud_off_rounded, color: context.colores.tintaSuave),
           ),
         ),
       );

@@ -6,14 +6,15 @@
 
     App Shell
     ---------
-    Replica la portada del directorio —la frase "Busco un … en …"— y se pinta
-    en el primer frame, antes de que Flutter descargue nada:
+    Replica el hero de la portada (encabezado, titular, buscador en frase) y se
+    pinta en el primer frame, antes de que Flutter descargue nada:
       * LCP lo marca el <h1> del shell: Flutter dibuja en <canvas>, que no es
         candidato a LCP. Resultado: LCP < 1 s incluso en 4G lento.
-      * CLS ≈ 0: misma geometría y puntos de quiebre (600 px) que en Flutter.
+      * CLS ≈ 0: misma geometría y puntos de quiebre (600 / 1024 px) que en Flutter.
+      * Claro u oscuro según el sistema, con los mismos tokens de AppColors.
       * Solo CSS crítico en línea; ningún <script> en línea (CSP estricta).
-      * Sin fuentes web: el shell usa una condensada del sistema para no
-        retrasar el primer pintado; Flutter carga sus fuentes después.
+      * Sin fuentes web: el shell usa la sans del sistema para no retrasar el
+        primer pintado; Flutter carga Archivo después.
   -->
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
@@ -22,8 +23,9 @@
   <title>Talachas · Maestros con trabajos confirmados por sus clientes</title>
   <meta name="description" content="Busca plomeros, electricistas, albañiles y más por colonia. Solo cuentan los trabajos que el cliente confirmó. Escríbele al maestro o pide cotización sin crear cuenta.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#EEF0EB">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
 
   <!-- Vista previa para WhatsApp/Facebook (los perfiles /m/<slug> la sobreescriben vía /api/og) -->
   <meta property="og:type" content="website">
@@ -48,28 +50,31 @@
   <link rel="preload" href="flutter_bootstrap.js" as="script" fetchpriority="high">
 
   <style>
-    :root { --cemento:#EEF0EB; --papel:#FFFFFF; --borde:#C6CBC3; --grafito:#1D2228; --plomo:#56606A; --anil:#2141B5; }
+    :root { --fondo:#FAFAFA; --superficie:#FFFFFF; --borde:#E2E8F0; --tinta:#0F172A; --suave:#475569; --acento:#F5B800; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo:#0F172A; --superficie:#1E293B; --borde:#334155; --tinta:#F1F5F9; --suave:#94A3B8; }
+    }
     *, *::before, *::after { box-sizing:border-box; }
-    html, body { margin:0; min-height:100%; background:var(--cemento); color:var(--grafito);
-                 font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    html, body { margin:0; min-height:100%; background:var(--fondo); color:var(--tinta);
+                 font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
     #shell { position:fixed; inset:0; overflow:hidden; transition:opacity .2s ease; }
     #shell.oculto { opacity:0; pointer-events:none; }
-    .contenedor { max-width:1160px; margin:0 auto; padding:16px 20px 0; }
-    .marca { font:800 28px/1 "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; }
-    h1 { margin:24px 0 0; max-width:900px; font:800 31px/1.1 "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; }
-    h1 span { color:var(--anil); border-bottom:2px solid var(--grafito); }
-    p  { margin:20px 0 0; max-width:560px; color:var(--plomo); font-size:17px; line-height:1.5; }
-    .boton { width:200px; height:52px; margin-top:20px; border-radius:4px; background:var(--anil); }
-
-    /* Lista en móvil, rejilla real en tableta/escritorio (igual que SliverAdaptativo) */
-    .rejilla { display:grid; grid-template-columns:1fr; gap:12px; margin-top:28px; }
-    .ficha { height:104px; border-radius:12px; border:1px solid var(--borde); background:var(--papel); }
+    .barra { height:72px; border-bottom:1px solid var(--borde); padding:0 24px; display:flex; align-items:center; }
+    .marca { font-weight:700; font-size:24px; letter-spacing:-0.6px; }
+    .contenedor { max-width:1200px; margin:0 auto; padding:48px 24px 0; }
+    h1 { margin:0; max-width:880px; font-weight:600; font-size:36px; line-height:40px; letter-spacing:-0.6px; }
+    p  { margin:24px 0 0; max-width:560px; color:var(--suave); font-size:18px; line-height:28px; }
+    .buscador { margin-top:32px; max-width:600px; height:176px; border:1px solid var(--borde); border-radius:12px; background:var(--superficie); }
 
     @media (min-width:600px) {
-      h1 { margin-top:56px; font-size:49px; }
-      .rejilla { grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); margin-top:40px; }
-      .ficha { height:250px; }
+      .barra, .contenedor { padding-left:32px; padding-right:32px; }
+      h1 { font-size:44px; line-height:48px; letter-spacing:-1px; }
+    }
+    @media (min-width:1024px) {
+      .barra, .contenedor { padding-left:48px; padding-right:48px; }
+      .contenedor { padding-top:96px; }
+      h1 { font-size:56px; line-height:64px; letter-spacing:-1.4px; max-width:680px; }
     }
     @media (prefers-reduced-motion: reduce) { #shell { transition:none } }
   </style>
@@ -77,15 +82,11 @@
 <body>
   <!-- App Shell estático: se retira en el primer frame de Flutter (js/arranque.js) -->
   <div id="shell" aria-busy="true">
+    <div class="barra"><span class="marca">Talachas</span></div>
     <main class="contenedor">
-      <div class="marca">Talachas</div>
-      <h1>Busco un <span>maestro</span> en <span>mi colonia</span></h1>
-      <p>Aquí solo cuentan los trabajos que el cliente confirmó con un código de un solo uso. Escríbele al maestro o pídele cotización sin crear cuenta.</p>
-      <div class="boton" aria-hidden="true"></div>
-      <div class="rejilla" role="status" aria-label="Cargando maestros">
-        <div class="ficha"></div><div class="ficha"></div><div class="ficha"></div>
-        <div class="ficha"></div><div class="ficha"></div><div class="ficha"></div>
-      </div>
+      <h1>Maestros de oficio con trabajos que sus clientes confirmaron.</h1>
+      <p>Cada trabajo lleva fotos selladas en la obra y la confirmación del cliente con un código QR. Busca por oficio y colonia, y escríbele al maestro sin crear cuenta.</p>
+      <div class="buscador" role="status" aria-label="Cargando el buscador"></div>
     </main>
   </div>
 
@@ -93,7 +94,10 @@
     <p style="padding:20px">Talachas necesita JavaScript. Los perfiles de maestros también se pueden abrir desde WhatsApp.</p>
   </noscript>
 
+  <!-- Sin defer: debe capturar `beforeinstallprompt` lo antes posible -->
+  <script src="js/instalar.js"></script>
   <script src="js/idb.js" defer></script>
+  <script src="js/imagen.js" defer></script>
   <script src="js/outbox.js" defer></script>
   <script src="js/arranque.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>

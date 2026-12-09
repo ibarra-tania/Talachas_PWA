@@ -41,10 +41,10 @@ class MarkdownSimple extends StatelessWidget {
         bloques.add(Padding(
           padding: EdgeInsets.only(top: bloques.isEmpty ? 0 : 14, bottom: 8),
           child: nivel == 1
-              ? Text(contenido, style: t.titleLarge?.copyWith(color: AppColors.primario))
+              ? Text(contenido, style: t.titleLarge?.copyWith(color: context.colores.primario))
               : Row(
                   children: [
-                    Container(width: 4, height: 18, color: AppColors.primario),
+                    Container(width: 4, height: 18, color: context.colores.primario),
                     const SizedBox(width: 10),
                     Expanded(child: Text(contenido, style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
                   ],
@@ -62,10 +62,10 @@ class MarkdownSimple extends StatelessWidget {
               SizedBox(
                 width: 24,
                 child: vineta.endsWith('.')
-                    ? Text(vineta, style: const TextStyle(color: AppColors.primario, fontWeight: FontWeight.w800))
-                    : const Padding(
-                        padding: EdgeInsets.only(top: 8),
-                        child: Icon(Icons.square_rounded, size: 7, color: AppColors.primario),
+                    ? Text(vineta, style: TextStyle(color: context.colores.primario, fontWeight: FontWeight.w800))
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Icon(Icons.square_rounded, size: 7, color: context.colores.primario),
                       ),
               ),
               Expanded(child: _TextoEnLinea(m.group(2)!, estilo: t.bodyMedium!.copyWith(height: 1.45))),
@@ -98,7 +98,7 @@ class _TextoEnLinea extends StatelessWidget {
           for (var i = 0; i < partes.length; i++)
             TextSpan(
               text: partes[i],
-              style: i.isOdd ? const TextStyle(fontWeight: FontWeight.w800, color: AppColors.tinta) : null,
+              style: i.isOdd ? TextStyle(fontWeight: FontWeight.w800, color: context.colores.tinta) : null,
             ),
         ],
       ),

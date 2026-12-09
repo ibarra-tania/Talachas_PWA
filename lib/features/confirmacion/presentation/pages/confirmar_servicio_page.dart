@@ -72,7 +72,7 @@ class _Contenido extends StatelessWidget {
           if (s.error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text(s.error!.mensaje, style: const TextStyle(color: AppColors.peligro)),
+              child: Text(s.error!.mensaje, style: TextStyle(color: context.colores.peligro)),
             ),
         ];
 
@@ -135,7 +135,7 @@ class _TarjetaResultado extends StatelessWidget {
             Icon(
               ok ? Icons.verified_rounded : Icons.error_outline_rounded,
               size: 72,
-              color: ok ? AppColors.sello : AppColors.ladrillo,
+              color: ok ? context.colores.sello : context.colores.ladrillo,
             ),
             const SizedBox(height: 12),
             Text(respuesta.resultado.mensaje, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
@@ -182,7 +182,7 @@ class _FormularioResenaState extends State<_FormularioResena> {
                   iconSize: 40,
                   tooltip: '$i de 5 estrellas',
                   onPressed: () => setState(() => _estrellas = i),
-                  icon: Icon(i <= _estrellas ? Icons.star_rounded : Icons.star_outline_rounded, color: AppColors.primario),
+                  icon: Icon(i <= _estrellas ? Icons.star_rounded : Icons.star_outline_rounded, color: context.colores.primario),
                 ),
             ],
           ),
@@ -336,9 +336,9 @@ class _AccesoClienteState extends State<_AccesoCliente> {
       children: [
         Text('Antes de confirmar, dinos quién eres', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Solo para evitar confirmaciones falsas. Tu correo nunca se muestra en el perfil del maestro.',
-          style: TextStyle(color: AppColors.tintaSuave),
+          style: TextStyle(color: context.colores.tintaSuave),
         ),
         const SizedBox(height: 16),
         TextField(

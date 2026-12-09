@@ -12,6 +12,7 @@ import '../../features/confirmacion/domain/usecases/casos_confirmacion.dart';
 import '../../features/confirmacion/presentation/cubit/confirmar_servicio_cubit.dart';
 import '../../features/confirmacion/presentation/cubit/qr_confirmacion_cubit.dart';
 import '../../features/contacto/contacto_repository.dart';
+import '../../features/cuenta/data/cuenta_repository.dart';
 import '../../features/evidencia/data/detector_rostros.dart';
 import '../../features/evidencia/data/difuminador_rostros.dart';
 import '../../features/evidencia/data/procesador_evidencia.dart';
@@ -38,6 +39,7 @@ import '../platform/puente_web.dart';
 import '../security/almacen_sesion_seguro.dart';
 import '../security/boveda_sesion.dart';
 import '../security/servicio_biometrico.dart';
+import '../theme/preferencia_tema.dart';
 
 /// Localizador de servicios (composición de dependencias en un solo lugar).
 ///
@@ -66,6 +68,7 @@ Future<void> configurarDependencias() async {
   sl
     ..registerSingleton<SupabaseClient>(client)
     ..registerSingleton<PuenteWeb>(crearPuenteWeb())
+    ..registerSingleton(await PreferenciaTema.abrir())
     ..registerLazySingleton(
       () => ServicioConectividad(
         sondaUrl: Uri.parse('${Env.supabaseUrl}/auth/v1/health'),
@@ -82,6 +85,8 @@ Future<void> configurarDependencias() async {
     ..registerLazySingleton<PerfilRepository>(() => PerfilRepositoryImpl(PerfilRemoteDataSource(client), sl()))
     // Contacto sin cuenta (WhatsApp / cotización)
     ..registerLazySingleton(() => ContactoRepository(client))
+    // Cuenta: WhatsApp privado y direcciones guardadas
+    ..registerLazySingleton(() => CuentaRepository(client))
     // Confirmación QR
     ..registerLazySingleton<ConfirmacionRepository>(() => ConfirmacionRepositoryImpl(client, sl()))
     ..registerFactory(() => QrConfirmacionCubit(generar: GenerarQrConfirmacion(sl()), repo: sl()))

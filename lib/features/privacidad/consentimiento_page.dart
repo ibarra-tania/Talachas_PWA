@@ -140,7 +140,7 @@ class _ConsentimientoPageState extends State<ConsentimientoPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Versión ${aviso.version}', style: const TextStyle(color: AppColors.tintaSuave)),
+                                  Text('Versión ${aviso.version}', style: TextStyle(color: context.colores.tintaSuave)),
                                   const SizedBox(height: 12),
                                   MarkdownSimple(aviso.contenido),
                                   const SizedBox(height: 24),

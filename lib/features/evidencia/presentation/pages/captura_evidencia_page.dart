@@ -71,7 +71,7 @@ class _CapturaVistaState extends State<_CapturaVista> with WidgetsBindingObserve
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: AppColors.superficie,
+      backgroundColor: context.colores.superficie,
       builder: (_) => const FormularioTrabajoSheet(),
     );
     if (datos == null || !context.mounted) return;
@@ -190,8 +190,8 @@ class _BarraSuperior extends StatelessWidget {
           Badge.count(
             count: fotos,
             isLabelVisible: fotos > 0,
-            backgroundColor: AppColors.primario,
-            textColor: AppColors.sobrePrimario,
+            backgroundColor: context.colores.primario,
+            textColor: context.colores.sobrePrimario,
             child: const Icon(Icons.photo_library_outlined, color: AppColors.visorTextoSuave),
           ),
         ],
@@ -228,7 +228,7 @@ class _PanelInferior extends StatelessWidget {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: estado.fotos.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (_, i) {
                   final f = estado.fotos[i];
                   return _Miniatura(
@@ -328,9 +328,9 @@ class _ObturadorState extends State<_Obturador> {
                   ),
                 ),
                 if (widget.ocupado)
-                  const SizedBox.square(
+                  SizedBox.square(
                     dimension: 84,
-                    child: CircularProgressIndicator(strokeWidth: 5, color: AppColors.alerta),
+                    child: CircularProgressIndicator(strokeWidth: 5, color: context.colores.alerta),
                   ),
               ],
             ),
@@ -371,10 +371,10 @@ class _Miniatura extends StatelessWidget {
           bottom: 4,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-            color: AppColors.primario,
+            color: context.colores.primario,
             child: Text(
               foto.etapa.etiqueta,
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.sobrePrimario),
+              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: context.colores.sobrePrimario),
             ),
           ),
         ),
@@ -385,7 +385,7 @@ class _Miniatura extends StatelessWidget {
             visualDensity: VisualDensity.compact,
             tooltip: 'Quitar foto',
             onPressed: onEliminar,
-            icon: const Icon(Icons.cancel, color: AppColors.peligro, size: 20),
+            icon: Icon(Icons.cancel, color: context.colores.peligro, size: 20),
           ),
         ),
       ],

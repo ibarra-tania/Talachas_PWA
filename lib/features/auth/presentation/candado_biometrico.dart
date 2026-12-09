@@ -115,11 +115,11 @@ class _CandadoBiometricoState extends State<CandadoBiometrico> with WidgetsBindi
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.fingerprint_rounded, size: 112, color: AppColors.primario),
+                    Icon(Icons.fingerprint_rounded, size: 112, color: context.colores.primario),
                     const SizedBox(height: 16),
                     Text('Talachas está protegido', style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 8),
-                    const Text('Usa tu huella o Face ID para continuar.', style: TextStyle(color: AppColors.tintaSuave)),
+                    Text('Usa tu huella o Face ID para continuar.', style: TextStyle(color: context.colores.tintaSuave)),
                     const SizedBox(height: 24),
                     FilledButton.icon(
                       onPressed: _verificando ? null : _desbloquear,

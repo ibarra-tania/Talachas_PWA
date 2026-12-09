@@ -92,7 +92,7 @@ class _QrVigente extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.primario, width: 6),
+              border: Border.all(color: context.colores.primario, width: 6),
             ),
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -103,10 +103,10 @@ class _QrVigente extends StatelessWidget {
                   size: lado,
                   backgroundColor: Colors.white,
                   errorCorrectionLevel: QrErrorCorrectLevel.M,
-                  eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppColors.sobrePrimario),
-                  dataModuleStyle: const QrDataModuleStyle(
+                  eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: context.colores.sobrePrimario),
+                  dataModuleStyle: QrDataModuleStyle(
                     dataModuleShape: QrDataModuleShape.square,
-                    color: AppColors.sobrePrimario,
+                    color: context.colores.sobrePrimario,
                   ),
                 ),
               ),
@@ -121,7 +121,7 @@ class _QrVigente extends StatelessWidget {
         SelectableText(
           '${otp.substring(0, 3)} ${otp.substring(3)}',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: 8, color: AppColors.primario),
+          style: TextStyle(fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: 8, color: context.colores.primario),
         ),
         const SizedBox(height: 16),
         Row(
@@ -130,7 +130,7 @@ class _QrVigente extends StatelessWidget {
             const _Pulso(),
             const SizedBox(width: 10),
             Text('Esperando al cliente. Vence en ${h}h $m:$seg',
-                style: const TextStyle(color: AppColors.tintaSuave)),
+                style: TextStyle(color: context.colores.tintaSuave)),
           ],
         ),
       ],
@@ -164,9 +164,9 @@ class _PulsoState extends State<_Pulso> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => FadeTransition(
         opacity: Tween(begin: 0.3, end: 1.0).animate(_c),
-        child: const DecoratedBox(
-          decoration: BoxDecoration(color: AppColors.primario, shape: BoxShape.circle),
-          child: SizedBox.square(dimension: 12),
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: context.colores.primario, shape: BoxShape.circle),
+          child: const SizedBox.square(dimension: 12),
         ),
       );
 }
@@ -185,12 +185,12 @@ class _Confirmado extends StatelessWidget {
             duration: context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 600),
             curve: Curves.elasticOut,
             builder: (_, v, child) => Transform.scale(scale: v, child: child),
-            child: const Icon(Icons.verified_rounded, size: 120, color: AppColors.sello),
+            child: Icon(Icons.verified_rounded, size: 120, color: context.colores.sello),
           ),
           const SizedBox(height: 16),
           Text('Trabajo verificado', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 8),
-          const Text('Ya aparece en tu perfil público.', style: TextStyle(color: AppColors.tintaSuave)),
+          Text('Ya aparece en tu perfil público.', style: TextStyle(color: context.colores.tintaSuave)),
           const SizedBox(height: 24),
           FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Listo')),
         ],
@@ -214,7 +214,7 @@ class _Mensaje extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icono, size: 64, color: AppColors.ladrillo),
+              Icon(icono, size: 64, color: context.colores.ladrillo),
               const SizedBox(height: 16),
               Text(texto, textAlign: TextAlign.center),
               const SizedBox(height: 24),

@@ -70,7 +70,7 @@ class NombreMaestro extends StatelessWidget {
 /// una ficha vertical con más aire y la reputación destacada.
 class TarjetaMaestro extends StatelessWidget {
   /// Crea la tarjeta.
-  const TarjetaMaestro({super.key, required this.perfil, required this.enRejilla, required this.onTap});
+  const TarjetaMaestro({super.key, required this.perfil, required this.enRejilla, required this.onTap, this.selloPropio});
 
   /// Maestro.
   final PerfilPublico perfil;
@@ -80,6 +80,9 @@ class TarjetaMaestro extends StatelessWidget {
 
   /// Al tocar.
   final VoidCallback onTap;
+
+  /// Sustituye al sello calculado (la maqueta de la portada lo anima).
+  final Widget? selloPropio;
 
   @override
   Widget build(BuildContext context) {
@@ -92,13 +95,13 @@ class TarjetaMaestro extends StatelessWidget {
       runSpacing: 6,
       children: [
         if (p.insigniaAvalado)
-          const PastillaEstado(texto: 'Avalado', color: AppColors.primario, icono: Icons.workspace_premium_rounded, compacta: true),
+          PastillaEstado(texto: 'Avalado', color: context.colores.primario, icono: Icons.workspace_premium_rounded, compacta: true),
         if (p.aceptaWhatsapp)
-          const PastillaEstado(texto: 'Responde por WhatsApp', color: Color(0xFF0E7A43), icono: Icons.chat_rounded, compacta: true),
+          PastillaEstado(texto: 'Responde por WhatsApp', color: context.colores.sello, icono: Icons.chat_rounded, compacta: true),
       ],
     );
     // El sello con el número de trabajos confirmados es la seña del maestro verificado.
-    final sello = p.verificado
+    final sello = selloPropio ?? (p.verificado
         ? Sello(
             tamano: enRejilla ? 76 : 58,
             semilla: p.slug,
@@ -106,14 +109,14 @@ class TarjetaMaestro extends StatelessWidget {
             arriba: p.trabajosVerificados == 1 ? 'TRABAJO VERIFICADO' : 'TRABAJOS VERIFICADOS',
             etiquetaAccesible: 'Trabajos verificados',
           )
-        : null;
+        : null);
     final reputacion = Semantics(
       label: p.numResenas == 0 ? 'Maestro nuevo, sin reseñas' : 'Reputación ${p.reputacionVisible} de 5',
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.star_rounded, color: AppColors.alerta, size: 18),
+            Icon(Icons.star_rounded, color: context.colores.alerta, size: 18),
             const SizedBox(width: 3),
             Text(
               p.numResenas == 0 ? 'Nuevo en Talachas' : '${p.reputacionVisible} de 5, ${p.numResenas} reseñas',
@@ -125,7 +128,7 @@ class TarjetaMaestro extends StatelessWidget {
     );
     final resumen = Text(
       oficio,
-      style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13),
+      style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
     );
 
     return Card(
@@ -196,10 +199,10 @@ class _Lugar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
         children: [
-          const Icon(Icons.place_outlined, size: 14, color: AppColors.tintaSuave),
+          Icon(Icons.place_outlined, size: 14, color: context.colores.tintaSuave),
           const SizedBox(width: 3),
           Expanded(
-            child: Text(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13)),
+            child: Text(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
           ),
         ],
       );

@@ -18,14 +18,14 @@ Future<bool?> mostrarFormularioCotizacion(BuildContext context, {required String
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: AppColors.superficieAlta,
+      backgroundColor: context.colores.superficieAlta,
       builder: (_) => formulario,
     );
   }
   return showDialog<bool>(
     context: context,
     builder: (_) => Dialog(
-      backgroundColor: AppColors.superficieAlta,
+      backgroundColor: context.colores.superficieAlta,
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: formulario),
     ),
@@ -114,7 +114,7 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                     const SizedBox(height: 4),
                     Text(
                       'Sin crear cuenta. Tus datos solo los verá ${widget.nombreMaestro} y se borran a los 90 días.',
-                      style: const TextStyle(color: AppColors.tintaSuave),
+                      style: TextStyle(color: context.colores.tintaSuave),
                     ),
                     const SizedBox(height: 16),
                     TextField(
@@ -169,20 +169,20 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                           const Text('Acepto el '),
                           InkWell(
                             onTap: () => context.push('/aviso'),
-                            child: const Text(
+                            child: Text(
                               'aviso de privacidad',
-                              style: TextStyle(color: AppColors.primario, decoration: TextDecoration.underline),
+                              style: TextStyle(color: context.colores.primario, decoration: TextDecoration.underline),
                             ),
                           ),
                         ],
                       ),
                       subtitle: _errorDe('AVISO') == null
                           ? null
-                          : Text(_errorDe('AVISO')!, style: const TextStyle(color: AppColors.peligro)),
+                          : Text(_errorDe('AVISO')!, style: TextStyle(color: context.colores.peligro)),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 4),
-                      Text(_error!, style: const TextStyle(color: AppColors.peligro)),
+                      Text(_error!, style: TextStyle(color: context.colores.peligro)),
                     ],
                     const SizedBox(height: 12),
                     FilledButton.icon(

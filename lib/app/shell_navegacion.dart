@@ -70,16 +70,16 @@ class _ShellNavegacionState extends State<ShellNavegacion> {
             ),
             NavigationBarTheme(
               data: NavigationBarThemeData(
-                backgroundColor: AppColors.superficie,
-                indicatorColor: AppColors.primario,
+                backgroundColor: context.colores.superficie,
+                indicatorColor: context.colores.primario,
                 iconTheme: WidgetStateProperty.resolveWith(
-                  (s) => IconThemeData(color: s.contains(WidgetState.selected) ? AppColors.sobrePrimario : AppColors.tintaSuave),
+                  (s) => IconThemeData(color: s.contains(WidgetState.selected) ? context.colores.sobrePrimario : context.colores.tintaSuave),
                 ),
                 labelTextStyle: WidgetStateProperty.resolveWith(
                   (s) => TextStyle(
                     fontSize: 12,
                     fontWeight: s.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
-                    color: s.contains(WidgetState.selected) ? AppColors.primario : AppColors.tintaSuave,
+                    color: s.contains(WidgetState.selected) ? context.colores.primario : context.colores.tintaSuave,
                   ),
                 ),
               ),

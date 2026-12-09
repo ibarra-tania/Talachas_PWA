@@ -33,6 +33,9 @@ String? _mensajeNegocio(String message) => switch (message) {
       'HORA_CAPTURA_INVALIDA' => 'La hora del teléfono no es válida. Revisa la fecha del sistema.',
       'TRABAJO_NO_CONFIRMABLE' => 'Este trabajo ya no puede generar un código.',
       'YA_CONFIRMADO' => 'Este trabajo ya fue confirmado.',
+      'LIMITE_DIRECCIONES' => 'Puedes guardar hasta 10 direcciones. Borra una para agregar otra.',
+      'DIRECCION_NO_ENCONTRADA' => 'Esa dirección ya no existe. Recarga la lista.',
+      'ROL_NO_PERMITIDO' => 'Tu tipo de cuenta no se puede cambiar desde aquí.',
       _ => null,
     };
 

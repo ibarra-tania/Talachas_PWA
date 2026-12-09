@@ -81,7 +81,7 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
           );
         }
         _resolverFotos(t);
-        final e = EstadoVisual.de(t);
+        final e = EstadoVisual.de(t, context.colores);
         final portada = portadaDe(t);
 
         return Scaffold(
@@ -97,7 +97,7 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
                 SliverAppBar(
                   pinned: true,
                   expandedHeight: 280,
-                  backgroundColor: AppColors.fondo,
+                  backgroundColor: context.colores.fondo,
                   flexibleSpace: FlexibleSpaceBar(
                     titlePadding: const EdgeInsetsDirectional.only(start: 56, bottom: 14, end: 16),
                     title: Text(
@@ -115,7 +115,7 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
                             child: FotoTrabajo(fuente: _fuentes[portada.id]),
                           )
                         else
-                          const ColoredBox(color: AppColors.superficie),
+                          ColoredBox(color: context.colores.superficie),
                         // Degradado para que el título se lea sobre cualquier foto.
                         const IgnorePointer(
                           child: DecoratedBox(
@@ -245,7 +245,7 @@ class _Galeria extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 '${etapa.etiqueta} (${fotos.where((f) => f.etapa == etapa).length})',
-                style: const TextStyle(color: AppColors.tintaSuave, fontWeight: FontWeight.w700),
+                style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700),
               ),
             ),
             GridView.count(
@@ -302,16 +302,16 @@ class _Datos extends StatelessWidget {
           _Fila(Icons.gps_fixed_rounded, 'Precisión GPS', '± ${t.sello.precisionM.round()} m'),
           if (lugar.isNotEmpty) _Fila(Icons.place_outlined, 'Zona', lugar),
           if ((t.descripcion ?? '').trim().isNotEmpty) _Fila(Icons.notes_rounded, 'Descripción', t.descripcion!),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 4, 16, 14),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
             child: Row(
               children: [
-                Icon(Icons.lock_outline_rounded, size: 15, color: AppColors.tintaSuave),
-                SizedBox(width: 8),
+                Icon(Icons.lock_outline_rounded, size: 15, color: context.colores.tintaSuave),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'La ubicación exacta solo sirve como prueba antifraude; nunca se publica.',
-                    style: TextStyle(color: AppColors.tintaSuave, fontSize: 12),
+                    style: TextStyle(color: context.colores.tintaSuave, fontSize: 12),
                   ),
                 ),
               ],
@@ -332,8 +332,8 @@ class _Fila extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-        leading: Icon(icono, color: AppColors.primario),
-        title: Text(etiqueta, style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13)),
-        subtitle: Text(valor, style: const TextStyle(color: AppColors.tinta, fontSize: 15, fontWeight: FontWeight.w600)),
+        leading: Icon(icono, color: context.colores.primario),
+        title: Text(etiqueta, style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
+        subtitle: Text(valor, style: TextStyle(color: context.colores.tinta, fontSize: 15, fontWeight: FontWeight.w600)),
       );
 }

@@ -25,7 +25,7 @@ importScripts("js/idb.js");
 
 const BUILD_ID = "__BUILD_ID__";
 const PRECACHE = /* __PRECACHE__ */ ["./", "index.html", "offline.html", "manifest.json", "flutter_bootstrap.js",
-  "main.dart.js", "js/idb.js", "js/outbox.js", "js/arranque.js", "favicon.png", "icons/Icon-192.png"];
+  "main.dart.js", "js/idb.js", "js/outbox.js", "js/arranque.js", "js/instalar.js", "js/imagen.js", "favicon.png", "icons/Icon-192.png"];
 
 const C = {
   shell: `talachas-shell-${BUILD_ID}`,

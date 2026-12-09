@@ -31,7 +31,7 @@ class AvisoPublicoPage extends StatelessWidget {
                   Ok(:final value) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Versión ${value.version}', style: const TextStyle(color: AppColors.tintaSuave)),
+                        Text('Versión ${value.version}', style: TextStyle(color: context.colores.tintaSuave)),
                         const SizedBox(height: 12),
                         MarkdownSimple(value.contenido),
                       ],

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:talachas/core/theme/app_colors.dart';
 import 'package:talachas/features/perfil/domain/mi_perfil.dart';
 import 'package:talachas/features/trabajos/domain/entities/trabajo.dart';
 import 'package:talachas/features/trabajos/presentation/pages/mis_trabajos_page.dart';
@@ -13,24 +14,24 @@ void main() {
 
   group('EstadoVisual', () {
     test('subido sin confirmar: va en el paso de confirmación y pide el QR', () {
-      final e = EstadoVisual.de(con(EstadoSync.sincronizado));
+      final e = EstadoVisual.de(con(EstadoSync.sincronizado), AppColors.claro);
       expect(e.etiqueta, 'Falta confirmación');
       expect(e.actual, EtapaRecorrido.confirmado);
       expect(e.siguiente, contains('QR'));
     });
 
     test('en el teléfono: falta subirlo', () {
-      expect(EstadoVisual.de(con(EstadoSync.pendiente)).actual, EtapaRecorrido.subido);
+      expect(EstadoVisual.de(con(EstadoSync.pendiente), AppColors.claro).actual, EtapaRecorrido.subido);
     });
 
     test('verificado: recorrido completo', () {
-      final e = EstadoVisual.de(con(EstadoSync.sincronizado, EstadoTrabajo.verificado));
+      final e = EstadoVisual.de(con(EstadoSync.sincronizado, EstadoTrabajo.verificado), AppColors.claro);
       expect(e.completadas, 4);
       expect(e.actual, isNull);
     });
 
     test('fallido se marca como error en el paso de subida', () {
-      final e = EstadoVisual.de(con(EstadoSync.fallido));
+      final e = EstadoVisual.de(con(EstadoSync.fallido), AppColors.claro);
       expect(e.error, isTrue);
       expect(e.actual, EtapaRecorrido.subido);
     });

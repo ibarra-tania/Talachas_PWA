@@ -65,7 +65,7 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
                           valor: t.length,
                           etiqueta: 'Registrados',
                           icono: Icons.construction_rounded,
-                          color: AppColors.primario,
+                          color: context.colores.primario,
                           onTap: () => context.go('/trabajos'),
                         ),
                       ),
@@ -75,7 +75,7 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
                           valor: t.where(FiltroTrabajos.verificados.incluye).length,
                           etiqueta: 'Verificados',
                           icono: Icons.verified_rounded,
-                          color: AppColors.sello,
+                          color: context.colores.sello,
                           onTap: () => context.go('/trabajos?f=verificados'),
                         ),
                       ),
@@ -126,7 +126,7 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
               Card(
                 child: _Opcion(
                   icono: Icons.delete_forever_rounded,
-                  color: AppColors.peligro,
+                  color: context.colores.peligro,
                   titulo: 'Eliminar mi cuenta',
                   detalle: 'Borra tu perfil, trabajos y fotos de forma definitiva',
                   onTap: () => _eliminarCuenta(context),
@@ -178,7 +178,7 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.peligro),
+              style: FilledButton.styleFrom(backgroundColor: context.colores.peligro),
               onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR' ? () => Navigator.pop(c, true) : null,
               child: const Text('Eliminar cuenta'),
             ),
@@ -227,7 +227,7 @@ class _Cabecera extends StatelessWidget {
                       Text(
                         p.oficio == null ? 'Sin oficio' : oficios[p.oficio]!,
                         style: TextStyle(
-                          color: p.oficio == null ? AppColors.tintaSuave : AppColors.primario,
+                          color: p.oficio == null ? context.colores.tintaSuave : context.colores.primario,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -235,9 +235,9 @@ class _Cabecera extends StatelessWidget {
                         const SizedBox(height: 4),
                         Row(
                           children: [
-                            const Icon(Icons.place_outlined, size: 15, color: AppColors.tintaSuave),
+                            Icon(Icons.place_outlined, size: 15, color: context.colores.tintaSuave),
                             const SizedBox(width: 4),
-                            Expanded(child: Text(lugar, style: const TextStyle(color: AppColors.tintaSuave))),
+                            Expanded(child: Text(lugar, style: TextStyle(color: context.colores.tintaSuave))),
                           ],
                         ),
                       ],
@@ -254,7 +254,7 @@ class _Cabecera extends StatelessWidget {
               const SizedBox(height: 14),
               AvisoInfo(
                 icono: Icons.tips_and_updates_outlined,
-                color: AppColors.primario,
+                color: context.colores.primario,
                 titulo: 'Tu perfil está al ${(p.completitud * 100).round()} %',
                 texto: 'Falta: ${p.pendientes.join(', ')}. Un perfil completo genera más confianza.',
               ),
@@ -286,19 +286,19 @@ class _EnlacePublico extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
+            Text(
               'Compártelo por WhatsApp: tus clientes ven tus trabajos verificados y reseñas, '
               'nunca tu ubicación. Tu teléfono solo lo ve quien te escribe, y solo si activas '
               '"Recibir mensajes por WhatsApp" en Privacidad.',
-              style: TextStyle(color: AppColors.tintaSuave, height: 1.4),
+              style: TextStyle(color: context.colores.tintaSuave, height: 1.4),
             ),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: AppColors.fondo,
+                color: context.colores.fondo,
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: AppColors.borde),
+                border: Border.all(color: context.colores.borde),
               ),
               child: SelectableText(enlace, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
             ),
@@ -329,7 +329,7 @@ class _EnlacePublico extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: AppColors.tinta),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.tinta),
               onPressed: () => launchUrl(
                 Uri.https('wa.me', '/', {'text': 'Mira mis trabajos verificados en Talachas: $enlace'}),
                 mode: LaunchMode.externalApplication,
@@ -356,9 +356,9 @@ class _Opcion extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
         onTap: onTap,
-        leading: Icon(icono, color: color ?? AppColors.primario),
+        leading: Icon(icono, color: color ?? context.colores.primario),
         title: Text(titulo, style: TextStyle(fontWeight: FontWeight.w700, color: color)),
-        subtitle: detalle == null ? null : Text(detalle!, style: const TextStyle(color: AppColors.tintaSuave)),
-        trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.tintaSuave),
+        subtitle: detalle == null ? null : Text(detalle!, style: TextStyle(color: context.colores.tintaSuave)),
+        trailing: Icon(Icons.chevron_right_rounded, color: context.colores.tintaSuave),
       );
 }

@@ -66,6 +66,7 @@ jobs:
             --dart-define=PUBLIC_BASE_URL=${{ vars.PUBLIC_BASE_URL }} \
             --dart-define=VAPID_PUBLIC_KEY=${{ vars.VAPID_PUBLIC_KEY }} \
             --dart-define=SENTRY_DSN=${{ secrets.SENTRY_DSN }} \
+            --dart-define=APK_URL=${{ vars.APK_URL }} \
             --dart-define=APP_ENV=prod
       - name: Versionar Service Worker y escribir version.json
         run: node tool/stamp_sw.mjs build/web

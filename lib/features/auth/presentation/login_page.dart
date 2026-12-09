@@ -68,7 +68,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 const Align(alignment: Alignment.centerLeft, child: Sello(tamano: 104, semilla: 'talachas', arriba: 'PASAPORTE DE OFICIOS')),
                 const SizedBox(height: 32),
-                Text('Talachas', style: t.displaySmall?.copyWith(color: AppColors.primario)),
+                Text('Talachas', style: t.displaySmall?.copyWith(color: context.colores.primario)),
                 Text('Tu trabajo habla por ti.', style: t.titleMedium),
                 const SizedBox(height: 32),
                 AnimatedSwitcher(
@@ -107,9 +107,9 @@ class _LoginPageState extends State<LoginPage> {
                 if (_codigoEnviado)
                   TextButton(onPressed: () => setState(() => _codigoEnviado = false), child: const Text('Cambiar número')),
                 const SizedBox(height: 24),
-                const Text(
+                Text(
                   'Tu número solo sirve para entrar. Nunca se muestra en tu perfil.',
-                  style: TextStyle(color: AppColors.tintaSuave),
+                  style: TextStyle(color: context.colores.tintaSuave),
                   textAlign: TextAlign.center,
                 ),
               ],

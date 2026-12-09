@@ -67,7 +67,7 @@ class _AccionesContactoState extends State<AccionesContacto> {
     if (!widget.aceptaWhatsapp) return cotizar;
 
     final whatsapp = FilledButton.icon(
-      style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: AppColors.tinta),
+      style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.tinta),
       onPressed: _abriendo ? null : () => unawaited(_whatsapp()),
       icon: _abriendo
           ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2.5))

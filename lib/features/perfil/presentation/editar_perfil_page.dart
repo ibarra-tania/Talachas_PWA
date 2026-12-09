@@ -97,7 +97,7 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
               validator: (v) => (v ?? '').trim().length < 2 ? 'Escribe al menos 2 letras' : null,
             ),
             const SizedBox(height: 8),
-            const Text('Oficio principal', style: TextStyle(color: AppColors.tintaSuave, fontWeight: FontWeight.w700)),
+            Text('Oficio principal', style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -110,7 +110,7 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
                     showCheckmark: false,
                     labelStyle: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: _oficio == llave ? AppColors.sobrePrimario : AppColors.tinta,
+                      color: _oficio == llave ? context.colores.sobrePrimario : context.colores.tinta,
                     ),
                     onSelected: (_) => setState(() => _oficio = llave),
                   ),
@@ -157,9 +157,9 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
           child: FilledButton.icon(
             onPressed: _guardando ? null : _guardar,
             icon: _guardando
-                ? const SizedBox.square(
+                ? SizedBox.square(
                     dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.sobrePrimario),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: context.colores.sobrePrimario),
                   )
                 : const Icon(Icons.check_rounded),
             label: const Text('Guardar'),

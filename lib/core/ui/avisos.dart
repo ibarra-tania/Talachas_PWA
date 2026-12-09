@@ -7,18 +7,22 @@ import 'haptics.dart';
 /// Tipo de aviso: define color, ícono y vibración.
 enum TipoAviso {
   /// Operación completada.
-  exito(AppColors.sello, Icons.check_circle_rounded),
+  exito(Icons.check_circle_rounded),
 
   /// Información neutra.
-  info(AppColors.primario, Icons.info_rounded),
+  info(Icons.info_rounded),
 
   /// Algo salió mal.
-  error(AppColors.peligro, Icons.error_rounded);
+  error(Icons.error_rounded);
 
-  const TipoAviso(this.color, this.icono);
+  const TipoAviso(this.icono);
 
-  /// Color de acento.
-  final Color color;
+  /// Color de acento en el modo vigente.
+  Color color(AppColors c) => switch (this) {
+        exito => c.sello,
+        info => c.primario,
+        error => c.peligro,
+      };
 
   /// Ícono.
   final IconData icono;
@@ -52,25 +56,25 @@ abstract final class Avisos {
           // En escritorio no ocupa todo el ancho: esquina inferior, como un toast.
           width: ancho >= 600 ? 420 : null,
           elevation: 6,
-          backgroundColor: AppColors.superficieAlta,
+          backgroundColor: context.colores.superficieAlta,
           duration: Duration(milliseconds: tipo == TipoAviso.error ? 5000 : 3200),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-            side: BorderSide(color: tipo.color, width: 1.5),
+            side: BorderSide(color: tipo.color(context.colores), width: 1.5),
           ),
           content: Semantics(
             liveRegion: true,
             child: Row(
               children: [
-                Icon(tipo.icono, color: tipo.color),
+                Icon(tipo.icono, color: tipo.color(context.colores)),
                 const SizedBox(width: 12),
-                Expanded(child: Text(mensaje, style: const TextStyle(color: AppColors.tinta, fontWeight: FontWeight.w600))),
+                Expanded(child: Text(mensaje, style: TextStyle(color: context.colores.tinta, fontWeight: FontWeight.w600))),
               ],
             ),
           ),
           action: accion == null
               ? null
-              : SnackBarAction(label: accion, textColor: tipo.color, onPressed: onAccion ?? () {}),
+              : SnackBarAction(label: accion, textColor: tipo.color(context.colores), onPressed: onAccion ?? () {}),
         ),
       );
   }

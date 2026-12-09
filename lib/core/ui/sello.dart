@@ -23,16 +23,17 @@ class Sello extends StatelessWidget {
     this.centro,
     this.arriba = 'TRABAJO VERIFICADO',
     this.abajo = 'TALACHAS',
-    this.color = AppColors.sello,
+    this.color,
     this.etiquetaAccesible = 'Sello de trabajo verificado',
-  });
+  }) : _vacio = false;
 
   /// Sello "en blanco" para estados vacíos (trazo tenue, sin texto central).
   const Sello.vacio({super.key, this.tamano = 132, this.semilla = 'vacio'})
       : centro = null,
         arriba = 'AQUÍ VA TU PRIMER SELLO',
         abajo = 'TALACHAS',
-        color = AppColors.borde,
+        color = null,
+        _vacio = true,
         etiquetaAccesible = 'Todavía no tienes trabajos verificados';
 
   /// Diámetro en dp.
@@ -50,8 +51,10 @@ class Sello extends StatelessWidget {
   /// Leyenda del arco inferior.
   final String abajo;
 
-  /// Color de la tinta.
-  final Color color;
+  /// Color de la tinta (por omisión, el verde de verificado).
+  final Color? color;
+
+  final bool _vacio;
 
   /// Descripción para lectores de pantalla.
   final String etiquetaAccesible;
@@ -69,7 +72,7 @@ class Sello extends StatelessWidget {
                 centro: centro,
                 arriba: arriba,
                 abajo: abajo,
-                color: color,
+                color: color ?? (_vacio ? context.colores.borde : context.colores.sello),
                 estilo: AppTheme.rotulo(const TextStyle(fontWeight: FontWeight.w800)),
               ),
             ),

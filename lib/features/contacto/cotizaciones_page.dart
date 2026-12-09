@@ -139,12 +139,12 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
                           children: [
                             Expanded(child: Text(c.nombre, style: const TextStyle(fontWeight: FontWeight.w800))),
                             if (c.estado == 'nueva')
-                              const PastillaEstado(texto: 'Nueva', color: AppColors.alerta, icono: Icons.fiber_new_rounded, compacta: true),
+                              PastillaEstado(texto: 'Nueva', color: context.colores.alerta, icono: Icons.fiber_new_rounded, compacta: true),
                           ],
                         ),
                         Text(
                           [fecha.format(c.fecha.toLocal()), c.colonia].whereType<String>().join(', '),
-                          style: const TextStyle(color: AppColors.tintaSuave, fontSize: 12.5),
+                          style: TextStyle(color: context.colores.tintaSuave, fontSize: 12.5),
                         ),
                         const SizedBox(height: 8),
                         Text(c.descripcion, style: const TextStyle(height: 1.4)),
@@ -162,7 +162,7 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
                             IconButton(
                               tooltip: 'Descartar',
                               onPressed: () => unawaited(_marcar(c, 'descartada')),
-                              icon: const Icon(Icons.archive_outlined, color: AppColors.tintaSuave),
+                              icon: Icon(Icons.archive_outlined, color: context.colores.tintaSuave),
                             ),
                           ],
                         ),

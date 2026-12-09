@@ -1,4 +1,6 @@
-﻿import 'package:flutter/foundation.dart';
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,6 +12,8 @@ import '../core/network/estado_red.dart';
 import '../core/network/servicio_conectividad.dart';
 import '../core/security/boveda_sesion.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/preferencia_tema.dart';
+import '../features/auth/domain/auth_repository.dart';
 import '../core/ui/banner_conectividad.dart';
 import '../features/auth/presentation/candado_biometrico.dart';
 import '../features/trabajos/presentation/bloc/sync_bloc.dart';
@@ -28,24 +32,39 @@ class TalachasApp extends StatefulWidget {
 class _TalachasAppState extends State<TalachasApp> {
   late final SesionNotifier _sesion = sl<SesionNotifier>();
   late final GoRouter _router = crearRouter(_sesion);
+  final _tema = sl<PreferenciaTema>();
+  StreamSubscription<void>? _recuperacion;
+
+  @override
+  void initState() {
+    super.initState();
+    // El enlace de "olvidé mi contraseña" abre sesión y emite este evento.
+    if (kIsWeb) _recuperacion = sl<AuthRepository>().recuperacionAbierta.listen((_) => _router.go('/nueva-contrasena'));
+  }
 
   @override
   void dispose() {
+    unawaited(_recuperacion?.cancel());
     _router.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Talachas',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.claro,
-      routerConfig: _router,
-      locale: const Locale('es', 'MX'),
-      supportedLocales: const [Locale('es', 'MX'), Locale('es')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => kIsWeb ? _ShellWeb(child: child!) : _ShellMovil(sesion: _sesion, child: child!),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: _tema,
+      builder: (context, modo, _) => MaterialApp.router(
+        title: 'Talachas',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.claro,
+        darkTheme: AppTheme.oscuro,
+        themeMode: modo,
+        routerConfig: _router,
+        locale: const Locale('es', 'MX'),
+        supportedLocales: const [Locale('es', 'MX'), Locale('es')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: (context, child) => kIsWeb ? _ShellWeb(child: child!) : _ShellMovil(sesion: _sesion, child: child!),
+      ),
     );
   }
 }

@@ -20,10 +20,10 @@ class VisorOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, texto) = switch (precisionGps) {
-      double p when p <= 20 => (AppColors.sello, 'GPS ±${p.round()} m'),
-      double p when p <= Env.gpsPrecisionMaximaM => (AppColors.primario, 'GPS ±${p.round()} m'),
-      double p => (AppColors.ladrillo, 'GPS débil ±${p.round()} m'),
-      null => (AppColors.tintaSuave, 'Buscando GPS…'),
+      double p when p <= 20 => (context.colores.sello, 'GPS ±${p.round()} m'),
+      double p when p <= Env.gpsPrecisionMaximaM => (context.colores.primario, 'GPS ±${p.round()} m'),
+      double p => (context.colores.ladrillo, 'GPS débil ±${p.round()} m'),
+      null => (context.colores.tintaSuave, 'Buscando GPS…'),
     };
 
     return IgnorePointer(
@@ -50,9 +50,9 @@ class VisorOverlay extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.gps_fixed_rounded, size: 14, color: AppColors.sobrePrimario),
+                      Icon(Icons.gps_fixed_rounded, size: 14, color: context.colores.sobrePrimario),
                       const SizedBox(width: 6),
-                      Text(texto, style: const TextStyle(color: AppColors.sobrePrimario, fontWeight: FontWeight.w800)),
+                      Text(texto, style: TextStyle(color: context.colores.sobrePrimario, fontWeight: FontWeight.w800)),
                     ],
                   ),
                 ),

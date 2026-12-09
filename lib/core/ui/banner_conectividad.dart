@@ -32,14 +32,14 @@ class BannerConectividad extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color color, IconData icono, String texto, bool visible) = switch ((red, sincronizando, pendientes)) {
       (EstadoRed.sinConexion, _, final p) => (
-          AppColors.ladrillo,
+          context.colores.ladrillo,
           Icons.cloud_off_rounded,
           p > 0 ? 'Sin conexión. $p ${p == 1 ? 'trabajo guardado' : 'trabajos guardados'} en el teléfono' : (kIsWeb ? 'Sin conexión. Te mostramos lo último que viste.' : 'Sin conexión. Todo se guarda en el teléfono'),
           true,
         ),
-      (EstadoRed.enLinea, true, final p) => (AppColors.primario, Icons.sync_rounded, 'Sincronizando $p…', true),
-      (EstadoRed.enLinea, false, final p) when p > 0 => (AppColors.primario, Icons.schedule_rounded, '$p pendientes de enviar', true),
-      _ => (AppColors.sello, Icons.cloud_done_rounded, 'En línea', false),
+      (EstadoRed.enLinea, true, final p) => (context.colores.primario, Icons.sync_rounded, 'Sincronizando $p…', true),
+      (EstadoRed.enLinea, false, final p) when p > 0 => (context.colores.primario, Icons.schedule_rounded, '$p pendientes de enviar', true),
+      _ => (context.colores.sello, Icons.cloud_done_rounded, 'En línea', false),
     };
     final duracion = context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 280);
 
@@ -58,17 +58,17 @@ class BannerConectividad extends StatelessWidget {
                 child: Row(
                   children: [
                     if (sincronizando)
-                      const SizedBox.square(
+                      SizedBox.square(
                         dimension: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.sobrePrimario),
+                        child: CircularProgressIndicator(strokeWidth: 2.5, color: context.colores.sobrePrimario),
                       )
                     else
-                      Icon(icono, size: 18, color: AppColors.sobrePrimario),
+                      Icon(icono, size: 18, color: context.colores.sobrePrimario),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         texto,
-                        style: const TextStyle(color: AppColors.sobrePrimario, fontWeight: FontWeight.w800),
+                        style: TextStyle(color: context.colores.sobrePrimario, fontWeight: FontWeight.w800),
                       ),
                     ),
                   ],

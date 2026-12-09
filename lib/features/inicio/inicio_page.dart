@@ -109,7 +109,7 @@ class _Encabezado extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Hola,', style: TextStyle(color: AppColors.tintaSuave)),
+              Text('Hola,', style: TextStyle(color: context.colores.tintaSuave)),
               Text(
                 nombre,
                 style: Theme.of(context).textTheme.titleLarge,
@@ -118,7 +118,7 @@ class _Encabezado extends StatelessWidget {
               ),
               if (oficio != null)
                 Text(oficio,
-                    style: const TextStyle(color: AppColors.tintaSuave, fontWeight: FontWeight.w700)),
+                    style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700)),
             ],
           ),
         ),
@@ -148,28 +148,28 @@ class _Metricas extends StatelessWidget {
           valor: trabajos.length,
           etiqueta: 'Trabajos registrados',
           icono: Icons.construction_rounded,
-          color: AppColors.primario,
+          color: context.colores.primario,
           onTap: () => ir(FiltroTrabajos.todos),
         ),
         TarjetaMetrica(
           valor: cuenta(FiltroTrabajos.verificados),
           etiqueta: 'Verificados por clientes',
           icono: Icons.verified_rounded,
-          color: AppColors.sello,
+          color: context.colores.sello,
           onTap: () => ir(FiltroTrabajos.verificados),
         ),
         TarjetaMetrica(
           valor: cuenta(FiltroTrabajos.confirmar),
           etiqueta: 'Esperan confirmación',
           icono: Icons.qr_code_2_rounded,
-          color: AppColors.alerta,
+          color: context.colores.alerta,
           onTap: () => ir(FiltroTrabajos.confirmar),
         ),
         TarjetaMetrica(
           valor: cuenta(FiltroTrabajos.telefono),
           etiqueta: 'Sin subir (en el teléfono)',
           icono: Icons.phone_android_rounded,
-          color: AppColors.ladrillo,
+          color: context.colores.ladrillo,
           onTap: () => ir(FiltroTrabajos.telefono),
         ),
       ],
@@ -192,7 +192,7 @@ class _SiguientePaso extends StatelessWidget {
         switch ((trabajos.isEmpty, porConfirmar.isNotEmpty, sinSubir > 0)) {
       (true, _, _) => (
           Icons.photo_camera_rounded,
-          AppColors.primario,
+          context.colores.primario,
           'Registra tu primer trabajo',
           'Toma fotos del antes, durante y después. Quedan selladas con hora y ubicación.',
           'Nuevo trabajo',
@@ -200,7 +200,7 @@ class _SiguientePaso extends StatelessWidget {
         ),
       (_, true, _) => (
           Icons.qr_code_2_rounded,
-          AppColors.alerta,
+          context.colores.alerta,
           porConfirmar.length == 1 ? '1 trabajo espera a tu cliente' : '${porConfirmar.length} trabajos esperan a tu cliente',
           'Muéstrale el QR de "${porConfirmar.first.titulo}". Al escanearlo, el trabajo queda verificado y aparece en tu perfil.',
           'Mostrar QR',
@@ -211,7 +211,7 @@ class _SiguientePaso extends StatelessWidget {
         ),
       (_, _, true) => (
           Icons.cloud_upload_rounded,
-          AppColors.ladrillo,
+          context.colores.ladrillo,
           '$sinSubir sin subir',
           'Están seguros en tu teléfono. Se suben solos con señal; puedes intentarlo ahora.',
           'Enviar ahora',
@@ -219,7 +219,7 @@ class _SiguientePaso extends StatelessWidget {
         ),
       _ => (
           Icons.add_a_photo_rounded,
-          AppColors.sello,
+          context.colores.sello,
           '¡Todo al día!',
           'Cada trabajo verificado sube tu reputación. Registra el siguiente al terminar.',
           'Nuevo trabajo',
@@ -249,7 +249,7 @@ class _SiguientePaso extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Text(texto, style: const TextStyle(color: AppColors.tintaSuave, height: 1.4)),
+            Text(texto, style: TextStyle(color: context.colores.tintaSuave, height: 1.4)),
             const SizedBox(height: 14),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: color),
@@ -282,13 +282,13 @@ class _CompletarPerfil extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.badge_outlined, color: AppColors.primario),
+                      Icon(Icons.badge_outlined, color: context.colores.primario),
                       const SizedBox(width: 12),
                       const Expanded(
                         child: Text('Completa tu perfil', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                       ),
                       Text('${(p.completitud * 100).round()} %',
-                          style: const TextStyle(color: AppColors.primario, fontWeight: FontWeight.w800)),
+                          style: TextStyle(color: context.colores.primario, fontWeight: FontWeight.w800)),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -297,14 +297,14 @@ class _CompletarPerfil extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: p.completitud,
                       minHeight: 8,
-                      backgroundColor: AppColors.borde,
-                      color: AppColors.primario,
+                      backgroundColor: context.colores.borde,
+                      color: context.colores.primario,
                     ),
                   ),
                   const SizedBox(height: 10),
                   Text(
                     'Falta: ${p.pendientes.join(', ')}',
-                    style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13, height: 1.4),
+                    style: TextStyle(color: context.colores.tintaSuave, fontSize: 13, height: 1.4),
                   ),
                 ],
               ),
@@ -337,23 +337,23 @@ class _ComoFunciona extends StatelessWidget {
                     clipBehavior: Clip.none,
                     children: [
                       CircleAvatar(
-                        backgroundColor: AppColors.superficieAlta,
-                        child: Icon(_pasos[i].$1, color: AppColors.primario, size: 22),
+                        backgroundColor: context.colores.superficieAlta,
+                        child: Icon(_pasos[i].$1, color: context.colores.primario, size: 22),
                       ),
                       Positioned(
                         right: -4,
                         top: -4,
                         child: CircleAvatar(
                           radius: 9,
-                          backgroundColor: AppColors.primario,
+                          backgroundColor: context.colores.primario,
                           child: Text('${i + 1}',
-                              style: const TextStyle(color: AppColors.sobrePrimario, fontSize: 11, fontWeight: FontWeight.w800)),
+                              style: TextStyle(color: context.colores.sobrePrimario, fontSize: 11, fontWeight: FontWeight.w800)),
                         ),
                       ),
                     ],
                   ),
                   title: Text(_pasos[i].$2, style: const TextStyle(fontWeight: FontWeight.w800)),
-                  subtitle: Text(_pasos[i].$3, style: const TextStyle(color: AppColors.tintaSuave, height: 1.35)),
+                  subtitle: Text(_pasos[i].$3, style: TextStyle(color: context.colores.tintaSuave, height: 1.35)),
                 ),
             ],
           ),

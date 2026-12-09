@@ -2,7 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/domain/auth_repository.dart';
 import '../features/auth/presentation/login_page.dart';
+import '../features/auth/presentation/web/entrar_page.dart';
+import '../features/auth/presentation/web/recuperacion_pages.dart';
+import '../features/auth/presentation/web/registro_page.dart';
+import '../features/cuenta/presentation/bienvenida_page.dart';
+import '../features/cuenta/presentation/cuenta_page.dart';
+import '../features/landing/presentation/landing_page.dart';
 import '../features/confirmacion/presentation/pages/confirmar_servicio_page.dart';
 import '../features/contacto/cotizaciones_page.dart';
 import '../features/confirmacion/presentation/pages/generar_qr_page.dart';
@@ -36,26 +43,70 @@ import 'shell_navegacion.dart';
 /// | `/cotizaciones`              | trabajador | móvil      | solicitudes de clientes    |
 /// | `/m/:slug/confirmar`         | cliente    | web        |                            |
 /// | `/confirmar[/:token]`        | cliente    | web        |                            |
-/// | `/login`, `/privacidad`      | —          | ambas      |                            |
+/// | `/login`, `/privacidad`      | —          | ambas      | web: `/login` → `/entrar`  |
+/// | `/` (web)                    | público    | web        | landing                    |
+/// | `/descargar`                 | público    | web        | landing + opciones de descarga (QR) |
+/// | `/entrar`, `/registro`, `/recuperar` | sin sesión | web | acceso con correo o celular |
+/// | `/nueva-contrasena`          | enlace     | web        | destino del correo de recuperación |
+/// | `/bienvenida`                | sesión     | web        | primeros pasos             |
+/// | `/cuenta[/:seccion]`         | sesión     | web        | perfil, direcciones, ajustes |
 GoRouter crearRouter(SesionNotifier sesion) => GoRouter(
       refreshListenable: sesion,
       redirect: (context, state) {
         final ruta = state.matchedLocation;
+        // Solo tienen sentido sin sesión: con sesión se salta a la cuenta.
+        final soloSinSesion = kIsWeb && const {'/entrar', '/registro', '/recuperar'}.contains(ruta);
         // Directorio, perfiles, aviso y confirmación: abiertos a visitantes sin cuenta.
         final publica = ruta.startsWith('/m/') ||
             ruta.startsWith('/confirmar') ||
             ruta == '/directorio' ||
             ruta == '/aviso' ||
-            (kIsWeb && ruta == '/');
-        if (!sesion.autenticado) return publica || ruta == '/login' ? null : '/login';
-        if (sesion.requiereConsentimiento && ruta != '/privacidad' && !publica) return '/privacidad';
-        if (ruta == '/login') return '/';
+            (kIsWeb && const {'/', '/descargar', '/nueva-contrasena'}.contains(ruta));
+        if (!sesion.autenticado) {
+          if (kIsWeb && ruta == '/login') return '/entrar';
+          if (publica || soloSinSesion || ruta == '/login') return null;
+          return kIsWeb ? Uri(path: '/entrar', queryParameters: {'desde': state.uri.toString()}).toString() : '/login';
+        }
+        if (sesion.requiereConsentimiento && ruta != '/privacidad' && !publica) {
+          return Uri(path: '/privacidad', queryParameters: {'desde': state.uri.toString()}).toString();
+        }
+        // Aviso aceptado tras una redirección: volver a donde iba.
+        if (ruta == '/privacidad' && !sesion.requiereConsentimiento) {
+          final desde = state.uri.queryParameters['desde'];
+          if (desde != null && desde.startsWith('/') && !desde.startsWith('//')) return desde;
+        }
+        if (ruta == '/registro') return '/bienvenida';
+        if (ruta == '/login' || soloSinSesion) {
+          final desde = state.uri.queryParameters['desde'];
+          if (desde != null && desde.startsWith('/') && !desde.startsWith('//')) return desde;
+          return kIsWeb ? '/cuenta' : '/';
+        }
         return null;
       },
       routes: [
-        if (kIsWeb)
-          GoRoute(path: '/', pageBuilder: (_, s) => _pagina(s, _directorio(s)))
-        else
+        if (kIsWeb) ...[
+          GoRoute(path: '/', pageBuilder: (_, s) => _pagina(s, const LandingPage())),
+          GoRoute(path: '/descargar', pageBuilder: (_, s) => _pagina(s, const LandingPage(abrirDescarga: true))),
+          GoRoute(path: '/entrar', pageBuilder: (_, s) => _pagina(s, const EntrarPage())),
+          GoRoute(
+            path: '/registro',
+            pageBuilder: (_, s) => _pagina(
+              s,
+              RegistroPage(rolInicial: s.uri.queryParameters['rol'] == 'trabajador' ? RolCuenta.trabajador : RolCuenta.cliente),
+            ),
+          ),
+          GoRoute(path: '/recuperar', pageBuilder: (_, s) => _pagina(s, const RecuperarPage())),
+          GoRoute(path: '/nueva-contrasena', pageBuilder: (_, s) => _pagina(s, const NuevaContrasenaPage())),
+          GoRoute(path: '/bienvenida', pageBuilder: (_, s) => _pagina(s, const BienvenidaPage())),
+          GoRoute(path: '/cuenta', redirect: (_, _) => '/cuenta/perfil'),
+          GoRoute(
+            path: '/cuenta/:seccion',
+            pageBuilder: (_, s) => NoTransitionPage<void>(
+              key: const ValueKey('cuenta'),
+              child: CuentaPage(seccion: SeccionCuenta.desde(s.pathParameters['seccion'])),
+            ),
+          ),
+        ] else
           StatefulShellRoute.indexedStack(
             builder: (_, _, shell) => ShellNavegacion(shell: shell),
             branches: [

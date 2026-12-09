@@ -74,8 +74,8 @@
 
   window.addEventListener("online", flush);
 
-  window.talachas = {
-    outbox: { enqueue: enqueue, setSession: setSession, supportsSync: soportaSync, flush: flush },
-    push: { subscribe: subscribe },
-  };
+  // Se fusiona: js/instalar.js ya dejó `talachas.instalar`.
+  window.talachas = window.talachas || {};
+  window.talachas.outbox = { enqueue: enqueue, setSession: setSession, supportsSync: soportaSync, flush: flush };
+  window.talachas.push = { subscribe: subscribe };
 })();

@@ -68,9 +68,9 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                   children: [
                     Text('Datos del trabajo', style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'Tu cliente verá esto en tu perfil. La ubicación exacta nunca se publica.',
-                      style: TextStyle(color: AppColors.tintaSuave),
+                      style: TextStyle(color: context.colores.tintaSuave),
                     ),
                     const SizedBox(height: 20),
                     TextFormField(

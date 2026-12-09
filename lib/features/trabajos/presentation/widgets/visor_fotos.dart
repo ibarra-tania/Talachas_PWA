@@ -81,13 +81,13 @@ class _VisorFotosState extends State<VisorFotos> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Row(
                 children: [
-                  const Icon(Icons.verified_user_rounded, color: AppColors.primario, size: 18),
+                  Icon(Icons.verified_user_rounded, color: context.colores.primario, size: 18),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Sellada ${DateFormat.yMMMd('es_MX').add_Hm().format(sello.capturadoEn.toLocal())}'
                       ', GPS ±${sello.precisionM.round()} m',
-                      style: const TextStyle(color: AppColors.tintaSuave, fontSize: 13),
+                      style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
                     ),
                   ),
                 ],

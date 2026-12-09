@@ -14,6 +14,11 @@ import '../../../core/theme/breakpoints.dart';
 import '../../../core/ui/haptics.dart';
 import '../../../core/ui/vista_adaptativa.dart';
 import 'directorio_cubit.dart';
+import '../../descarga/presentation/descarga.dart';
+import '../../../app/sesion_notifier.dart';
+import '../../../core/theme/tokens.dart';
+import '../../../core/ui/web/estructura_web.dart';
+import 'widgets/hueco_oficio.dart';
 import 'widgets/tarjeta_maestro.dart';
 
 /// Directorio público de maestros (portada de la PWA, sin registro — HU-09).
@@ -68,10 +73,10 @@ class _DirectorioState extends State<_Directorio> {
     if (kIsWeb) {
       // Actualiza la barra de direcciones sin navegar (enlace compartible).
       SystemNavigator.routeInformationUpdated(
-        uri: Uri(path: '/', queryParameters: {
-          'oficio': ?o,
-          if (_colonia.text.trim().isNotEmpty) 'colonia': _colonia.text.trim(),
-        }),
+        uri: Uri(
+          path: '/',
+          queryParameters: {'oficio': ?o, if (_colonia.text.trim().isNotEmpty) 'colonia': _colonia.text.trim()},
+        ),
         replace: true,
       );
     }
@@ -79,54 +84,83 @@ class _DirectorioState extends State<_Directorio> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: BlocBuilder<DirectorioCubit, DirectorioState>(
-        builder: (context, s) {
-          return NotificationListener<ScrollNotification>(
-            onNotification: (n) {
-              if (n.metrics.extentAfter < 600) unawaited(context.read<DirectorioCubit>().masResultados());
-              return false;
-            },
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(child: _Portada(colonia: _colonia, estado: s, onBuscar: _buscar)),
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  sliver: SliverToBoxAdapter(child: _Centrado(child: _Encabezado(s))),
+    final lista = BlocBuilder<DirectorioCubit, DirectorioState>(
+      builder: (context, s) {
+        return NotificationListener<ScrollNotification>(
+          onNotification: (n) {
+            if (n.metrics.extentAfter < 600) unawaited(context.read<DirectorioCubit>().masResultados());
+            return false;
+          },
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: _Portada(colonia: _colonia, estado: s, onBuscar: _buscar),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                sliver: SliverToBoxAdapter(child: _Centrado(child: _Encabezado(s))),
+              ),
+              SliverPadding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: (MediaQuery.sizeOf(context).width - 1200).clamp(40, double.infinity) / 2,
                 ),
-                SliverPadding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: (MediaQuery.sizeOf(context).width - 1200).clamp(40, double.infinity) / 2,
+                sliver: switch (s) {
+                  DirectorioState(cargando: true) => SliverAdaptativo(
+                    cantidad: 6,
+                    constructor: (_, _, rejilla) => TarjetaMaestroSkeleton(enRejilla: rejilla),
                   ),
-                  sliver: switch (s) {
-                    DirectorioState(cargando: true) => SliverAdaptativo(
-                        cantidad: 6,
-                        constructor: (_, _, rejilla) => TarjetaMaestroSkeleton(enRejilla: rejilla),
-                      ),
-                    DirectorioState(maestros: []) => SliverToBoxAdapter(child: _SinResultados(sinConexion: s.sinConexion)),
-                    _ => SliverAdaptativo(
-                        cantidad: s.maestros.length,
-                        constructor: (c, i, rejilla) => TarjetaMaestro(
-                          perfil: s.maestros[i],
-                          enRejilla: rejilla,
-                          onTap: () {
-                            unawaited(Haptics.seleccion());
-                            c.push('/m/${s.maestros[i].slug}');
-                          },
-                        ),
-                      ),
-                  },
-                ),
-                SliverToBoxAdapter(
-                  child: s.cargandoMas
-                      ? const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator()))
-                      : const SizedBox(height: 24),
-                ),
-                const SliverToBoxAdapter(child: _Pie()),
+                  DirectorioState(maestros: []) => SliverToBoxAdapter(
+                    child: _SinResultados(sinConexion: s.sinConexion),
+                  ),
+                  _ => SliverAdaptativo(
+                    cantidad: s.maestros.length,
+                    constructor: (c, i, rejilla) => TarjetaMaestro(
+                      perfil: s.maestros[i],
+                      enRejilla: rejilla,
+                      onTap: () {
+                        unawaited(Haptics.seleccion());
+                        c.push('/m/${s.maestros[i].slug}');
+                      },
+                    ),
+                  ),
+                },
+              ),
+              SliverToBoxAdapter(
+                child: s.cargandoMas
+                    ? const Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    : const SizedBox(height: 24),
+              ),
+              const SliverToBoxAdapter(child: kIsWeb ? PieWeb() : _Pie()),
+            ],
+          ),
+        );
+      },
+    );
+    if (!kIsWeb) return Scaffold(body: lista);
+    // Web: mismo encabezado que la portada y la cuenta.
+    final sesion = sl<SesionNotifier>();
+    final compacto = context.claseTamano == ClaseTamano.compacta;
+    return Scaffold(
+      body: Column(
+        children: [
+          ListenableBuilder(
+            listenable: sesion,
+            builder: (context, _) => EncabezadoWeb(
+              acciones: [
+                if (!compacto)
+                  TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
+                if (sesion.autenticado)
+                  TextButton(onPressed: () => context.go('/cuenta'), child: const Text('Mi cuenta'))
+                else
+                  TextButton(onPressed: () => context.go('/entrar?desde=/directorio'), child: const Text('Entrar')),
               ],
             ),
-          );
-        },
+          ),
+          Expanded(child: lista),
+        ],
       ),
     );
   }
@@ -138,8 +172,9 @@ class _Centrado extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: child));
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: child),
+  );
 }
 
 /// Portada: en lugar de un eslogan, el visitante completa una frase con lo
@@ -156,22 +191,29 @@ class _Portada extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final compacta = context.claseTamano == ClaseTamano.compacta;
     final frase = (compacta ? t.headlineMedium : t.displayMedium)!;
-    final hueco = frase.copyWith(color: AppColors.primario);
+    final hueco = frase.copyWith(color: context.colores.tinta);
 
     return _Centrado(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(20, 16, 20, compacta ? 24 : 40),
+        padding: EdgeInsets.fromLTRB(
+          Espacio.s3,
+          kIsWeb ? Espacio.s6 : Espacio.s2,
+          Espacio.s3,
+          compacta ? Espacio.s3 : Espacio.s4,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Text('Talachas', style: AppTheme.rotulo(const TextStyle(fontSize: 28, fontWeight: FontWeight.w800))),
-                const Spacer(),
-                TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
-              ],
-            ),
-            SizedBox(height: compacta ? 24 : 56),
+            if (!kIsWeb) ...[
+              Row(
+                children: [
+                  Text('Talachas', style: AppTheme.rotulo(const TextStyle(fontSize: 24, fontWeight: FontWeight.w700))),
+                  const Spacer(),
+                  TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
+                ],
+              ),
+              SizedBox(height: compacta ? Espacio.s3 : Espacio.s6),
+            ],
             Semantics(
               header: true,
               label: 'Busca un maestro por oficio y colonia',
@@ -181,7 +223,7 @@ class _Portada extends StatelessWidget {
                 runSpacing: 4,
                 children: [
                   Text('Busco un', style: frase),
-                  _HuecoOficio(
+                  HuecoOficio(
                     valor: estado.oficio,
                     estilo: hueco,
                     onCambio: (o) => onBuscar(oficio: () => o),
@@ -192,17 +234,21 @@ class _Portada extends StatelessWidget {
                     child: TextField(
                       controller: colonia,
                       style: hueco,
-                      cursorColor: AppColors.primario,
+                      cursorColor: context.colores.primario,
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => onBuscar(),
                       decoration: InputDecoration(
                         hintText: 'mi colonia',
-                        hintStyle: frase.copyWith(color: AppColors.borde),
+                        hintStyle: frase.copyWith(color: context.colores.borde),
                         filled: false,
                         isDense: true,
                         contentPadding: const EdgeInsets.only(bottom: 4),
-                        enabledBorder: const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.tinta, width: 2)),
-                        focusedBorder: const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primario, width: 3)),
+                        enabledBorder: UnderlineInputBorder(
+                          borderSide: BorderSide(color: context.colores.tinta, width: 2),
+                        ),
+                        focusedBorder: UnderlineInputBorder(
+                          borderSide: BorderSide(color: context.colores.primario, width: 3),
+                        ),
                       ),
                     ),
                   ),
@@ -215,7 +261,7 @@ class _Portada extends StatelessWidget {
               child: Text(
                 'Aquí solo cuentan los trabajos que el cliente confirmó con un código de un solo uso. '
                 'Escríbele al maestro o pídele cotización sin crear cuenta.',
-                style: t.bodyLarge?.copyWith(color: AppColors.tintaSuave),
+                style: t.bodyLarge?.copyWith(color: context.colores.tintaSuave),
               ),
             ),
             const SizedBox(height: 20),
@@ -224,6 +270,7 @@ class _Portada extends StatelessWidget {
               icon: const Icon(Icons.search_rounded),
               label: const Text('Buscar maestros'),
             ),
+            if (kIsWeb) const AvisoDescarga(),
           ],
         ),
       ),
@@ -231,47 +278,6 @@ class _Portada extends StatelessWidget {
   }
 }
 
-/// Palabra subrayada dentro de la frase; al tocarla se elige el oficio.
-class _HuecoOficio extends StatelessWidget {
-  const _HuecoOficio({required this.valor, required this.estilo, required this.onCambio});
-
-  final String? valor;
-  final TextStyle estilo;
-  final ValueChanged<String?> onCambio;
-
-  static const _cualquiera = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final palabra = valor == null ? 'maestro' : oficios[valor]!.toLowerCase();
-    return PopupMenuButton<String>(
-      tooltip: 'Cambiar oficio',
-      initialValue: valor ?? _cualquiera,
-      onSelected: (v) => onCambio(v == _cualquiera ? null : v),
-      itemBuilder: (_) => [
-        const PopupMenuItem(value: _cualquiera, child: Text('Cualquier oficio')),
-        for (final e in oficios.entries.where((e) => e.key != 'otro')) PopupMenuItem(value: e.key, child: Text(e.value)),
-      ],
-      child: Semantics(
-        button: true,
-        label: 'Oficio: $palabra. Toca para cambiarlo',
-        child: ExcludeSemantics(
-          child: Container(
-            padding: const EdgeInsets.only(bottom: 4),
-            decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.tinta, width: 2))),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(palabra, style: estilo),
-                Icon(Icons.expand_more_rounded, color: AppColors.primario, size: (estilo.fontSize ?? 32) * 0.8),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
 /// "plomero" → "plomeros", "albañil" → "albañiles".
 String _plural(String? oficio) {
   final o = oficios[oficio]?.toLowerCase();
@@ -289,14 +295,20 @@ class _Encabezado extends StatelessWidget {
     final texto = s.cargando
         ? 'Buscando maestros…'
         : s.maestros.isEmpty
-            ? ''
-            : '${s.maestros.length}${s.hayMas ? '+' : ''} ${_plural(s.oficio)}'
-                '${s.colonia.isEmpty ? '' : ' en ${s.colonia}'}';
+        ? ''
+        : '${s.maestros.length}${s.hayMas ? '+' : ''} ${_plural(s.oficio)}'
+              '${s.colonia.isEmpty ? '' : ' en ${s.colonia}'}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: SizedBox(
         width: double.infinity,
-        child: Semantics(liveRegion: true, child: Text(texto, style: const TextStyle(color: AppColors.tintaSuave, fontWeight: FontWeight.w700))),
+        child: Semantics(
+          liveRegion: true,
+          child: Text(
+            texto,
+            style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700),
+          ),
+        ),
       ),
     );
   }
@@ -309,19 +321,19 @@ class _SinResultados extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 48),
-        child: Column(
-          children: [
-            Icon(sinConexion ? Icons.cloud_off_rounded : Icons.search_off_rounded, size: 56, color: AppColors.borde),
-            const SizedBox(height: 12),
-            Text(
-              sinConexion ? 'Sin conexión. Intenta de nuevo en un momento.' : 'No encontramos maestros con esos filtros.',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.tintaSuave),
-            ),
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 48),
+    child: Column(
+      children: [
+        Icon(sinConexion ? Icons.cloud_off_rounded : Icons.search_off_rounded, size: 56, color: context.colores.borde),
+        const SizedBox(height: 12),
+        Text(
+          sinConexion ? 'Sin conexión. Intenta de nuevo en un momento.' : 'No encontramos maestros con esos filtros.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: context.colores.tintaSuave),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _Pie extends StatelessWidget {
@@ -329,26 +341,29 @@ class _Pie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        color: AppColors.superficie,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
-        child: _Centrado(
-          child: Wrap(
-            spacing: 24,
-            runSpacing: 12,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
+    color: context.colores.superficie,
+    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+    child: _Centrado(
+      child: Wrap(
+        spacing: 24,
+        runSpacing: 12,
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            '¿Eres maestro? Registra tus trabajos en la app y comparte tu perfil.',
+            style: TextStyle(color: context.colores.tintaSuave),
+          ),
+          Wrap(
+            spacing: 8,
             children: [
-              const Text('¿Eres maestro? Registra tus trabajos en la app y comparte tu perfil.',
-                  style: TextStyle(color: AppColors.tintaSuave)),
-              Wrap(
-                spacing: 8,
-                children: [
-                  TextButton(onPressed: () => context.push('/aviso'), child: const Text('Aviso de privacidad')),
-                  TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
-                ],
-              ),
+              if (kIsWeb) const BotonDescarga(estilo: EstiloBotonDescarga.contorno, texto: 'Descargar la app'),
+              TextButton(onPressed: () => context.push('/aviso'), child: const Text('Aviso de privacidad')),
+              TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
             ],
           ),
-        ),
-      );
+        ],
+      ),
+    ),
+  );
 }

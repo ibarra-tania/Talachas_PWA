@@ -25,7 +25,7 @@ if (!existsSync(swPath)) {
 const SHELL_CANDIDATOS = [
   "index.html", "offline.html", "manifest.json", "flutter_bootstrap.js", "flutter.js",
   "main.dart.js", "main.dart.wasm", "main.dart.mjs",
-  "js/idb.js", "js/outbox.js", "js/arranque.js",
+  "js/idb.js", "js/outbox.js", "js/arranque.js", "js/instalar.js", "js/imagen.js",
   "favicon.png", "icons/Icon-192.png", "icons/Icon-512.png",
   "assets/FontManifest.json", "assets/AssetManifest.bin.json",
 ];

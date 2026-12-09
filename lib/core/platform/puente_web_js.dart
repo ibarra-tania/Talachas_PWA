@@ -18,6 +18,29 @@ external JSBoolean _supportsSync();
 @JS('talachas.push.subscribe')
 external JSPromise<JSString?> _subscribe(JSString vapidKey);
 
+// Funciones expuestas por web/js/instalar.js.
+@JS('talachas.instalar.estado')
+external JSString _estadoInstalacion();
+
+@JS('talachas.instalar.mostrar')
+external JSPromise<JSString> _mostrarInstalacion();
+
+@JS('talachas.instalar.alCambiar')
+external void _alCambiarInstalacion(JSFunction fn);
+
+@JS('talachas.instalar.plataforma')
+external JSString _plataforma();
+
+// Expuesta por web/js/imagen.js.
+@JS('talachas.imagen.elegir')
+external JSPromise<_ImagenJs?> _elegirImagen(JSNumber maxLado, JSNumber calidad);
+
+extension type _ImagenJs._(JSObject _) implements JSObject {
+  external JSUint8Array? get datos;
+  external JSString? get tipo;
+  external JSString? get error;
+}
+
 /// Implementación con `dart:js_interop` (compatible con dart2js y dart2wasm).
 PuenteWeb crearPuenteWeb() => _PuenteJs();
 
@@ -43,5 +66,50 @@ class _PuenteJs implements PuenteWeb {
     final r = await _subscribe(vapidPublicKey.toJS).toDart;
     if (r == null) return null;
     return (jsonDecode(r.toDart) as Map<String, dynamic>).cast<String, String>();
+  }
+
+  // Si instalar.js no cargó (caché vieja, bloqueador), no se ofrece instalar.
+  @override
+  EstadoInstalacion get estadoInstalacion {
+    try {
+      return EstadoInstalacion.desdeJs(_estadoInstalacion().toDart);
+    } on Object {
+      return EstadoInstalacion.noSoportada;
+    }
+  }
+
+  @override
+  Future<bool> instalarApp() async {
+    try {
+      return (await _mostrarInstalacion().toDart).toDart == 'aceptada';
+    } on Object {
+      return false;
+    }
+  }
+
+  @override
+  void escucharInstalacion(void Function() alCambiar) {
+    try {
+      _alCambiarInstalacion(alCambiar.toJS);
+    } on Object {
+      // Sin instalar.js: nada que escuchar.
+    }
+  }
+
+  @override
+  PlataformaVisitante get plataforma {
+    try {
+      return PlataformaVisitante.desdeJs(_plataforma().toDart);
+    } on Object {
+      return PlataformaVisitante.escritorio;
+    }
+  }
+
+  @override
+  Future<ImagenElegida?> elegirImagen({int maxLado = 512, double calidad = 0.85}) async {
+    final r = await _elegirImagen(maxLado.toJS, calidad.toJS).toDart;
+    if (r == null) return null;
+    if (r.error != null) throw const FormatException('No se pudo leer la imagen');
+    return ImagenElegida(r.datos!.toDart, r.tipo?.toDart ?? 'image/jpeg');
   }
 }

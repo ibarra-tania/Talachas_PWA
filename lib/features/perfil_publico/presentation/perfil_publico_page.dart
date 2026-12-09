@@ -71,12 +71,12 @@ class _Perfil extends StatelessWidget {
     final cabecera = _Cabecera(perfil: perfil);
     final contenido = <Widget>[
       if (obsoleto)
-        const Padding(
-          padding: EdgeInsets.only(bottom: 12),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
           child: Row(children: [
-            Icon(Icons.history_rounded, size: 16, color: AppColors.tintaSuave),
-            SizedBox(width: 6),
-            Text('Mostrando la última copia guardada', style: TextStyle(color: AppColors.tintaSuave)),
+            Icon(Icons.history_rounded, size: 16, color: context.colores.tintaSuave),
+            const SizedBox(width: 6),
+            Text('Mostrando la última copia guardada', style: TextStyle(color: context.colores.tintaSuave)),
           ]),
         ),
       _Seccion('Trabajos verificados (${perfil.trabajosVerificados})'),
@@ -86,7 +86,7 @@ class _Perfil extends StatelessWidget {
       const SizedBox(height: 24),
       _Seccion('Reseñas de clientes (${perfil.numResenas})'),
       if (perfil.resenas.isEmpty)
-        const Text('Aún no tiene reseñas.', style: TextStyle(color: AppColors.tintaSuave))
+        Text('Aún no tiene reseñas.', style: TextStyle(color: context.colores.tintaSuave))
       else
         for (final r in perfil.resenas) _Resena(r),
     ];
@@ -155,7 +155,7 @@ class _Cabecera extends StatelessWidget {
                               if (perfil.colonia != null || perfil.municipio != null)
                                 'en ${[perfil.colonia, perfil.municipio].whereType<String>().join(', ')}',
                             ].whereType<String>().join(' '),
-                            style: t.bodyLarge?.copyWith(color: AppColors.tintaSuave),
+                            style: t.bodyLarge?.copyWith(color: context.colores.tintaSuave),
                           ),
                         ],
                       ),
@@ -173,7 +173,7 @@ class _Cabecera extends StatelessWidget {
                 ),
                 if (perfil.insigniaAvalado) ...[
                   const SizedBox(height: 14),
-                  const _Insignia(Icons.workspace_premium_rounded, 'Avalado por otros maestros', AppColors.primario),
+                  _Insignia(Icons.workspace_premium_rounded, 'Avalado por otros maestros', context.colores.primario),
                 ],
                 const SizedBox(height: 18),
                 Row(
@@ -227,15 +227,15 @@ class _Galeria extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (trabajos.isEmpty) {
-      return const Text('Aún no hay trabajos verificados.', style: TextStyle(color: AppColors.tintaSuave));
+      return Text('Aún no hay trabajos verificados.', style: TextStyle(color: context.colores.tintaSuave));
     }
     final fecha = DateFormat.yMMMd('es_MX');
     Widget ficha(int i) {
       final t = trabajos[i];
       final foto = t.fotos.isEmpty
-          ? const ColoredBox(
-              color: AppColors.superficieAlta,
-              child: Center(child: Icon(Icons.handyman_rounded, color: AppColors.borde, size: 40)),
+          ? ColoredBox(
+              color: context.colores.superficieAlta,
+              child: Center(child: Icon(Icons.handyman_rounded, color: context.colores.borde, size: 40)),
             )
           : Image.network(
               t.fotos.first,
@@ -248,7 +248,7 @@ class _Galeria extends StatelessWidget {
                 child: child,
               ),
               loadingBuilder: (_, child, p) => p == null ? child : const Skeleton(height: double.infinity),
-              errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, color: AppColors.borde),
+              errorBuilder: (_, _, _) => Icon(Icons.broken_image_outlined, color: context.colores.borde),
             );
       final texto = Padding(
         padding: const EdgeInsets.all(10),
@@ -258,10 +258,10 @@ class _Galeria extends StatelessWidget {
             Text(t.titulo, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Row(children: [
-              const Icon(Icons.verified_rounded, size: 14, color: AppColors.sello),
+              Icon(Icons.verified_rounded, size: 14, color: context.colores.sello),
               const SizedBox(width: 4),
               Text('Confirmado ${fecha.format(t.verificadoEn.toLocal())}',
-                  style: const TextStyle(fontSize: 12, color: AppColors.tintaSuave)),
+                  style: TextStyle(fontSize: 12, color: context.colores.tintaSuave)),
             ]),
           ],
         ),
@@ -321,9 +321,9 @@ class _Resena extends StatelessWidget {
                     child: Row(children: [
                       for (var i = 1; i <= 5; i++)
                         Icon(i <= r.calificacion ? Icons.star_rounded : Icons.star_outline_rounded,
-                            size: 18, color: AppColors.primario),
+                            size: 18, color: context.colores.primario),
                       const SizedBox(width: 8),
-                      const Text('Cliente verificado', style: TextStyle(color: AppColors.tintaSuave, fontSize: 12)),
+                      Text('Cliente verificado', style: TextStyle(color: context.colores.tintaSuave, fontSize: 12)),
                     ]),
                   ),
                 ),
@@ -366,7 +366,7 @@ class _Dato extends StatelessWidget {
           Row(mainAxisSize: MainAxisSize.min, children: [
             Text(valor, style: AppTheme.rotulo(const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, height: 1))),
           ]),
-          Text(etiqueta, style: const TextStyle(fontSize: 13, color: AppColors.tintaSuave)),
+          Text(etiqueta, style: TextStyle(fontSize: 13, color: context.colores.tintaSuave)),
         ]),
       );
 }
@@ -392,7 +392,7 @@ class _Vacio extends StatelessWidget {
   Widget build(BuildContext context) => Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(texto, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.tintaSuave)),
+          child: Text(texto, textAlign: TextAlign.center, style: TextStyle(color: context.colores.tintaSuave)),
         ),
       );
 }

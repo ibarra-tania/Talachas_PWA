@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'puente_web_contrato.dart';
 
 export 'puente_web_contrato.dart';
@@ -19,4 +21,20 @@ class _PuenteNulo implements PuenteWeb {
 
   @override
   Future<Map<String, String>?> suscribirPush(String vapidPublicKey) async => null;
+
+  @override
+  EstadoInstalacion get estadoInstalacion => EstadoInstalacion.instalada;
+
+  @override
+  Future<bool> instalarApp() async => false;
+
+  @override
+  void escucharInstalacion(void Function() alCambiar) {}
+
+  @override
+  PlataformaVisitante get plataforma =>
+      defaultTargetPlatform == TargetPlatform.iOS ? PlataformaVisitante.ios : PlataformaVisitante.android;
+
+  @override
+  Future<ImagenElegida?> elegirImagen({int maxLado = 512, double calidad = 0.85}) async => null;
 }

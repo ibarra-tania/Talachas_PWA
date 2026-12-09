@@ -22,7 +22,7 @@ class TituloSeccion extends StatelessWidget {
             Expanded(
               child: Text(
                 texto,
-                style: AppTheme.rotulo(const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: AppColors.tinta, height: 1.1)),
+                style: AppTheme.rotulo(TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: context.colores.tinta, height: 1.1)),
               ),
             ),
             ?accion,
@@ -119,7 +119,7 @@ class TarjetaMetrica extends StatelessWidget {
                         style: AppTheme.rotulo(TextStyle(fontSize: 38, fontWeight: FontWeight.w800, color: color, height: 1)),
                       ),
                       const SizedBox(height: 2),
-                      Text(etiqueta, style: const TextStyle(color: AppColors.tintaSuave, fontSize: 12.5, height: 1.2)),
+                      Text(etiqueta, style: TextStyle(color: context.colores.tintaSuave, fontSize: 12.5, height: 1.2)),
                     ],
                   ),
                 ),
@@ -153,13 +153,14 @@ class AvatarIniciales extends StatelessWidget {
       height: tamano,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppColors.primario,
+        // Neutro: el amarillo queda para acciones; las iniciales no compiten.
+        color: context.colores.superficieAlta,
         borderRadius: BorderRadius.circular(tamano * 0.28),
-        border: Border.all(color: AppColors.sobrePrimario, width: 2),
+        border: Border.all(color: context.colores.borde),
       ),
       child: Text(
         iniciales,
-        style: AppTheme.rotulo(TextStyle(color: AppColors.sobrePrimario, fontWeight: FontWeight.w800, fontSize: tamano * 0.46)),
+        style: AppTheme.rotulo(TextStyle(color: context.colores.tinta, fontWeight: FontWeight.w600, fontSize: tamano * 0.4, letterSpacing: -0.5)),
       ),
     );
   }
@@ -168,7 +169,7 @@ class AvatarIniciales extends StatelessWidget {
 /// Recuadro informativo con ícono (ayuda contextual dentro de las pantallas).
 class AvisoInfo extends StatelessWidget {
   /// Crea el aviso.
-  const AvisoInfo({super.key, required this.texto, this.icono = Icons.info_outline_rounded, this.color = AppColors.tintaSuave, this.titulo});
+  const AvisoInfo({super.key, required this.texto, this.icono = Icons.info_outline_rounded, this.color, this.titulo});
 
   /// Título opcional en negritas.
   final String? titulo;
@@ -179,11 +180,13 @@ class AvisoInfo extends StatelessWidget {
   /// Ícono.
   final IconData icono;
 
-  /// Color de acento.
-  final Color color;
+  /// Color de acento (por omisión, el texto secundario).
+  final Color? color;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) {
+    final color = this.color ?? context.colores.tintaSuave;
+    return Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: color.withValues(alpha: 0.08),
@@ -203,11 +206,12 @@ class AvisoInfo extends StatelessWidget {
                     Text(titulo!, style: const TextStyle(fontWeight: FontWeight.w800)),
                     const SizedBox(height: 4),
                   ],
-                  Text(texto, style: const TextStyle(color: AppColors.tintaSuave, height: 1.4)),
+                  Text(texto, style: TextStyle(color: context.colores.tintaSuave, height: 1.4)),
                 ],
               ),
             ),
           ],
         ),
       );
+  }
 }

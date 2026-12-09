@@ -63,12 +63,12 @@ class _Paso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (Color c, IconData icono) = hecho
-        ? (AppColors.sello, Icons.check_rounded)
+        ? (context.colores.sello, Icons.check_rounded)
         : error
-            ? (AppColors.peligro, Icons.priority_high_rounded)
+            ? (context.colores.peligro, Icons.priority_high_rounded)
             : actual
                 ? (color, Icons.more_horiz_rounded)
-                : (AppColors.borde, Icons.circle_outlined);
+                : (context.colores.borde, Icons.circle_outlined);
     return Semantics(
       label: '$titulo: ${hecho ? 'listo' : actual ? 'en curso' : 'pendiente'}',
       child: IntrinsicHeight(
@@ -83,18 +83,18 @@ class _Paso extends StatelessWidget {
                     width: 28,
                     height: 28,
                     decoration: BoxDecoration(
-                      color: hecho || actual ? c.withValues(alpha: hecho ? 1 : 0.18) : AppColors.fondo,
+                      color: hecho || actual ? c.withValues(alpha: hecho ? 1 : 0.18) : context.colores.fondo,
                       shape: BoxShape.circle,
                       border: Border.all(color: c, width: 2),
                     ),
-                    child: Icon(icono, size: 16, color: hecho ? AppColors.sobrePrimario : c),
+                    child: Icon(icono, size: 16, color: hecho ? context.colores.sobrePrimario : c),
                   ),
                   if (!ultimo)
                     Expanded(
                       child: Container(
                         width: 2,
                         margin: const EdgeInsets.symmetric(vertical: 2),
-                        color: hecho ? AppColors.sello : AppColors.borde,
+                        color: hecho ? context.colores.sello : context.colores.borde,
                       ),
                     ),
                 ],
@@ -111,11 +111,11 @@ class _Paso extends StatelessWidget {
                       titulo,
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: hecho || actual ? AppColors.tinta : AppColors.tintaSuave,
+                        color: hecho || actual ? context.colores.tinta : context.colores.tintaSuave,
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(detalle, style: const TextStyle(color: AppColors.tintaSuave, fontSize: 12.5, height: 1.35)),
+                    Text(detalle, style: TextStyle(color: context.colores.tintaSuave, fontSize: 12.5, height: 1.35)),
                   ],
                 ),
               ),
