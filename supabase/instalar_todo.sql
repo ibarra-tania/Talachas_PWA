@@ -1165,6 +1165,7 @@ comment on column public.cotizaciones.aviso_version_id is 'Versión del aviso de
 create index cotizaciones_trabajador_idx on public.cotizaciones (trabajador_id, created_at desc);
 
 alter table public.cotizaciones enable row level security;
+revoke all on public.cotizaciones from anon, authenticated;
 grant select on public.cotizaciones to authenticated;
 grant update (estado) on public.cotizaciones to authenticated;
 
@@ -1189,6 +1190,7 @@ comment on table public.solicitudes_contacto is 'Conteo por IP con hash salado p
 
 create index solicitudes_contacto_ip_idx on public.solicitudes_contacto (ip_hash, tipo, created_at desc);
 alter table public.solicitudes_contacto enable row level security; -- sin políticas: nadie salvo service_role
+revoke all on public.solicitudes_contacto from anon, authenticated;
 
 -- Registra una solicitud si no excede los límites; devuelve false si los excede.
 create or replace function public.registrar_solicitud_contacto(
