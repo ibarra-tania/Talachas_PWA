@@ -161,7 +161,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: web, path: deploy/public }
       - name: Vercel (producción)
-        run: npx --yes vercel@39 deploy deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@39 --cwd deploy deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
