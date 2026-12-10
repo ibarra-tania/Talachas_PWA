@@ -25,9 +25,9 @@ class TrabajoRepositoryImpl implements TrabajoRepository {
     TrabajoRemoteDataSource? remoto,
     bool Function(String ruta)? existeArchivo,
     DateTime Function()? reloj,
-  })  : _remoto = remoto,
-        _existe = existeArchivo ?? archivos.existeArchivo,
-        _reloj = reloj ?? DateTime.now;
+  }) : _remoto = remoto,
+       _existe = existeArchivo ?? archivos.existeArchivo,
+       _reloj = reloj ?? DateTime.now;
 
   final LocalDatabaseService _local;
   final TrabajoRemoteDataSource? _remoto;
@@ -70,7 +70,9 @@ class TrabajoRepositoryImpl implements TrabajoRepository {
     final remoto = _remoto;
     if (remoto == null || remoto.uidActual == null) return const Ok(0);
     try {
-      final subidos = (await _local.obtenerTrabajos()).where((t) => t.estadoSync == EstadoSync.sincronizado).toList();
+      final subidos = (await _local.obtenerTrabajos())
+          .where((t) => t.estadoSync == EstadoSync.sincronizado)
+          .toList();
       if (subidos.isEmpty) return const Ok(0);
       final enServidor = await remoto.estados([for (final t in subidos) t.id]);
       var cambios = 0;
@@ -88,7 +90,9 @@ class TrabajoRepositoryImpl implements TrabajoRepository {
   }
 
   @override
-  Future<Map<String, FuenteFoto>> fuentesFotos(List<FotoEvidencia> fotos) async {
+  Future<Map<String, FuenteFoto>> fuentesFotos(
+    List<FotoEvidencia> fotos,
+  ) async {
     final resultado = <String, FuenteFoto>{};
     final porFirmar = <String, String>{}; // fotoId → ruta remota
     final uid = _remoto?.uidActual;

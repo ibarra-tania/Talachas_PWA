@@ -6,7 +6,12 @@ import '../../../../core/theme/app_colors.dart';
 /// Palabra subrayada dentro de la frase; al tocarla se elige el oficio.
 class HuecoOficio extends StatelessWidget {
   /// Crea el selector.
-  const HuecoOficio({super.key, required this.valor, required this.estilo, required this.onCambio});
+  const HuecoOficio({
+    super.key,
+    required this.valor,
+    required this.estilo,
+    required this.onCambio,
+  });
 
   /// Llave del oficio elegido (`null` = cualquiera).
   final String? valor;
@@ -27,8 +32,12 @@ class HuecoOficio extends StatelessWidget {
       initialValue: valor ?? _cualquiera,
       onSelected: (v) => onCambio(v == _cualquiera ? null : v),
       itemBuilder: (_) => [
-        const PopupMenuItem(value: _cualquiera, child: Text('Cualquier oficio')),
-        for (final e in oficios.entries.where((e) => e.key != 'otro')) PopupMenuItem(value: e.key, child: Text(e.value)),
+        const PopupMenuItem(
+          value: _cualquiera,
+          child: Text('Cualquier oficio'),
+        ),
+        for (final e in oficios.entries.where((e) => e.key != 'otro'))
+          PopupMenuItem(value: e.key, child: Text(e.value)),
       ],
       child: Semantics(
         button: true,
@@ -36,12 +45,23 @@ class HuecoOficio extends StatelessWidget {
         child: ExcludeSemantics(
           child: Container(
             padding: const EdgeInsets.only(bottom: 4),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: estilo.color ?? context.colores.tinta, width: 2))),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: estilo.color ?? context.colores.tinta,
+                  width: 2,
+                ),
+              ),
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(palabra, style: estilo),
-                Icon(Icons.expand_more_rounded, color: estilo.color ?? context.colores.tinta, size: (estilo.fontSize ?? 32) * 0.8),
+                Icon(
+                  Icons.expand_more_rounded,
+                  color: estilo.color ?? context.colores.tinta,
+                  size: (estilo.fontSize ?? 32) * 0.8,
+                ),
               ],
             ),
           ),

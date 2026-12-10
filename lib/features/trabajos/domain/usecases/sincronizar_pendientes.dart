@@ -7,7 +7,11 @@ import '../repositories/sync_queue_repository.dart';
 /// avance (sin red, o todos en backoff), evitando ciclos infinitos.
 class SincronizarPendientes {
   /// Crea el caso de uso.
-  const SincronizarPendientes(this._cola, {this.tamanoLote = 10, this.maxLotes = 10});
+  const SincronizarPendientes(
+    this._cola, {
+    this.tamanoLote = 10,
+    this.maxLotes = 10,
+  });
 
   final SyncQueueRepository _cola;
 
@@ -28,6 +32,11 @@ class SincronizarPendientes {
       restantes = r.restantes;
       if (r.enviados == 0 || r.restantes == 0) break;
     }
-    return ReporteSync(enviados: enviados, fallidos: fallidos, restantes: restantes, omitidos: omitidos);
+    return ReporteSync(
+      enviados: enviados,
+      fallidos: fallidos,
+      restantes: restantes,
+      omitidos: omitidos,
+    );
   }
 }

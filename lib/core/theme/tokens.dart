@@ -39,7 +39,8 @@ abstract final class Espacio {
   static const double anchoLectura = 640;
 
   /// Margen lateral según el ancho de la ventana.
-  static double margen(double ancho) => ancho >= 1024 ? s6 : (ancho >= 600 ? s4 : s3);
+  static double margen(double ancho) =>
+      ancho >= 1024 ? s6 : (ancho >= 600 ? s4 : s3);
 }
 
 /// Radios por jerarquía (no un radio único para todo).

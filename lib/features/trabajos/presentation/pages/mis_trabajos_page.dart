@@ -32,17 +32,18 @@ enum FiltroTrabajos {
   final String etiqueta;
 
   /// Lee el parámetro `f` de la URL.
-  static FiltroTrabajos desdeParametro(String? f) =>
-      FiltroTrabajos.values.firstWhere((v) => v.name == f, orElse: () => FiltroTrabajos.todos);
+  static FiltroTrabajos desdeParametro(String? f) => FiltroTrabajos.values
+      .firstWhere((v) => v.name == f, orElse: () => FiltroTrabajos.todos);
 
   /// `true` si [t] pertenece al filtro.
   bool incluye(Trabajo t) => switch (this) {
-        FiltroTrabajos.todos => true,
-        FiltroTrabajos.confirmar =>
-          t.estadoSync == EstadoSync.sincronizado && t.estado == EstadoTrabajo.pendienteConfirmacion,
-        FiltroTrabajos.verificados => t.estado == EstadoTrabajo.verificado,
-        FiltroTrabajos.telefono => t.estadoSync != EstadoSync.sincronizado,
-      };
+    FiltroTrabajos.todos => true,
+    FiltroTrabajos.confirmar =>
+      t.estadoSync == EstadoSync.sincronizado &&
+          t.estado == EstadoTrabajo.pendienteConfirmacion,
+    FiltroTrabajos.verificados => t.estado == EstadoTrabajo.verificado,
+    FiltroTrabajos.telefono => t.estadoSync != EstadoSync.sincronizado,
+  };
 }
 
 /// Panel "Trabajos": todos los registros con su estado, filtrables.
@@ -65,7 +66,8 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
   @override
   void didUpdateWidget(MisTrabajosPage old) {
     super.didUpdateWidget(old);
-    if (old.filtroInicial != widget.filtroInicial) _filtro = widget.filtroInicial;
+    if (old.filtroInicial != widget.filtroInicial)
+      _filtro = widget.filtroInicial;
   }
 
   Future<void> _actualizar() async {
@@ -113,12 +115,16 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
-                          label: Text('${f.etiqueta} (${todos.where(f.incluye).length})'),
+                          label: Text(
+                            '${f.etiqueta} (${todos.where(f.incluye).length})',
+                          ),
                           selected: _filtro == f,
                           showCheckmark: false,
                           labelStyle: TextStyle(
                             fontWeight: FontWeight.w800,
-                            color: _filtro == f ? context.colores.sobrePrimario : context.colores.tinta,
+                            color: _filtro == f
+                                ? context.colores.sobrePrimario
+                                : context.colores.tinta,
                           ),
                           onSelected: (_) => setState(() => _filtro = f),
                         ),
@@ -137,7 +143,9 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
                             Center(
                               child: Text(
                                 'No hay trabajos en "${_filtro.etiqueta}".',
-                                style: TextStyle(color: context.colores.tintaSuave),
+                                style: TextStyle(
+                                  color: context.colores.tintaSuave,
+                                ),
                               ),
                             ),
                           ],
@@ -146,7 +154,8 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
                           physics: const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.fromLTRB(16, 4, 16, 104),
                           itemCount: visibles.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: 12),
                           itemBuilder: (_, i) => TarjetaTrabajo(visibles[i]),
                         ),
                 ),
@@ -164,28 +173,31 @@ class _SinTrabajos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Sello.vacio(),
-              const SizedBox(height: 24),
-              Text('Registra tu primer trabajo', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Text(
-                'Toma fotos del antes, durante y después. Funciona aunque no tengas señal.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: context.colores.tintaSuave),
-              ),
-              const SizedBox(height: 20),
-              FilledButton.icon(
-                onPressed: () => context.push('/captura'),
-                icon: const Icon(Icons.photo_camera_rounded),
-                label: const Text('Nuevo trabajo'),
-              ),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Sello.vacio(),
+          const SizedBox(height: 24),
+          Text(
+            'Registra tu primer trabajo',
+            style: Theme.of(context).textTheme.titleLarge,
           ),
-        ),
-      );
+          const SizedBox(height: 8),
+          Text(
+            'Toma fotos del antes, durante y después. Funciona aunque no tengas señal.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: context.colores.tintaSuave),
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            onPressed: () => context.push('/captura'),
+            icon: const Icon(Icons.photo_camera_rounded),
+            label: const Text('Nuevo trabajo'),
+          ),
+        ],
+      ),
+    ),
+  );
 }

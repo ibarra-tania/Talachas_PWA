@@ -22,7 +22,10 @@ sealed class Failure extends Equatable {
 /// Sin conexión o tiempo de espera agotado. Es reintentable.
 final class NetworkFailure extends Failure {
   /// Crea un fallo de red.
-  const NetworkFailure([super.mensaje = 'Sin conexión. Lo guardamos y lo enviamos al volver la señal.']);
+  const NetworkFailure([
+    super.mensaje =
+        'Sin conexión. Lo guardamos y lo enviamos al volver la señal.',
+  ]);
 }
 
 /// El servidor rechazó la operación (RLS, validación, conflicto).

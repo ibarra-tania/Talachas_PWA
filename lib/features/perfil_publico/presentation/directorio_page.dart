@@ -42,7 +42,9 @@ class DirectorioPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final oficioValido = oficios.containsKey(oficio) ? oficio : null;
     return BlocProvider(
-      create: (_) => DirectorioCubit(sl())..buscar(oficio: oficioValido, colonia: colonia ?? ''),
+      create: (_) =>
+          DirectorioCubit(sl())
+            ..buscar(oficio: oficioValido, colonia: colonia ?? ''),
       child: _Directorio(coloniaInicial: colonia ?? ''),
     );
   }
@@ -75,7 +77,11 @@ class _DirectorioState extends State<_Directorio> {
       SystemNavigator.routeInformationUpdated(
         uri: Uri(
           path: '/',
-          queryParameters: {'oficio': ?o, if (_colonia.text.trim().isNotEmpty) 'colonia': _colonia.text.trim()},
+          queryParameters: {
+            'oficio': ?o,
+            if (_colonia.text.trim().isNotEmpty)
+              'colonia': _colonia.text.trim(),
+          },
         ),
         replace: true,
       );
@@ -88,26 +94,39 @@ class _DirectorioState extends State<_Directorio> {
       builder: (context, s) {
         return NotificationListener<ScrollNotification>(
           onNotification: (n) {
-            if (n.metrics.extentAfter < 600) unawaited(context.read<DirectorioCubit>().masResultados());
+            if (n.metrics.extentAfter < 600)
+              unawaited(context.read<DirectorioCubit>().masResultados());
             return false;
           },
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
-                child: _Portada(colonia: _colonia, estado: s, onBuscar: _buscar),
+                child: _Portada(
+                  colonia: _colonia,
+                  estado: s,
+                  onBuscar: _buscar,
+                ),
               ),
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                sliver: SliverToBoxAdapter(child: _Centrado(child: _Encabezado(s))),
+                sliver: SliverToBoxAdapter(
+                  child: _Centrado(child: _Encabezado(s)),
+                ),
               ),
               SliverPadding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: (MediaQuery.sizeOf(context).width - 1200).clamp(40, double.infinity) / 2,
+                  horizontal:
+                      (MediaQuery.sizeOf(context).width - 1200).clamp(
+                        40,
+                        double.infinity,
+                      ) /
+                      2,
                 ),
                 sliver: switch (s) {
                   DirectorioState(cargando: true) => SliverAdaptativo(
                     cantidad: 6,
-                    constructor: (_, _, rejilla) => TarjetaMaestroSkeleton(enRejilla: rejilla),
+                    constructor: (_, _, rejilla) =>
+                        TarjetaMaestroSkeleton(enRejilla: rejilla),
                   ),
                   DirectorioState(maestros: []) => SliverToBoxAdapter(
                     child: _SinResultados(sinConexion: s.sinConexion),
@@ -151,11 +170,20 @@ class _DirectorioState extends State<_Directorio> {
             builder: (context, _) => EncabezadoWeb(
               acciones: [
                 if (!compacto)
-                  TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
+                  TextButton(
+                    onPressed: () => context.push('/confirmar'),
+                    child: const Text('Confirmar un trabajo'),
+                  ),
                 if (sesion.autenticado)
-                  TextButton(onPressed: () => context.go('/cuenta'), child: const Text('Mi cuenta'))
+                  TextButton(
+                    onPressed: () => context.go('/cuenta'),
+                    child: const Text('Mi cuenta'),
+                  )
                 else
-                  TextButton(onPressed: () => context.go('/entrar?desde=/directorio'), child: const Text('Entrar')),
+                  TextButton(
+                    onPressed: () => context.go('/entrar?desde=/directorio'),
+                    child: const Text('Entrar'),
+                  ),
               ],
             ),
           ),
@@ -173,14 +201,21 @@ class _Centrado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-    child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: child),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 1160),
+      child: child,
+    ),
   );
 }
 
 /// Portada: en lugar de un eslogan, el visitante completa una frase con lo
 /// que necesita — "Busco un plomero en Centro" — y esa frase ES el buscador.
 class _Portada extends StatelessWidget {
-  const _Portada({required this.colonia, required this.estado, required this.onBuscar});
+  const _Portada({
+    required this.colonia,
+    required this.estado,
+    required this.onBuscar,
+  });
 
   final TextEditingController colonia;
   final DirectorioState estado;
@@ -207,9 +242,20 @@ class _Portada extends StatelessWidget {
             if (!kIsWeb) ...[
               Row(
                 children: [
-                  Text('Talachas', style: AppTheme.rotulo(const TextStyle(fontSize: 24, fontWeight: FontWeight.w700))),
+                  Text(
+                    'Talachas',
+                    style: AppTheme.rotulo(
+                      const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                   const Spacer(),
-                  TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
+                  TextButton(
+                    onPressed: () => context.push('/confirmar'),
+                    child: const Text('Confirmar un trabajo'),
+                  ),
                 ],
               ),
               SizedBox(height: compacta ? Espacio.s3 : Espacio.s6),
@@ -244,10 +290,16 @@ class _Portada extends StatelessWidget {
                         isDense: true,
                         contentPadding: const EdgeInsets.only(bottom: 4),
                         enabledBorder: UnderlineInputBorder(
-                          borderSide: BorderSide(color: context.colores.tinta, width: 2),
+                          borderSide: BorderSide(
+                            color: context.colores.tinta,
+                            width: 2,
+                          ),
                         ),
                         focusedBorder: UnderlineInputBorder(
-                          borderSide: BorderSide(color: context.colores.primario, width: 3),
+                          borderSide: BorderSide(
+                            color: context.colores.primario,
+                            width: 3,
+                          ),
                         ),
                       ),
                     ),
@@ -306,7 +358,10 @@ class _Encabezado extends StatelessWidget {
           liveRegion: true,
           child: Text(
             texto,
-            style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700),
+            style: TextStyle(
+              color: context.colores.tintaSuave,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ),
@@ -324,10 +379,16 @@ class _SinResultados extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 48),
     child: Column(
       children: [
-        Icon(sinConexion ? Icons.cloud_off_rounded : Icons.search_off_rounded, size: 56, color: context.colores.borde),
+        Icon(
+          sinConexion ? Icons.cloud_off_rounded : Icons.search_off_rounded,
+          size: 56,
+          color: context.colores.borde,
+        ),
         const SizedBox(height: 12),
         Text(
-          sinConexion ? 'Sin conexión. Intenta de nuevo en un momento.' : 'No encontramos maestros con esos filtros.',
+          sinConexion
+              ? 'Sin conexión. Intenta de nuevo en un momento.'
+              : 'No encontramos maestros con esos filtros.',
           textAlign: TextAlign.center,
           style: TextStyle(color: context.colores.tintaSuave),
         ),
@@ -357,9 +418,19 @@ class _Pie extends StatelessWidget {
           Wrap(
             spacing: 8,
             children: [
-              if (kIsWeb) const BotonDescarga(estilo: EstiloBotonDescarga.contorno, texto: 'Descargar la app'),
-              TextButton(onPressed: () => context.push('/aviso'), child: const Text('Aviso de privacidad')),
-              TextButton(onPressed: () => context.push('/confirmar'), child: const Text('Confirmar un trabajo')),
+              if (kIsWeb)
+                const BotonDescarga(
+                  estilo: EstiloBotonDescarga.contorno,
+                  texto: 'Descargar la app',
+                ),
+              TextButton(
+                onPressed: () => context.push('/aviso'),
+                child: const Text('Aviso de privacidad'),
+              ),
+              TextButton(
+                onPressed: () => context.push('/confirmar'),
+                child: const Text('Confirmar un trabajo'),
+              ),
             ],
           ),
         ],

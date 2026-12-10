@@ -28,15 +28,20 @@ abstract final class AppTheme {
   static const double radioHoja = Radios.hoja;
 
   /// Familia de títulos (Archivo SemiBold salvo que [base] diga otra cosa).
-  static TextStyle rotulo([TextStyle? base]) =>
-      GoogleFonts.archivo(textStyle: (base ?? const TextStyle()).copyWith(fontWeight: base?.fontWeight ?? FontWeight.w600));
+  static TextStyle rotulo([TextStyle? base]) => GoogleFonts.archivo(
+    textStyle: (base ?? const TextStyle()).copyWith(
+      fontWeight: base?.fontWeight ?? FontWeight.w600,
+    ),
+  );
 
   /// Familia de lectura.
-  static TextStyle lectura([TextStyle? base]) => GoogleFonts.archivo(textStyle: base);
+  static TextStyle lectura([TextStyle? base]) =>
+      GoogleFonts.archivo(textStyle: base);
 
   /// Cifras tabulares: precios, códigos QR de respaldo, conteos que cambian.
   static TextStyle cifras([TextStyle? base]) =>
-      GoogleFonts.archivo(textStyle: base).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+      GoogleFonts.archivo(textStyle: base)
+          .copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
   /// Tema claro.
   static ThemeData get claro => _construir(AppColors.claro);
@@ -71,11 +76,26 @@ abstract final class AppTheme {
       onInverseSurface: c.fondo,
     );
 
-    final base = ThemeData(useMaterial3: true, colorScheme: scheme, brightness: c.brillo);
-    final cuerpo = GoogleFonts.archivoTextTheme(base.textTheme).apply(bodyColor: c.tinta, displayColor: c.tinta);
+    final base = ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      brightness: c.brillo,
+    );
+    final cuerpo = GoogleFonts.archivoTextTheme(base.textTheme)
+        .apply(bodyColor: c.tinta, displayColor: c.tinta);
 
-    TextStyle? t(TextStyle? s, double tamano, double linea, {FontWeight peso = FontWeight.w600, double tracking = 0}) =>
-        s?.copyWith(fontSize: tamano, height: linea / tamano, fontWeight: peso, letterSpacing: tracking);
+    TextStyle? t(
+      TextStyle? s,
+      double tamano,
+      double linea, {
+      FontWeight peso = FontWeight.w600,
+      double tracking = 0,
+    }) => s?.copyWith(
+      fontSize: tamano,
+      height: linea / tamano,
+      fontWeight: peso,
+      letterSpacing: tracking,
+    );
 
     final texto = cuerpo.copyWith(
       displayLarge: t(cuerpo.displayLarge, 56, 64, tracking: -1.4),
@@ -89,21 +109,38 @@ abstract final class AppTheme {
       titleSmall: t(cuerpo.titleSmall, 16, 24),
       bodyLarge: t(cuerpo.bodyLarge, 18, 28, peso: FontWeight.w400),
       bodyMedium: t(cuerpo.bodyMedium, 16, 24, peso: FontWeight.w400),
-      bodySmall: t(cuerpo.bodySmall, 14, 20, peso: FontWeight.w400)?.copyWith(color: c.tintaSuave),
+      bodySmall: t(
+        cuerpo.bodySmall,
+        14,
+        20,
+        peso: FontWeight.w400,
+      )?.copyWith(color: c.tintaSuave),
       labelLarge: t(cuerpo.labelLarge, 16, 24),
       labelMedium: t(cuerpo.labelMedium, 14, 20),
       labelSmall: t(cuerpo.labelSmall, 12, 16, peso: FontWeight.w500),
     );
 
-    final control = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radios.control));
-    const etiquetaBoton = TextStyle(fontSize: 16, height: 1.5, fontWeight: FontWeight.w600, letterSpacing: 0);
-    OutlineInputBorder linea(Color color, [double ancho = 1]) => OutlineInputBorder(
+    final control = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Radios.control),
+    );
+    const etiquetaBoton = TextStyle(
+      fontSize: 16,
+      height: 1.5,
+      fontWeight: FontWeight.w600,
+      letterSpacing: 0,
+    );
+    OutlineInputBorder linea(Color color, [double ancho = 1]) =>
+        OutlineInputBorder(
           borderRadius: BorderRadius.circular(Radios.control),
           borderSide: BorderSide(color: color, width: ancho),
         );
     // Foco visible para teclado: anillo de 2 px del color de la tinta.
-    WidgetStateProperty<BorderSide?> contorno(Color normal) => WidgetStateProperty.resolveWith(
-          (s) => BorderSide(color: s.contains(WidgetState.focused) ? c.primario : normal, width: s.contains(WidgetState.focused) ? 2 : 1),
+    WidgetStateProperty<BorderSide?> contorno(Color normal) =>
+        WidgetStateProperty.resolveWith(
+          (s) => BorderSide(
+            color: s.contains(WidgetState.focused) ? c.primario : normal,
+            width: s.contains(WidgetState.focused) ? 2 : 1,
+          ),
         );
 
     return base.copyWith(
@@ -123,7 +160,9 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: rotulo(TextStyle(fontSize: 21, height: 28 / 21, color: c.tinta)),
+        titleTextStyle: rotulo(
+          TextStyle(fontSize: 21, height: 28 / 21, color: c.tinta),
+        ),
         shape: Border(bottom: BorderSide(color: c.borde)),
       ),
       cardTheme: CardThemeData(
@@ -138,26 +177,37 @@ abstract final class AppTheme {
       ),
       dividerTheme: DividerThemeData(color: c.borde, thickness: 1, space: 1),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          minimumSize: const Size(64, 48),
-          padding: const EdgeInsets.symmetric(horizontal: Espacio.s3, vertical: Espacio.s1),
-          backgroundColor: c.acento,
-          foregroundColor: c.sobreAcento,
-          disabledBackgroundColor: c.superficieAlta,
-          disabledForegroundColor: c.tintaSuave,
-          textStyle: etiquetaBoton,
-          shape: control,
-        ).copyWith(
-          overlayColor: WidgetStatePropertyAll(c.sobreAcento.withValues(alpha: 0.08)),
-          side: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.focused) ? BorderSide(color: c.tinta, width: 2) : BorderSide.none,
-          ),
-        ),
+        style:
+            FilledButton.styleFrom(
+              minimumSize: const Size(64, 48),
+              padding: const EdgeInsets.symmetric(
+                horizontal: Espacio.s3,
+                vertical: Espacio.s1,
+              ),
+              backgroundColor: c.acento,
+              foregroundColor: c.sobreAcento,
+              disabledBackgroundColor: c.superficieAlta,
+              disabledForegroundColor: c.tintaSuave,
+              textStyle: etiquetaBoton,
+              shape: control,
+            ).copyWith(
+              overlayColor: WidgetStatePropertyAll(
+                c.sobreAcento.withValues(alpha: 0.08),
+              ),
+              side: WidgetStateProperty.resolveWith(
+                (s) => s.contains(WidgetState.focused)
+                    ? BorderSide(color: c.tinta, width: 2)
+                    : BorderSide.none,
+              ),
+            ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(64, 48),
-          padding: const EdgeInsets.symmetric(horizontal: Espacio.s3, vertical: Espacio.s1),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Espacio.s3,
+            vertical: Espacio.s1,
+          ),
           foregroundColor: c.tinta,
           backgroundColor: c.superficie,
           textStyle: etiquetaBoton,
@@ -169,10 +219,15 @@ abstract final class AppTheme {
           foregroundColor: c.tinta,
           textStyle: etiquetaBoton,
           shape: control,
-          padding: const EdgeInsets.symmetric(horizontal: Espacio.s2, vertical: Espacio.s1),
+          padding: const EdgeInsets.symmetric(
+            horizontal: Espacio.s2,
+            vertical: Espacio.s1,
+          ),
         ),
       ),
-      iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(foregroundColor: c.tinta)),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(foregroundColor: c.tinta),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: c.acento,
         foregroundColor: c.sobreAcento,
@@ -180,13 +235,18 @@ abstract final class AppTheme {
         focusElevation: 0,
         hoverElevation: 0,
         highlightElevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radios.ficha)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radios.ficha),
+        ),
         extendedTextStyle: etiquetaBoton,
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: c.superficie,
-        contentPadding: const EdgeInsets.symmetric(horizontal: Espacio.s2, vertical: Espacio.s2),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: Espacio.s2,
+          vertical: Espacio.s2,
+        ),
         border: linea(c.borde),
         enabledBorder: linea(c.tinta.withValues(alpha: 0.2)),
         focusedBorder: linea(c.primario, 2),
@@ -196,12 +256,18 @@ abstract final class AppTheme {
         hintStyle: TextStyle(color: c.tintaSuave.withValues(alpha: 0.8)),
         floatingLabelStyle: WidgetStateTextStyle.resolveWith(
           (s) => TextStyle(
-            color: s.contains(WidgetState.error) ? c.peligro : (s.contains(WidgetState.focused) ? c.primario : c.tintaSuave),
+            color: s.contains(WidgetState.error)
+                ? c.peligro
+                : (s.contains(WidgetState.focused) ? c.primario : c.tintaSuave),
             fontWeight: FontWeight.w600,
           ),
         ),
         errorStyle: TextStyle(color: c.peligro, fontSize: 14, height: 20 / 14),
-        helperStyle: TextStyle(color: c.tintaSuave, fontSize: 14, height: 20 / 14),
+        helperStyle: TextStyle(
+          color: c.tintaSuave,
+          fontSize: 14,
+          height: 20 / 14,
+        ),
         prefixIconColor: c.tintaSuave,
         suffixIconColor: c.tintaSuave,
       ),
@@ -211,9 +277,15 @@ abstract final class AppTheme {
         checkmarkColor: c.fondo,
         side: BorderSide(color: c.borde),
         labelStyle: TextStyle(fontWeight: FontWeight.w600, color: c.tinta),
-        secondaryLabelStyle: TextStyle(fontWeight: FontWeight.w600, color: c.fondo),
+        secondaryLabelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: c.fondo,
+        ),
         shape: const StadiumBorder(),
-        padding: const EdgeInsets.symmetric(horizontal: Espacio.s1, vertical: Espacio.s05),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Espacio.s1,
+          vertical: Espacio.s05,
+        ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: SegmentedButton.styleFrom(
@@ -228,7 +300,9 @@ abstract final class AppTheme {
         labelColor: c.tinta,
         unselectedLabelColor: c.tintaSuave,
         labelStyle: etiquetaBoton,
-        unselectedLabelStyle: etiquetaBoton.copyWith(fontWeight: FontWeight.w500),
+        unselectedLabelStyle: etiquetaBoton.copyWith(
+          fontWeight: FontWeight.w500,
+        ),
         indicatorColor: c.acento,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: c.borde,
@@ -238,28 +312,43 @@ abstract final class AppTheme {
         backgroundColor: c.superficie,
         surfaceTintColor: Colors.transparent,
         modalBackgroundColor: c.superficie,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(Radios.hoja))),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(Radios.hoja),
+          ),
+        ),
         showDragHandle: true,
         dragHandleColor: c.borde,
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: c.superficie,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radios.ficha), side: BorderSide(color: c.borde)),
-        titleTextStyle: rotulo(TextStyle(fontSize: 21, height: 28 / 21, color: c.tinta)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radios.ficha),
+          side: BorderSide(color: c.borde),
+        ),
+        titleTextStyle: rotulo(
+          TextStyle(fontSize: 21, height: 28 / 21, color: c.tinta),
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: c.superficie,
         surfaceTintColor: Colors.transparent,
         indicatorColor: c.acento,
         iconTheme: WidgetStateProperty.resolveWith(
-          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? c.sobreAcento : c.tintaSuave),
+          (s) => IconThemeData(
+            color: s.contains(WidgetState.selected)
+                ? c.sobreAcento
+                : c.tintaSuave,
+          ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => TextStyle(
             fontSize: 12,
             height: 16 / 12,
-            fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500,
+            fontWeight: s.contains(WidgetState.selected)
+                ? FontWeight.w600
+                : FontWeight.w500,
             color: s.contains(WidgetState.selected) ? c.tinta : c.tintaSuave,
           ),
         ),
@@ -271,13 +360,27 @@ abstract final class AppTheme {
         unselectedIconTheme: IconThemeData(color: c.tintaSuave),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.sobreAcento : c.tintaSuave),
-        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.acento : c.superficieAlta),
-        trackOutlineColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.acento : c.borde),
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) =>
+              s.contains(WidgetState.selected) ? c.sobreAcento : c.tintaSuave,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.acento : c.superficieAlta,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.acento : c.borde,
+        ),
       ),
-      radioTheme: RadioThemeData(fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.tinta : c.tintaSuave)),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? c.tinta : c.tintaSuave,
+        ),
+      ),
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.tinta : Colors.transparent),
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) =>
+              s.contains(WidgetState.selected) ? c.tinta : Colors.transparent,
+        ),
         checkColor: WidgetStatePropertyAll(c.fondo),
         side: BorderSide(color: c.tintaSuave, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
@@ -286,26 +389,39 @@ abstract final class AppTheme {
         iconColor: c.tintaSuave,
         textColor: c.tinta,
         contentPadding: const EdgeInsets.symmetric(horizontal: Espacio.s2),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radios.control)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radios.control),
+        ),
       ),
       tooltipTheme: TooltipThemeData(
-        decoration: BoxDecoration(color: c.tinta, borderRadius: BorderRadius.circular(Radios.control)),
+        decoration: BoxDecoration(
+          color: c.tinta,
+          borderRadius: BorderRadius.circular(Radios.control),
+        ),
         textStyle: TextStyle(color: c.fondo, fontSize: 14),
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: c.superficie,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radios.ficha), side: BorderSide(color: c.borde)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radios.ficha),
+          side: BorderSide(color: c.borde),
+        ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: c.tinta,
         contentTextStyle: TextStyle(color: c.fondo, fontSize: 16),
         actionTextColor: c.esOscuro ? c.fondo : c.acento,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radios.control)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radios.control),
+        ),
       ),
-      progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primario, linearTrackColor: c.superficieAlta),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: c.primario,
+        linearTrackColor: c.superficieAlta,
+      ),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: c.tinta,
         selectionColor: c.acento.withValues(alpha: 0.4),

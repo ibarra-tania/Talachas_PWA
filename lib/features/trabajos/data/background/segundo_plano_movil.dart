@@ -23,13 +23,18 @@ void callbackDispatcher() {
     try {
       await Supabase.initialize(
         url: Env.supabaseUrl,
-        publishableKey: Env.supabaseAnonKey, // sb_publishable_… o la anon JWT clásica
+        publishableKey:
+            Env.supabaseAnonKey, // sb_publishable_… o la anon JWT clásica
         // Sin auto-refresh: rotar el refresh token aquí podría invalidar la
         // sesión del primer plano (detección de reutilización de tokens).
-        authOptions: FlutterAuthClientOptions(localStorage: AlmacenSesionSeguro(), autoRefreshToken: false),
+        authOptions: FlutterAuthClientOptions(
+          localStorage: AlmacenSesionSeguro(),
+          autoRefreshToken: false,
+        ),
       );
       final sesion = Supabase.instance.client.auth.currentSession;
-      if (sesion == null || sesion.isExpired) return true; // lo hará la app al abrirse
+      if (sesion == null || sesion.isExpired)
+        return true; // lo hará la app al abrirse
 
       local = await LocalDatabaseService.abrir();
       final cola = SyncQueueRepositoryImpl(
@@ -71,7 +76,8 @@ abstract final class SincronizacionSegundoPlano {
   }
 
   /// Agenda un envío "en cuanto haya red" (se llama al guardar sin conexión).
-  static Future<void> programarAlReconectar() => Workmanager().registerOneOffTask(
+  static Future<void> programarAlReconectar() =>
+      Workmanager().registerOneOffTask(
         tareaAlReconectar,
         tareaAlReconectar,
         constraints: _conRed,

@@ -18,8 +18,8 @@ import 'almacen_sesion_seguro.dart';
 class BovedaSesion extends LocalStorage {
   /// Crea la bóveda. [storage] y [reloj] son inyectables para pruebas.
   BovedaSesion({FlutterSecureStorage? storage, DateTime Function()? reloj})
-      : _storage = storage ?? AlmacenSesionSeguro.almacenSeguroPorDefecto,
-        _reloj = reloj ?? DateTime.now;
+    : _storage = storage ?? AlmacenSesionSeguro.almacenSeguroPorDefecto,
+      _reloj = reloj ?? DateTime.now;
 
   final FlutterSecureStorage _storage;
   final DateTime Function() _reloj;
@@ -30,7 +30,8 @@ class BovedaSesion extends LocalStorage {
   bool get tieneSesion => _sesion != null;
 
   /// `true` si la sesión guardada expiró y aún no se verificó la identidad.
-  bool get requiereBiometria => _sesion != null && !_desbloqueada && sesionExpirada(_sesion!, _reloj());
+  bool get requiereBiometria =>
+      _sesion != null && !_desbloqueada && sesionExpirada(_sesion!, _reloj());
 
   @override
   Future<void> initialize() async {
@@ -46,7 +47,10 @@ class BovedaSesion extends LocalStorage {
   @override
   Future<void> persistSession(String persistSessionString) async {
     _sesion = persistSessionString;
-    await _storage.write(key: AlmacenSesionSeguro.llave, value: persistSessionString);
+    await _storage.write(
+      key: AlmacenSesionSeguro.llave,
+      value: persistSessionString,
+    );
   }
 
   @override
@@ -72,7 +76,9 @@ class BovedaSesion extends LocalStorage {
     try {
       final expira = (jsonDecode(json) as Map<String, dynamic>)['expires_at'];
       if (expira is! num) return true;
-      return !ahora.isBefore(DateTime.fromMillisecondsSinceEpoch(expira.toInt() * 1000));
+      return !ahora.isBefore(
+        DateTime.fromMillisecondsSinceEpoch(expira.toInt() * 1000),
+      );
     } on Object {
       return true;
     }

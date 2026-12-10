@@ -32,7 +32,8 @@ class MiPerfilPage extends StatefulWidget {
 
 class _MiPerfilPageState extends State<MiPerfilPage> {
   final _repo = sl<MiPerfilRepository>();
-  late final Stream<List<Trabajo>> _trabajos = sl<TrabajoRepository>().observarMisTrabajos();
+  late final Stream<List<Trabajo>> _trabajos = sl<TrabajoRepository>()
+      .observarMisTrabajos();
 
   @override
   void initState() {
@@ -72,7 +73,9 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: TarjetaMetrica(
-                          valor: t.where(FiltroTrabajos.verificados.incluye).length,
+                          valor: t
+                              .where(FiltroTrabajos.verificados.incluye)
+                              .length,
                           etiqueta: 'Verificados',
                           icono: Icons.verified_rounded,
                           color: context.colores.sello,
@@ -128,7 +131,8 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
                   icono: Icons.delete_forever_rounded,
                   color: context.colores.peligro,
                   titulo: 'Eliminar mi cuenta',
-                  detalle: 'Borra tu perfil, trabajos y fotos de forma definitiva',
+                  detalle:
+                      'Borra tu perfil, trabajos y fotos de forma definitiva',
                   onTap: () => _eliminarCuenta(context),
                 ),
               ),
@@ -148,8 +152,14 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
           'Los trabajos que aún no se suben se quedan guardados y se enviarán cuando vuelvas a entrar.',
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cerrar sesión')),
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Cerrar sesión'),
+          ),
         ],
       ),
     );
@@ -169,17 +179,30 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Se borran tu perfil, tus trabajos, fotos y reseñas. No se puede deshacer.\n\n'
-                  'Escribe ELIMINAR para confirmar.'),
+              const Text(
+                'Se borran tu perfil, tus trabajos, fotos y reseñas. No se puede deshacer.\n\n'
+                'Escribe ELIMINAR para confirmar.',
+              ),
               const SizedBox(height: 12),
-              TextField(controller: ctrl, autofocus: true, onChanged: (_) => set(() {})),
+              TextField(
+                controller: ctrl,
+                autofocus: true,
+                onChanged: (_) => set(() {}),
+              ),
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Cancelar'),
+            ),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: context.colores.peligro),
-              onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR' ? () => Navigator.pop(c, true) : null,
+              style: FilledButton.styleFrom(
+                backgroundColor: context.colores.peligro,
+              ),
+              onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR'
+                  ? () => Navigator.pop(c, true)
+                  : null,
               child: const Text('Eliminar cuenta'),
             ),
           ],
@@ -189,7 +212,11 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
     ctrl.dispose();
     if (ok != true || !context.mounted) return;
     // Acción irreversible: además de escribir ELIMINAR, se exige huella / Face ID.
-    if (!await AccionCritica.confirmar(context, motivo: 'Confirma que eres tú para eliminar tu cuenta')) return;
+    if (!await AccionCritica.confirmar(
+      context,
+      motivo: 'Confirma que eres tú para eliminar tu cuenta',
+    ))
+      return;
     final r = await sl<AuthRepository>().eliminarCuenta();
     if (!context.mounted) return;
     if (r case Err(:final failure)) {
@@ -207,7 +234,10 @@ class _Cabecera extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lugar = [p.colonia, p.municipio].where((s) => (s ?? '').trim().isNotEmpty).join(', ');
+    final lugar = [
+      p.colonia,
+      p.municipio,
+    ].where((s) => (s ?? '').trim().isNotEmpty).join(', ');
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -222,12 +252,17 @@ class _Cabecera extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(p.nombre, style: Theme.of(context).textTheme.titleLarge),
+                      Text(
+                        p.nombre,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                       const SizedBox(height: 4),
                       Text(
                         p.oficio == null ? 'Sin oficio' : oficios[p.oficio]!,
                         style: TextStyle(
-                          color: p.oficio == null ? context.colores.tintaSuave : context.colores.primario,
+                          color: p.oficio == null
+                              ? context.colores.tintaSuave
+                              : context.colores.primario,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -235,9 +270,20 @@ class _Cabecera extends StatelessWidget {
                         const SizedBox(height: 4),
                         Row(
                           children: [
-                            Icon(Icons.place_outlined, size: 15, color: context.colores.tintaSuave),
+                            Icon(
+                              Icons.place_outlined,
+                              size: 15,
+                              color: context.colores.tintaSuave,
+                            ),
                             const SizedBox(width: 4),
-                            Expanded(child: Text(lugar, style: TextStyle(color: context.colores.tintaSuave))),
+                            Expanded(
+                              child: Text(
+                                lugar,
+                                style: TextStyle(
+                                  color: context.colores.tintaSuave,
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -256,7 +302,8 @@ class _Cabecera extends StatelessWidget {
                 icono: Icons.tips_and_updates_outlined,
                 color: context.colores.primario,
                 titulo: 'Tu perfil está al ${(p.completitud * 100).round()} %',
-                texto: 'Falta: ${p.pendientes.join(', ')}. Un perfil completo genera más confianza.',
+                texto:
+                    'Falta: ${p.pendientes.join(', ')}. Un perfil completo genera más confianza.',
               ),
             ],
             const SizedBox(height: 14),
@@ -300,7 +347,10 @@ class _EnlacePublico extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: context.colores.borde),
               ),
-              child: SelectableText(enlace, style: const TextStyle(fontFamily: 'monospace', fontSize: 13)),
+              child: SelectableText(
+                enlace,
+                style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
+              ),
             ),
             const SizedBox(height: 12),
             Row(
@@ -318,7 +368,9 @@ class _EnlacePublico extends StatelessWidget {
                     onPressed: () async {
                       await Clipboard.setData(ClipboardData(text: enlace));
                       if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enlace copiado')));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Enlace copiado')),
+                        );
                       }
                     },
                     icon: const Icon(Icons.copy_rounded),
@@ -329,9 +381,14 @@ class _EnlacePublico extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.tinta),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.whatsapp,
+                foregroundColor: context.colores.tinta,
+              ),
               onPressed: () => launchUrl(
-                Uri.https('wa.me', '/', {'text': 'Mira mis trabajos verificados en Talachas: $enlace'}),
+                Uri.https('wa.me', '/', {
+                  'text': 'Mira mis trabajos verificados en Talachas: $enlace',
+                }),
                 mode: LaunchMode.externalApplication,
               ),
               icon: const Icon(Icons.share_rounded),
@@ -345,7 +402,13 @@ class _EnlacePublico extends StatelessWidget {
 }
 
 class _Opcion extends StatelessWidget {
-  const _Opcion({required this.icono, required this.titulo, required this.onTap, this.detalle, this.color});
+  const _Opcion({
+    required this.icono,
+    required this.titulo,
+    required this.onTap,
+    this.detalle,
+    this.color,
+  });
 
   final IconData icono;
   final String titulo;
@@ -355,10 +418,18 @@ class _Opcion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-        onTap: onTap,
-        leading: Icon(icono, color: color ?? context.colores.primario),
-        title: Text(titulo, style: TextStyle(fontWeight: FontWeight.w700, color: color)),
-        subtitle: detalle == null ? null : Text(detalle!, style: TextStyle(color: context.colores.tintaSuave)),
-        trailing: Icon(Icons.chevron_right_rounded, color: context.colores.tintaSuave),
-      );
+    onTap: onTap,
+    leading: Icon(icono, color: color ?? context.colores.primario),
+    title: Text(
+      titulo,
+      style: TextStyle(fontWeight: FontWeight.w700, color: color),
+    ),
+    subtitle: detalle == null
+        ? null
+        : Text(detalle!, style: TextStyle(color: context.colores.tintaSuave)),
+    trailing: Icon(
+      Icons.chevron_right_rounded,
+      color: context.colores.tintaSuave,
+    ),
+  );
 }

@@ -17,7 +17,8 @@ enum FuenteDireccion {
   final String valor;
 
   /// Lee el valor de la BD.
-  static FuenteDireccion desde(String? v) => values.firstWhere((f) => f.valor == v, orElse: () => manual);
+  static FuenteDireccion desde(String? v) =>
+      values.firstWhere((f) => f.valor == v, orElse: () => manual);
 }
 
 /// Domicilio guardado (tabla `direcciones`, privada).
@@ -47,25 +48,26 @@ class Direccion extends Equatable {
 
   /// Lee una fila de `direcciones`.
   factory Direccion.fromJson(Map<String, dynamic> j) => Direccion(
-        id: j['id'] as String?,
-        etiqueta: j['etiqueta'] as String,
-        calle: j['calle'] as String,
-        numeroExterior: j['numero_exterior'] as String,
-        numeroInterior: j['numero_interior'] as String?,
-        colonia: j['colonia'] as String,
-        codigoPostal: j['codigo_postal'] as String,
-        municipio: j['municipio'] as String,
-        estado: j['estado'] as String?,
-        referencias: j['referencias'] as String?,
-        latitud: (j['latitud'] as num?)?.toDouble(),
-        longitud: (j['longitud'] as num?)?.toDouble(),
-        precisionM: (j['precision_m'] as num?)?.toDouble(),
-        fuente: FuenteDireccion.desde(j['fuente'] as String?),
-        predeterminada: j['predeterminada'] as bool? ?? false,
-      );
+    id: j['id'] as String?,
+    etiqueta: j['etiqueta'] as String,
+    calle: j['calle'] as String,
+    numeroExterior: j['numero_exterior'] as String,
+    numeroInterior: j['numero_interior'] as String?,
+    colonia: j['colonia'] as String,
+    codigoPostal: j['codigo_postal'] as String,
+    municipio: j['municipio'] as String,
+    estado: j['estado'] as String?,
+    referencias: j['referencias'] as String?,
+    latitud: (j['latitud'] as num?)?.toDouble(),
+    longitud: (j['longitud'] as num?)?.toDouble(),
+    precisionM: (j['precision_m'] as num?)?.toDouble(),
+    fuente: FuenteDireccion.desde(j['fuente'] as String?),
+    predeterminada: j['predeterminada'] as bool? ?? false,
+  );
 
   /// Columnas que se leen.
-  static const columnas = 'id, etiqueta, calle, numero_exterior, numero_interior, colonia, codigo_postal, '
+  static const columnas =
+      'id, etiqueta, calle, numero_exterior, numero_interior, colonia, codigo_postal, '
       'municipio, estado, referencias, latitud, longitud, precision_m, fuente, predeterminada';
 
   /// Id (null mientras no se guarda).
@@ -115,20 +117,22 @@ class Direccion extends Equatable {
 
   /// "Av. Universidad 1200, int. 4".
   String get lineaCalle => [
-        '$calle $numeroExterior',
-        if ((numeroInterior ?? '').trim().isNotEmpty) 'int. ${numeroInterior!.trim()}',
-      ].join(', ');
+    '$calle $numeroExterior',
+    if ((numeroInterior ?? '').trim().isNotEmpty)
+      'int. ${numeroInterior!.trim()}',
+  ].join(', ');
 
   /// "Xoco, 03330 Benito Juárez, CDMX".
   String get lineaZona => [
-        colonia,
-        '$codigoPostal $municipio',
-        if ((estado ?? '').trim().isNotEmpty) estado!.trim(),
-      ].join(', ');
+    colonia,
+    '$codigoPostal $municipio',
+    if ((estado ?? '').trim().isNotEmpty) estado!.trim(),
+  ].join(', ');
 
   /// Columnas que se escriben (sin `id`, `usuario_id` ni `predeterminada`).
   Map<String, Object?> toJson() {
-    String? limpio(String? s) => (s == null || s.trim().isEmpty) ? null : s.trim();
+    String? limpio(String? s) =>
+        (s == null || s.trim().isEmpty) ? null : s.trim();
     return {
       'etiqueta': etiqueta.trim(),
       'calle': calle.trim(),
@@ -148,7 +152,14 @@ class Direccion extends Equatable {
 
   @override
   List<Object?> get props => [
-        id, etiqueta, calle, numeroExterior, numeroInterior, colonia, codigoPostal, municipio, //
-        estado, referencias, latitud, longitud, precisionM, fuente, predeterminada,
-      ];
+    id,
+    etiqueta,
+    calle,
+    numeroExterior,
+    numeroInterior,
+    colonia,
+    codigoPostal,
+    municipio, //
+    estado, referencias, latitud, longitud, precisionM, fuente, predeterminada,
+  ];
 }

@@ -13,9 +13,16 @@ abstract interface class ConfirmacionRepository {
   Future<Result<RespuestaConfirmacion>> confirmarConToken(String token);
 
   /// Confirma con el OTP de 6 dígitos del maestro identificado por [slug].
-  Future<Result<RespuestaConfirmacion>> confirmarConOtp({required String slug, required String otp});
+  Future<Result<RespuestaConfirmacion>> confirmarConOtp({
+    required String slug,
+    required String otp,
+  });
 
   /// Publica la reseña de un trabajo que el cliente confirmó.
   /// RLS (`resena_con_confirmacion`) la rechaza si no hay confirmación propia.
-  Future<Result<void>> publicarResena({required String trabajoId, required int calificacion, String? comentario});
+  Future<Result<void>> publicarResena({
+    required String trabajoId,
+    required int calificacion,
+    String? comentario,
+  });
 }

@@ -36,7 +36,10 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  Future<void> _ejecutar(Future<Result<void>> Function() f, {VoidCallback? alExito}) async {
+  Future<void> _ejecutar(
+    Future<Result<void>> Function() f, {
+    VoidCallback? alExito,
+  }) async {
     setState(() {
       _cargando = true;
       _error = null;
@@ -66,9 +69,21 @@ class _LoginPageState extends State<LoginPage> {
               padding: const EdgeInsets.all(24),
               shrinkWrap: true,
               children: [
-                const Align(alignment: Alignment.centerLeft, child: Sello(tamano: 104, semilla: 'talachas', arriba: 'PASAPORTE DE OFICIOS')),
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Sello(
+                    tamano: 104,
+                    semilla: 'talachas',
+                    arriba: 'PASAPORTE DE OFICIOS',
+                  ),
+                ),
                 const SizedBox(height: 32),
-                Text('Talachas', style: t.displaySmall?.copyWith(color: context.colores.primario)),
+                Text(
+                  'Talachas',
+                  style: t.displaySmall?.copyWith(
+                    color: context.colores.primario,
+                  ),
+                ),
                 Text('Tu trabajo habla por ti.', style: t.titleMedium),
                 const SizedBox(height: 32),
                 AnimatedSwitcher(
@@ -78,19 +93,38 @@ class _LoginPageState extends State<LoginPage> {
                           key: const ValueKey('tel'),
                           controller: _tel,
                           keyboardType: TextInputType.phone,
-                          autofillHints: const [AutofillHints.telephoneNumberNational],
-                          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
-                          decoration: InputDecoration(labelText: 'Celular (10 dígitos)', prefixText: '+52 ', errorText: _error),
+                          autofillHints: const [
+                            AutofillHints.telephoneNumberNational,
+                          ],
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(10),
+                          ],
+                          decoration: InputDecoration(
+                            labelText: 'Celular (10 dígitos)',
+                            prefixText: '+52 ',
+                            errorText: _error,
+                          ),
                         )
                       : TextField(
                           key: const ValueKey('otp'),
                           controller: _codigo,
                           keyboardType: TextInputType.number,
                           autofillHints: const [AutofillHints.oneTimeCode],
-                          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(6),
+                          ],
                           textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 28, letterSpacing: 10, fontWeight: FontWeight.w800),
-                          decoration: InputDecoration(labelText: 'Código que te llegó por SMS', errorText: _error),
+                          style: const TextStyle(
+                            fontSize: 28,
+                            letterSpacing: 10,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: 'Código que te llegó por SMS',
+                            errorText: _error,
+                          ),
                         ),
                 ),
                 const SizedBox(height: 16),
@@ -98,14 +132,29 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: _cargando
                       ? null
                       : () => !_codigoEnviado
-                          ? _ejecutar(() => _auth.enviarOtpSms(_e164), alExito: () => setState(() => _codigoEnviado = true))
-                          : _ejecutar(() => _auth.verificarOtpSms(telefonoE164: _e164, codigo: _codigo.text)),
+                            ? _ejecutar(
+                                () => _auth.enviarOtpSms(_e164),
+                                alExito: () =>
+                                    setState(() => _codigoEnviado = true),
+                              )
+                            : _ejecutar(
+                                () => _auth.verificarOtpSms(
+                                  telefonoE164: _e164,
+                                  codigo: _codigo.text,
+                                ),
+                              ),
                   child: _cargando
-                      ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 3))
+                      ? const SizedBox.square(
+                          dimension: 22,
+                          child: CircularProgressIndicator(strokeWidth: 3),
+                        )
                       : Text(_codigoEnviado ? 'Entrar' : 'Enviarme el código'),
                 ),
                 if (_codigoEnviado)
-                  TextButton(onPressed: () => setState(() => _codigoEnviado = false), child: const Text('Cambiar número')),
+                  TextButton(
+                    onPressed: () => setState(() => _codigoEnviado = false),
+                    child: const Text('Cambiar número'),
+                  ),
                 const SizedBox(height: 24),
                 Text(
                   'Tu número solo sirve para entrar. Nunca se muestra en tu perfil.',

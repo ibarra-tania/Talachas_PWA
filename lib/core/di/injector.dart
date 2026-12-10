@@ -55,7 +55,8 @@ Future<void> configurarDependencias() async {
   final boveda = kIsWeb ? null : BovedaSesion();
   await Supabase.initialize(
     url: Env.supabaseUrl,
-    publishableKey: Env.supabaseAnonKey, // sb_publishable_… o la anon JWT clásica
+    publishableKey:
+        Env.supabaseAnonKey, // sb_publishable_… o la anon JWT clásica
     authOptions: FlutterAuthClientOptions(
       authFlowType: AuthFlowType.pkce,
       localStorage: boveda ?? AlmacenSesionSeguro(),
@@ -81,16 +82,30 @@ Future<void> configurarDependencias() async {
     ..registerLazySingleton(() => SesionNotifier(sl(), sl(), sl()))
     // Perfil público (PWA)
     ..registerSingleton(await PerfilCacheDataSource.abrir())
-    ..registerSingleton(MiPerfilRepository(client, await MiPerfilRepository.abrirCaja()))
-    ..registerLazySingleton<PerfilRepository>(() => PerfilRepositoryImpl(PerfilRemoteDataSource(client), sl()))
+    ..registerSingleton(
+      MiPerfilRepository(client, await MiPerfilRepository.abrirCaja()),
+    )
+    ..registerLazySingleton<PerfilRepository>(
+      () => PerfilRepositoryImpl(PerfilRemoteDataSource(client), sl()),
+    )
     // Contacto sin cuenta (WhatsApp / cotización)
     ..registerLazySingleton(() => ContactoRepository(client))
     // Cuenta: WhatsApp privado y direcciones guardadas
     ..registerLazySingleton(() => CuentaRepository(client))
     // Confirmación QR
-    ..registerLazySingleton<ConfirmacionRepository>(() => ConfirmacionRepositoryImpl(client, sl()))
-    ..registerFactory(() => QrConfirmacionCubit(generar: GenerarQrConfirmacion(sl()), repo: sl()))
-    ..registerFactory(() => ConfirmarServicioCubit(confirmar: ConfirmarServicio(sl()), resenar: PublicarResena(sl())));
+    ..registerLazySingleton<ConfirmacionRepository>(
+      () => ConfirmacionRepositoryImpl(client, sl()),
+    )
+    ..registerFactory(
+      () =>
+          QrConfirmacionCubit(generar: GenerarQrConfirmacion(sl()), repo: sl()),
+    )
+    ..registerFactory(
+      () => ConfirmarServicioCubit(
+        confirmar: ConfirmarServicio(sl()),
+        resenar: PublicarResena(sl()),
+      ),
+    );
 
   if (!kIsWeb) await _registrarMovil(client);
 }
@@ -101,7 +116,8 @@ Future<void> _registrarMovil(SupabaseClient client) async {
   sl
     ..registerSingleton(local)
     ..registerLazySingleton<TrabajoRepository>(
-      () => TrabajoRepositoryImpl(local, remoto: TrabajoRemoteDataSource(client)),
+      () =>
+          TrabajoRepositoryImpl(local, remoto: TrabajoRemoteDataSource(client)),
     )
     ..registerLazySingleton<SyncQueueRepository>(
       () => SyncQueueRepositoryImpl(
@@ -112,7 +128,11 @@ Future<void> _registrarMovil(SupabaseClient client) async {
       ),
     )
     ..registerLazySingleton(
-      () => SyncBloc(red: sl(), cola: sl(), sincronizar: SincronizarPendientes(sl()))..add(const SyncIniciado()),
+      () => SyncBloc(
+        red: sl(),
+        cola: sl(),
+        sincronizar: SincronizarPendientes(sl()),
+      )..add(const SyncIniciado()),
       dispose: (b) => b.close(),
     )
     ..registerLazySingleton(ServicioUbicacion.new)
@@ -120,9 +140,13 @@ Future<void> _registrarMovil(SupabaseClient client) async {
       () => CapturaCubit(
         ubicacion: sl(),
         procesador: const ProcesadorEvidencia(),
-        registrar: RegistrarTrabajoOffline(sl(), precisionMaximaM: Env.gpsPrecisionMaximaM),
+        registrar: RegistrarTrabajoOffline(
+          sl(),
+          precisionMaximaM: Env.gpsPrecisionMaximaM,
+        ),
         precisionMaximaM: Env.gpsPrecisionMaximaM,
-        detector: crearDetectorRostros(), // uno por pantalla; se cierra con el cubit
+        detector:
+            crearDetectorRostros(), // uno por pantalla; se cierra con el cubit
         difuminador: const DifuminadorConRespaldo(),
       ),
     );

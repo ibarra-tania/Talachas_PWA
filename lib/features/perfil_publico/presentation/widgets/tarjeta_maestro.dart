@@ -55,13 +55,18 @@ class NombreMaestro extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Hero(
-        tag: perfil.heroNombre,
-        // Material transparente: evita el parpadeo de estilo durante el vuelo.
-        child: Material(
-          type: MaterialType.transparency,
-          child: Text(perfil.nombre, style: estilo, maxLines: 2, overflow: TextOverflow.ellipsis),
-        ),
-      );
+    tag: perfil.heroNombre,
+    // Material transparente: evita el parpadeo de estilo durante el vuelo.
+    child: Material(
+      type: MaterialType.transparency,
+      child: Text(
+        perfil.nombre,
+        style: estilo,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+    ),
+  );
 }
 
 /// Tarjeta de un maestro en el directorio público.
@@ -70,7 +75,13 @@ class NombreMaestro extends StatelessWidget {
 /// una ficha vertical con más aire y la reputación destacada.
 class TarjetaMaestro extends StatelessWidget {
   /// Crea la tarjeta.
-  const TarjetaMaestro({super.key, required this.perfil, required this.enRejilla, required this.onTap, this.selloPropio});
+  const TarjetaMaestro({
+    super.key,
+    required this.perfil,
+    required this.enRejilla,
+    required this.onTap,
+    this.selloPropio,
+  });
 
   /// Maestro.
   final PerfilPublico perfil;
@@ -89,29 +100,48 @@ class TarjetaMaestro extends StatelessWidget {
     final p = perfil;
     final oficio = oficios[p.oficio] ?? 'Maestro';
     final lugar = [p.colonia, p.municipio].whereType<String>().join(', ');
-    final nombre = NombreMaestro(p, estilo: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5));
+    final nombre = NombreMaestro(
+      p,
+      estilo: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5),
+    );
     final insignias = Wrap(
       spacing: 6,
       runSpacing: 6,
       children: [
         if (p.insigniaAvalado)
-          PastillaEstado(texto: 'Avalado', color: context.colores.primario, icono: Icons.workspace_premium_rounded, compacta: true),
+          PastillaEstado(
+            texto: 'Avalado',
+            color: context.colores.primario,
+            icono: Icons.workspace_premium_rounded,
+            compacta: true,
+          ),
         if (p.aceptaWhatsapp)
-          PastillaEstado(texto: 'Responde por WhatsApp', color: context.colores.sello, icono: Icons.chat_rounded, compacta: true),
+          PastillaEstado(
+            texto: 'Responde por WhatsApp',
+            color: context.colores.sello,
+            icono: Icons.chat_rounded,
+            compacta: true,
+          ),
       ],
     );
     // El sello con el número de trabajos confirmados es la seña del maestro verificado.
-    final sello = selloPropio ?? (p.verificado
-        ? Sello(
-            tamano: enRejilla ? 76 : 58,
-            semilla: p.slug,
-            centro: '${p.trabajosVerificados}',
-            arriba: p.trabajosVerificados == 1 ? 'TRABAJO VERIFICADO' : 'TRABAJOS VERIFICADOS',
-            etiquetaAccesible: 'Trabajos verificados',
-          )
-        : null);
+    final sello =
+        selloPropio ??
+        (p.verificado
+            ? Sello(
+                tamano: enRejilla ? 76 : 58,
+                semilla: p.slug,
+                centro: '${p.trabajosVerificados}',
+                arriba: p.trabajosVerificados == 1
+                    ? 'TRABAJO VERIFICADO'
+                    : 'TRABAJOS VERIFICADOS',
+                etiquetaAccesible: 'Trabajos verificados',
+              )
+            : null);
     final reputacion = Semantics(
-      label: p.numResenas == 0 ? 'Maestro nuevo, sin reseñas' : 'Reputación ${p.reputacionVisible} de 5',
+      label: p.numResenas == 0
+          ? 'Maestro nuevo, sin reseñas'
+          : 'Reputación ${p.reputacionVisible} de 5',
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -119,8 +149,13 @@ class TarjetaMaestro extends StatelessWidget {
             Icon(Icons.star_rounded, color: context.colores.alerta, size: 18),
             const SizedBox(width: 3),
             Text(
-              p.numResenas == 0 ? 'Nuevo en Talachas' : '${p.reputacionVisible} de 5, ${p.numResenas} reseñas',
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+              p.numResenas == 0
+                  ? 'Nuevo en Talachas'
+                  : '${p.reputacionVisible} de 5, ${p.numResenas} reseñas',
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 13.5,
+              ),
             ),
           ],
         ),
@@ -146,7 +181,11 @@ class TarjetaMaestro extends StatelessWidget {
                     children: [
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [AvatarMaestro(p, tamano: 64), const Spacer(), ?sello],
+                        children: [
+                          AvatarMaestro(p, tamano: 64),
+                          const Spacer(),
+                          ?sello,
+                        ],
                       ),
                       const SizedBox(height: 12),
                       nombre,
@@ -198,14 +237,19 @@ class _Lugar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
-          Icon(Icons.place_outlined, size: 14, color: context.colores.tintaSuave),
-          const SizedBox(width: 3),
-          Expanded(
-            child: Text(texto, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
-          ),
-        ],
-      );
+    children: [
+      Icon(Icons.place_outlined, size: 14, color: context.colores.tintaSuave),
+      const SizedBox(width: 3),
+      Expanded(
+        child: Text(
+          texto,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
+        ),
+      ),
+    ],
+  );
 }
 
 /// Esqueleto con la misma silueta que [TarjetaMaestro] (sin saltos al cargar).
@@ -218,33 +262,37 @@ class TarjetaMaestroSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: enRejilla
-              ? const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Skeleton(width: 64, height: 64, radius: 18),
-                    SizedBox(height: 14),
-                    Skeleton(width: 180, height: 18),
-                    SizedBox(height: 8),
-                    Skeleton(width: 140, height: 13),
-                    Spacer(),
-                    Skeleton(width: 120, height: 22, radius: 100),
-                  ],
-                )
-              : const Row(
-                  children: [
-                    Skeleton(width: 56, height: 56, radius: 16),
-                    SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [Skeleton(height: 16), SizedBox(height: 8), Skeleton(width: 160, height: 13)],
-                      ),
-                    ),
-                  ],
+    child: Padding(
+      padding: const EdgeInsets.all(14),
+      child: enRejilla
+          ? const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Skeleton(width: 64, height: 64, radius: 18),
+                SizedBox(height: 14),
+                Skeleton(width: 180, height: 18),
+                SizedBox(height: 8),
+                Skeleton(width: 140, height: 13),
+                Spacer(),
+                Skeleton(width: 120, height: 22, radius: 100),
+              ],
+            )
+          : const Row(
+              children: [
+                Skeleton(width: 56, height: 56, radius: 16),
+                SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Skeleton(height: 16),
+                      SizedBox(height: 8),
+                      Skeleton(width: 160, height: 13),
+                    ],
+                  ),
                 ),
-        ),
-      );
+              ],
+            ),
+    ),
+  );
 }

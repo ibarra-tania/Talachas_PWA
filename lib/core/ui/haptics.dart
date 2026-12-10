@@ -23,5 +23,6 @@ abstract final class Haptics {
   /// Advertencia (GPS impreciso, permiso denegado).
   static Future<void> advertencia() => _si(HapticFeedback.vibrate);
 
-  static Future<void> _si(Future<void> Function() f) => kIsWeb ? Future.value() : f();
+  static Future<void> _si(Future<void> Function() f) =>
+      kIsWeb ? Future.value() : f();
 }

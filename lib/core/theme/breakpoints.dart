@@ -15,8 +15,8 @@ enum ClaseTamano {
   static ClaseTamano de(double ancho) => ancho >= 1024
       ? ClaseTamano.expandida
       : ancho >= 600
-          ? ClaseTamano.media
-          : ClaseTamano.compacta;
+      ? ClaseTamano.media
+      : ClaseTamano.compacta;
 }
 
 /// Atajos sobre [BuildContext] para decisiones de layout.

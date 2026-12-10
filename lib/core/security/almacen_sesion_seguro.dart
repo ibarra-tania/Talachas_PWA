@@ -13,13 +13,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class AlmacenSesionSeguro extends LocalStorage {
   /// Crea el almacén. Se puede inyectar [storage] en pruebas.
   AlmacenSesionSeguro({FlutterSecureStorage? storage})
-      : _storage = storage ?? almacenSeguroPorDefecto;
+    : _storage = storage ?? almacenSeguroPorDefecto;
 
   /// Configuración común del Keystore / Keychain (la comparte [BovedaSesion]).
   static const almacenSeguroPorDefecto = FlutterSecureStorage(
     // v10: cifrado propio respaldado por Android Keystore (migra solo los datos de v9).
     aOptions: AndroidOptions(),
-    iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock_this_device),
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.first_unlock_this_device,
+    ),
   );
 
   /// Llave bajo la que se guarda la sesión (la misma en primer y segundo plano).

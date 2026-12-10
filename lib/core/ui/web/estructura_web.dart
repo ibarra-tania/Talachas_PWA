@@ -10,7 +10,14 @@ import '../../theme/tokens.dart';
 /// ventana y ritmo vertical de la retícula de 8 pt (64 móvil / 96 escritorio).
 class Seccion extends StatelessWidget {
   /// Crea la sección.
-  const Seccion({super.key, required this.child, this.fondo, this.arriba, this.abajo, this.bordeSuperior = false});
+  const Seccion({
+    super.key,
+    required this.child,
+    this.fondo,
+    this.arriba,
+    this.abajo,
+    this.bordeSuperior = false,
+  });
 
   /// Contenido.
   final Widget child;
@@ -34,12 +41,22 @@ class Seccion extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: fondo,
-        border: bordeSuperior ? Border(top: BorderSide(color: context.colores.borde)) : null,
+        border: bordeSuperior
+            ? Border(top: BorderSide(color: context.colores.borde))
+            : null,
       ),
       child: Padding(
-        padding: EdgeInsets.fromLTRB(Espacio.margen(ancho), arriba ?? ritmo, Espacio.margen(ancho), abajo ?? ritmo),
+        padding: EdgeInsets.fromLTRB(
+          Espacio.margen(ancho),
+          arriba ?? ritmo,
+          Espacio.margen(ancho),
+          abajo ?? ritmo,
+        ),
         child: Center(
-          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: Espacio.anchoMaximo), child: child),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: Espacio.anchoMaximo),
+            child: child,
+          ),
         ),
       ),
     );
@@ -59,24 +76,30 @@ class Marca extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        link: true,
-        label: 'Talachas, ir al inicio',
-        child: InkWell(
-          onTap: alTocar ?? () => context.go('/'),
-          borderRadius: BorderRadius.circular(Radios.control),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Espacio.s1),
-            child: ExcludeSemantics(
-              child: Text(
-                'Talachas',
-                style: AppTheme.rotulo(
-                  TextStyle(fontSize: tamano, fontWeight: FontWeight.w700, letterSpacing: -0.6, color: context.colores.tinta, height: 1),
-                ),
+    link: true,
+    label: 'Talachas, ir al inicio',
+    child: InkWell(
+      onTap: alTocar ?? () => context.go('/'),
+      borderRadius: BorderRadius.circular(Radios.control),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Espacio.s1),
+        child: ExcludeSemantics(
+          child: Text(
+            'Talachas',
+            style: AppTheme.rotulo(
+              TextStyle(
+                fontSize: tamano,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.6,
+                color: context.colores.tinta,
+                height: 1,
               ),
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Encabezado de las páginas públicas de la web (landing, acceso, cuenta).
@@ -85,7 +108,11 @@ class Marca extends StatelessWidget {
 /// acciones; la navegación por secciones vive en el cuerpo de la página.
 class EncabezadoWeb extends StatelessWidget {
   /// Crea el encabezado.
-  const EncabezadoWeb({super.key, this.enlaces = const [], this.acciones = const []});
+  const EncabezadoWeb({
+    super.key,
+    this.enlaces = const [],
+    this.acciones = const [],
+  });
 
   /// Enlaces de navegación (solo en escritorio).
   final List<EnlaceNav> enlaces;
@@ -150,19 +177,26 @@ class _Enlace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextButton(
-        onPressed: e.alTocar,
-        style: TextButton.styleFrom(
+    onPressed: e.alTocar,
+    style:
+        TextButton.styleFrom(
           foregroundColor: context.colores.tintaSuave,
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500, decoration: TextDecoration.none),
+          textStyle: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            decoration: TextDecoration.none,
+          ),
         ).copyWith(
           foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.hovered) || s.contains(WidgetState.focused)
+            (s) =>
+                s.contains(WidgetState.hovered) ||
+                    s.contains(WidgetState.focused)
                 ? context.colores.tinta
                 : context.colores.tintaSuave,
           ),
         ),
-        child: Text(e.texto),
-      );
+    child: Text(e.texto),
+  );
 }
 
 /// Pie de página de la web.
@@ -176,30 +210,37 @@ class PieWeb extends StatelessWidget {
     final c = context.colores;
     final compacta = context.claseTamano == ClaseTamano.compacta;
     Widget columna(String titulo, List<(String, String)> enlaces) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(titulo, style: t.labelMedium?.copyWith(color: c.tintaSuave)),
-            const SizedBox(height: Espacio.s1),
-            for (final (texto, ruta) in enlaces)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
-                child: Semantics(
-                  link: true,
-                  child: InkWell(
-                    onTap: () => context.go(ruta),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
-                      child: Text(texto, style: t.bodyMedium),
-                    ),
-                  ),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(titulo, style: t.labelMedium?.copyWith(color: c.tintaSuave)),
+        const SizedBox(height: Espacio.s1),
+        for (final (texto, ruta) in enlaces)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
+            child: Semantics(
+              link: true,
+              child: InkWell(
+                onTap: () => context.go(ruta),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
+                  child: Text(texto, style: t.bodyMedium),
                 ),
               ),
-          ],
-        );
+            ),
+          ),
+      ],
+    );
 
     final columnas = [
-      columna('Buscar', [('Directorio de maestros', '/directorio'), ('Confirmar un trabajo', '/confirmar')]),
-      columna('Tu cuenta', [('Entrar', '/entrar'), ('Crear cuenta', '/registro'), ('Descargar la app', '/descargar')]),
+      columna('Buscar', [
+        ('Directorio de maestros', '/directorio'),
+        ('Confirmar un trabajo', '/confirmar'),
+      ]),
+      columna('Tu cuenta', [
+        ('Entrar', '/entrar'),
+        ('Crear cuenta', '/registro'),
+        ('Descargar la app', '/descargar'),
+      ]),
       columna('Legal', [('Aviso de privacidad', '/aviso')]),
     ];
 
@@ -231,7 +272,11 @@ class PieWeb extends StatelessWidget {
               ),
               const SizedBox(width: Espacio.s6, height: Espacio.s4),
               if (compacta)
-                Wrap(spacing: Espacio.s6, runSpacing: Espacio.s3, children: columnas)
+                Wrap(
+                  spacing: Espacio.s6,
+                  runSpacing: Espacio.s3,
+                  children: columnas,
+                )
               else
                 for (final col in columnas) ...[Expanded(child: col)],
             ],
@@ -239,7 +284,10 @@ class PieWeb extends StatelessWidget {
           const SizedBox(height: Espacio.s6),
           Divider(color: c.borde),
           const SizedBox(height: Espacio.s3),
-          Text('© ${DateTime.now().year} Talachas. Hecho en México.', style: t.bodySmall),
+          Text(
+            '© ${DateTime.now().year} Talachas. Hecho en México.',
+            style: t.bodySmall,
+          ),
         ],
       ),
     );

@@ -23,17 +23,28 @@ class TrabajoRemoteDataSource {
   String? get uidActual => _client.auth.currentUser?.id;
 
   /// Sube (o reemplaza) el JPEG en `evidencias/<ruta>`.
-  Future<void> subirFoto({required String ruta, required Uint8List bytes}) async {
-    await _client.storage.from(bucket).uploadBinary(
+  Future<void> subirFoto({
+    required String ruta,
+    required Uint8List bytes,
+  }) async {
+    await _client.storage
+        .from(bucket)
+        .uploadBinary(
           ruta,
           bytes,
-          fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: true, cacheControl: '31536000'),
+          fileOptions: const FileOptions(
+            contentType: 'image/jpeg',
+            upsert: true,
+            cacheControl: '31536000',
+          ),
         );
   }
 
   /// Inserta el trabajo si no existe.
   Future<void> upsertTrabajo(TrabajoDto dto) async {
-    await _client.from('trabajos').upsert(dto.toJson(), onConflict: 'id', ignoreDuplicates: true);
+    await _client
+        .from('trabajos')
+        .upsert(dto.toJson(), onConflict: 'id', ignoreDuplicates: true);
   }
 
   /// Inserta las filas de fotos que no existan.
@@ -41,27 +52,42 @@ class TrabajoRemoteDataSource {
     if (dtos.isEmpty) return;
     await _client
         .from('fotos_trabajo')
-        .upsert(dtos.map((d) => d.toJson()).toList(), onConflict: 'id', ignoreDuplicates: true);
+        .upsert(
+          dtos.map((d) => d.toJson()).toList(),
+          onConflict: 'id',
+          ignoreDuplicates: true,
+        );
   }
 
   /// URL firmadas temporales de fotos propias (política `evidencias_dueno_lee`).
   ///
   /// Las rutas que no existan o no se puedan firmar se omiten del resultado.
-  Future<Map<String, String>> firmarFotos(List<String> rutas, {int segundos = 3600}) async {
-    final firmadas = await Future.wait(rutas.map((ruta) async {
-      try {
-        return MapEntry(ruta, await _client.storage.from(bucket).createSignedUrl(ruta, segundos));
-      } on Object {
-        return null;
-      }
-    }));
+  Future<Map<String, String>> firmarFotos(
+    List<String> rutas, {
+    int segundos = 3600,
+  }) async {
+    final firmadas = await Future.wait(
+      rutas.map((ruta) async {
+        try {
+          return MapEntry(
+            ruta,
+            await _client.storage.from(bucket).createSignedUrl(ruta, segundos),
+          );
+        } on Object {
+          return null;
+        }
+      }),
+    );
     return Map.fromEntries(firmadas.nonNulls);
   }
 
   /// Estados de verificación de los trabajos indicados (para refrescar la UI).
   Future<Map<String, String>> estados(List<String> ids) async {
     if (ids.isEmpty) return const {};
-    final filas = await _client.from('trabajos').select('id, estado').inFilter('id', ids);
+    final filas = await _client
+        .from('trabajos')
+        .select('id, estado')
+        .inFilter('id', ids);
     return {for (final f in filas) f['id'] as String: f['estado'] as String};
   }
 }

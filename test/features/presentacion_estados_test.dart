@@ -9,23 +9,37 @@ import '../helpers/fixtures.dart';
 
 /// Reglas de presentación que responden "¿por qué no aparece mi trabajo?".
 void main() {
-  Trabajo con(EstadoSync sync, [EstadoTrabajo estado = EstadoTrabajo.pendienteConfirmacion]) =>
-      trabajo().copyWith(estadoSync: sync, estado: estado);
+  Trabajo con(
+    EstadoSync sync, [
+    EstadoTrabajo estado = EstadoTrabajo.pendienteConfirmacion,
+  ]) => trabajo().copyWith(estadoSync: sync, estado: estado);
 
   group('EstadoVisual', () {
-    test('subido sin confirmar: va en el paso de confirmación y pide el QR', () {
-      final e = EstadoVisual.de(con(EstadoSync.sincronizado), AppColors.claro);
-      expect(e.etiqueta, 'Falta confirmación');
-      expect(e.actual, EtapaRecorrido.confirmado);
-      expect(e.siguiente, contains('QR'));
-    });
+    test(
+      'subido sin confirmar: va en el paso de confirmación y pide el QR',
+      () {
+        final e = EstadoVisual.de(
+          con(EstadoSync.sincronizado),
+          AppColors.claro,
+        );
+        expect(e.etiqueta, 'Falta confirmación');
+        expect(e.actual, EtapaRecorrido.confirmado);
+        expect(e.siguiente, contains('QR'));
+      },
+    );
 
     test('en el teléfono: falta subirlo', () {
-      expect(EstadoVisual.de(con(EstadoSync.pendiente), AppColors.claro).actual, EtapaRecorrido.subido);
+      expect(
+        EstadoVisual.de(con(EstadoSync.pendiente), AppColors.claro).actual,
+        EtapaRecorrido.subido,
+      );
     });
 
     test('verificado: recorrido completo', () {
-      final e = EstadoVisual.de(con(EstadoSync.sincronizado, EstadoTrabajo.verificado), AppColors.claro);
+      final e = EstadoVisual.de(
+        con(EstadoSync.sincronizado, EstadoTrabajo.verificado),
+        AppColors.claro,
+      );
       expect(e.completadas, 4);
       expect(e.actual, isNull);
     });
@@ -55,12 +69,19 @@ void main() {
 
     test('un parámetro desconocido en la URL cae en "todos"', () {
       expect(FiltroTrabajos.desdeParametro('xyz'), FiltroTrabajos.todos);
-      expect(FiltroTrabajos.desdeParametro('confirmar'), FiltroTrabajos.confirmar);
+      expect(
+        FiltroTrabajos.desdeParametro('confirmar'),
+        FiltroTrabajos.confirmar,
+      );
     });
   });
 
   group('MiPerfil', () {
-    const generico = MiPerfil(id: 'u', slug: 'm-cdc12f75a2be', nombre: 'Maestro CDC1');
+    const generico = MiPerfil(
+      id: 'u',
+      slug: 'm-cdc12f75a2be',
+      nombre: 'Maestro CDC1',
+    );
 
     test('el perfil recién creado se reconoce como incompleto', () {
       expect(generico.pendientes, hasLength(4));

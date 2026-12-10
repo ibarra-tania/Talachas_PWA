@@ -31,11 +31,11 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
     required SincronizarPendientes sincronizar,
     this.intervaloReintento = const Duration(seconds: 30),
     DateTime Function()? reloj,
-  })  : _red = red,
-        _cola = cola,
-        _sincronizar = sincronizar,
-        _reloj = reloj ?? DateTime.now,
-        super(const SyncState()) {
+  }) : _red = red,
+       _cola = cola,
+       _sincronizar = sincronizar,
+       _reloj = reloj ?? DateTime.now,
+       super(const SyncState()) {
     on<SyncIniciado>(_onIniciado);
     on<_RedCambio>(_onRed);
     on<_PendientesCambio>(_onPendientes);
@@ -56,9 +56,12 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
 
   Future<void> _onIniciado(SyncIniciado event, Emitter<SyncState> emit) async {
     _subRed ??= _red.cambios.listen((r) => add(_RedCambio(r)));
-    _subCola ??= _cola.observarPendientes().listen((n) => add(_PendientesCambio(n)));
+    _subCola ??= _cola.observarPendientes().listen(
+      (n) => add(_PendientesCambio(n)),
+    );
     _temporizador ??= Timer.periodic(intervaloReintento, (_) {
-      if (state.red == EstadoRed.enLinea && state.pendientes > 0) add(const SyncSolicitado());
+      if (state.red == EstadoRed.enLinea && state.pendientes > 0)
+        add(const SyncSolicitado());
     });
     await _red.iniciar();
     // `cambios` solo emite cuando el estado CAMBIA. Si el servicio ya se evaluó
@@ -69,7 +72,8 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
 
   void _onRed(_RedCambio event, Emitter<SyncState> emit) {
     if (event.red == state.red) return;
-    final recupero = state.red != EstadoRed.enLinea && event.red == EstadoRed.enLinea;
+    final recupero =
+        state.red != EstadoRed.enLinea && event.red == EstadoRed.enLinea;
     emit(state.copyWith(red: event.red));
     if (recupero) add(const SyncSolicitado());
   }
@@ -78,17 +82,22 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
     emit(state.copyWith(pendientes: event.pendientes));
   }
 
-  Future<void> _onSolicitado(SyncSolicitado event, Emitter<SyncState> emit) async {
+  Future<void> _onSolicitado(
+    SyncSolicitado event,
+    Emitter<SyncState> emit,
+  ) async {
     if (state.red != EstadoRed.enLinea) return;
     emit(state.copyWith(fase: FaseSync.sincronizando));
     try {
       final reporte = await _sincronizar();
-      emit(state.copyWith(
-        fase: reporte.fallidos > 0 ? FaseSync.conErrores : FaseSync.inactiva,
-        ultimoReporte: reporte,
-        pendientes: reporte.restantes,
-        ultimaSync: _reloj(),
-      ));
+      emit(
+        state.copyWith(
+          fase: reporte.fallidos > 0 ? FaseSync.conErrores : FaseSync.inactiva,
+          ultimoReporte: reporte,
+          pendientes: reporte.restantes,
+          ultimaSync: _reloj(),
+        ),
+      );
     } on Object {
       emit(state.copyWith(fase: FaseSync.conErrores));
     }

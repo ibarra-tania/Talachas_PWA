@@ -39,7 +39,10 @@ class _TalachasAppState extends State<TalachasApp> {
   void initState() {
     super.initState();
     // El enlace de "olvidé mi contraseña" abre sesión y emite este evento.
-    if (kIsWeb) _recuperacion = sl<AuthRepository>().recuperacionAbierta.listen((_) => _router.go('/nueva-contrasena'));
+    if (kIsWeb)
+      _recuperacion = sl<AuthRepository>().recuperacionAbierta.listen(
+        (_) => _router.go('/nueva-contrasena'),
+      );
   }
 
   @override
@@ -63,7 +66,9 @@ class _TalachasAppState extends State<TalachasApp> {
         locale: const Locale('es', 'MX'),
         supportedLocales: const [Locale('es', 'MX'), Locale('es')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        builder: (context, child) => kIsWeb ? _ShellWeb(child: child!) : _ShellMovil(sesion: _sesion, child: child!),
+        builder: (context, child) => kIsWeb
+            ? _ShellWeb(child: child!)
+            : _ShellMovil(sesion: _sesion, child: child!),
       ),
     );
   }
@@ -84,7 +89,8 @@ class _ShellMovil extends StatelessWidget {
         servicio: sl(),
         boveda: sl<BovedaSesion>(),
         // recoverSession usa el refresh token y, al renovar, la bóveda persiste el nuevo JWT.
-        onSesionLiberada: (json) => sl<SupabaseClient>().auth.recoverSession(json),
+        onSesionLiberada: (json) =>
+            sl<SupabaseClient>().auth.recoverSession(json),
         child: child,
       ),
     );
@@ -105,7 +111,9 @@ class _ShellWeb extends StatelessWidget {
         StreamBuilder<EstadoRed>(
           stream: red.cambios,
           initialData: red.actual,
-          builder: (_, s) => Material(child: BannerConectividad(red: s.data ?? EstadoRed.enLinea)),
+          builder: (_, s) => Material(
+            child: BannerConectividad(red: s.data ?? EstadoRed.enLinea),
+          ),
         ),
         Expanded(child: child),
       ],

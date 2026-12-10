@@ -9,19 +9,33 @@ class _MockRemoto extends Mock implements PerfilRemoteDataSource {}
 class _MockCache extends Mock implements PerfilCacheDataSource {}
 
 PerfilPublico _perfil({int trabajos = 3}) => PerfilPublico(
-      slug: 'm-ana',
-      nombre: 'Ana Maestra',
-      oficio: 'plomero',
-      reputacion: 4.6,
-      numResenas: 5,
-      trabajosVerificados: trabajos,
-      numAvales: 3,
-      insigniaAvalado: true,
-      verificado: true,
-      miembroDesde: DateTime.utc(2026, 10, 20),
-      trabajos: [TrabajoPublico(id: 't1', titulo: 'Tinaco', verificadoEn: DateTime.utc(2026, 10, 30), fotos: const ['u'])],
-      resenas: [ResenaPublica(id: 'r1', calificacion: 5, fecha: DateTime.utc(2026, 10, 31), comentario: 'Bien')],
-    );
+  slug: 'm-ana',
+  nombre: 'Ana Maestra',
+  oficio: 'plomero',
+  reputacion: 4.6,
+  numResenas: 5,
+  trabajosVerificados: trabajos,
+  numAvales: 3,
+  insigniaAvalado: true,
+  verificado: true,
+  miembroDesde: DateTime.utc(2026, 10, 20),
+  trabajos: [
+    TrabajoPublico(
+      id: 't1',
+      titulo: 'Tinaco',
+      verificadoEn: DateTime.utc(2026, 10, 30),
+      fotos: const ['u'],
+    ),
+  ],
+  resenas: [
+    ResenaPublica(
+      id: 'r1',
+      calificacion: 5,
+      fecha: DateTime.utc(2026, 10, 31),
+      comentario: 'Bien',
+    ),
+  ],
+);
 
 void main() {
   late _MockRemoto remoto;
@@ -39,19 +53,23 @@ void main() {
   });
 
   group('Stale-While-Revalidate', () {
-    test('emite la copia local al instante y luego la versión fresca', () async {
-      when(() => cache.leer('m-ana')).thenReturn(_perfil(trabajos: 2));
-      when(() => remoto.obtener('m-ana')).thenAnswer((_) async => _perfil(trabajos: 3));
+    test(
+      'emite la copia local al instante y luego la versión fresca',
+      () async {
+        when(() => cache.leer('m-ana')).thenReturn(_perfil(trabajos: 2));
+        when(() => remoto.obtener('m-ana'))
+            .thenAnswer((_) async => _perfil(trabajos: 3));
 
-      final estados = await repo.observar('m-ana').toList();
+        final estados = await repo.observar('m-ana').toList();
 
-      expect(estados, hasLength(2));
-      expect((estados[0] as PerfilDisponible).obsoleto, isTrue);
-      expect((estados[0] as PerfilDisponible).perfil.trabajosVerificados, 2);
-      expect((estados[1] as PerfilDisponible).obsoleto, isFalse);
-      expect((estados[1] as PerfilDisponible).perfil.trabajosVerificados, 3);
-      verify(() => cache.guardar(any())).called(1);
-    });
+        expect(estados, hasLength(2));
+        expect((estados[0] as PerfilDisponible).obsoleto, isTrue);
+        expect((estados[0] as PerfilDisponible).perfil.trabajosVerificados, 2);
+        expect((estados[1] as PerfilDisponible).obsoleto, isFalse);
+        expect((estados[1] as PerfilDisponible).perfil.trabajosVerificados, 3);
+        verify(() => cache.guardar(any())).called(1);
+      },
+    );
 
     test('sin red conserva la copia local', () async {
       when(() => cache.leer('m-ana')).thenReturn(_perfil());
@@ -85,9 +103,16 @@ void main() {
     expect(PerfilPublico.fromJson(p.toJson()), p);
   });
 
-  test('sin reseñas no presume el 4.0 del promedio bayesiano: dice "Nuevo"', () {
-    final nuevo = PerfilPublico.fromJson({..._perfil().toJson(), 'reputacion': 4.0, 'num_resenas': 0});
-    expect(nuevo.reputacionVisible, 'Nuevo');
-    expect(_perfil().reputacionVisible, '4.6');
-  });
+  test(
+    'sin reseñas no presume el 4.0 del promedio bayesiano: dice "Nuevo"',
+    () {
+      final nuevo = PerfilPublico.fromJson({
+        ..._perfil().toJson(),
+        'reputacion': 4.0,
+        'num_resenas': 0,
+      });
+      expect(nuevo.reputacionVisible, 'Nuevo');
+      expect(_perfil().reputacionVisible, '4.6');
+    },
+  );
 }

@@ -33,7 +33,10 @@ abstract interface class PuenteWeb {
   /// Abre el selector de archivos y devuelve la foto recortada en cuadrado,
   /// reducida a [maxLado] px y comprimida (WebP o JPEG). `null` si se canceló.
   /// Lanza [FormatException] si el navegador no puede leer el formato.
-  Future<ImagenElegida?> elegirImagen({int maxLado = 512, double calidad = 0.85});
+  Future<ImagenElegida?> elegirImagen({
+    int maxLado = 512,
+    double calidad = 0.85,
+  });
 }
 
 /// Foto ya comprimida, lista para Storage.
@@ -63,7 +66,8 @@ enum PlataformaVisitante {
   escritorio;
 
   /// Convierte el texto de `talachas.instalar.plataforma()`.
-  static PlataformaVisitante desdeJs(String? v) => values.firstWhere((p) => p.name == v, orElse: () => escritorio);
+  static PlataformaVisitante desdeJs(String? v) =>
+      values.firstWhere((p) => p.name == v, orElse: () => escritorio);
 }
 
 /// Cómo se puede instalar la PWA en el navegador actual.
@@ -85,10 +89,10 @@ enum EstadoInstalacion {
 
   /// Convierte el texto de `talachas.instalar.estado()`.
   static EstadoInstalacion desdeJs(String? v) => switch (v) {
-        'instalada' => instalada,
-        'disponible' => disponible,
-        'ios' => ios,
-        'manual' => manual,
-        _ => noSoportada,
-      };
+    'instalada' => instalada,
+    'disponible' => disponible,
+    'ios' => ios,
+    'manual' => manual,
+    _ => noSoportada,
+  };
 }

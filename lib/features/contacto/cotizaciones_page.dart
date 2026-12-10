@@ -25,14 +25,14 @@ class Cotizacion {
 
   /// Deserializa una fila de `cotizaciones`.
   factory Cotizacion.fromJson(Map<String, dynamic> j) => Cotizacion(
-        id: j['id'] as String,
-        nombre: j['nombre_cliente'] as String,
-        contacto: j['contacto_cliente'] as String,
-        descripcion: j['descripcion'] as String,
-        colonia: j['colonia'] as String?,
-        estado: j['estado'] as String,
-        fecha: DateTime.parse(j['created_at'] as String),
-      );
+    id: j['id'] as String,
+    nombre: j['nombre_cliente'] as String,
+    contacto: j['contacto_cliente'] as String,
+    descripcion: j['descripcion'] as String,
+    colonia: j['colonia'] as String?,
+    estado: j['estado'] as String,
+    fecha: DateTime.parse(j['created_at'] as String),
+  );
 
   /// Id.
   final String id;
@@ -75,7 +75,9 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
   Future<List<Cotizacion>> _cargar() async {
     final filas = await _client
         .from('cotizaciones')
-        .select('id, nombre_cliente, contacto_cliente, descripcion, colonia, estado, created_at')
+        .select(
+          'id, nombre_cliente, contacto_cliente, descripcion, colonia, estado, created_at',
+        )
         .neq('estado', 'descartada')
         .order('created_at', ascending: false)
         .limit(100);
@@ -83,16 +85,27 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
   }
 
   Future<void> _marcar(Cotizacion c, String estado) async {
-    await _client.from('cotizaciones').update({'estado': estado}).eq('id', c.id);
+    await _client
+        .from('cotizaciones')
+        .update({'estado': estado})
+        .eq('id', c.id);
     setState(() => _datos = _cargar());
   }
 
   Future<void> _responder(Cotizacion c) async {
     final digitos = c.contacto.replaceAll(RegExp(r'\D'), '');
-    final saludo = Uri.encodeComponent('Hola ${c.nombre}, soy tu maestro de Talachas. Vi tu solicitud: ');
+    final saludo = Uri.encodeComponent(
+      'Hola ${c.nombre}, soy tu maestro de Talachas. Vi tu solicitud: ',
+    );
     final uri = c.esCorreo
-        ? Uri(scheme: 'mailto', path: c.contacto, query: 'subject=Cotización Talachas')
-        : Uri.parse('https://wa.me/${digitos.length == 10 ? '52$digitos' : digitos}?text=$saludo');
+        ? Uri(
+            scheme: 'mailto',
+            path: c.contacto,
+            query: 'subject=Cotización Talachas',
+          )
+        : Uri.parse(
+            'https://wa.me/${digitos.length == 10 ? '52$digitos' : digitos}?text=$saludo',
+          );
     await launchUrl(uri, mode: LaunchMode.externalApplication);
     await _marcar(c, 'respondida');
   }
@@ -108,7 +121,10 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
           future: _datos,
           builder: (context, snap) {
             if (snap.connectionState != ConnectionState.done) {
-              return ListView(padding: const EdgeInsets.all(16), children: const [Skeleton(height: 120)]);
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: const [Skeleton(height: 120)],
+              );
             }
             final lista = snap.data ?? const [];
             if (snap.hasError || lista.isEmpty) {
@@ -137,32 +153,61 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Text(c.nombre, style: const TextStyle(fontWeight: FontWeight.w800))),
+                            Expanded(
+                              child: Text(
+                                c.nombre,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
                             if (c.estado == 'nueva')
-                              PastillaEstado(texto: 'Nueva', color: context.colores.alerta, icono: Icons.fiber_new_rounded, compacta: true),
+                              PastillaEstado(
+                                texto: 'Nueva',
+                                color: context.colores.alerta,
+                                icono: Icons.fiber_new_rounded,
+                                compacta: true,
+                              ),
                           ],
                         ),
                         Text(
-                          [fecha.format(c.fecha.toLocal()), c.colonia].whereType<String>().join(', '),
-                          style: TextStyle(color: context.colores.tintaSuave, fontSize: 12.5),
+                          [
+                            fecha.format(c.fecha.toLocal()),
+                            c.colonia,
+                          ].whereType<String>().join(', '),
+                          style: TextStyle(
+                            color: context.colores.tintaSuave,
+                            fontSize: 12.5,
+                          ),
                         ),
                         const SizedBox(height: 8),
-                        Text(c.descripcion, style: const TextStyle(height: 1.4)),
+                        Text(
+                          c.descripcion,
+                          style: const TextStyle(height: 1.4),
+                        ),
                         const SizedBox(height: 12),
                         Row(
                           children: [
                             Expanded(
                               child: FilledButton.icon(
                                 onPressed: () => unawaited(_responder(c)),
-                                icon: Icon(c.esCorreo ? Icons.mail_rounded : Icons.chat_rounded),
+                                icon: Icon(
+                                  c.esCorreo
+                                      ? Icons.mail_rounded
+                                      : Icons.chat_rounded,
+                                ),
                                 label: const Text('Responder'),
                               ),
                             ),
                             const SizedBox(width: 8),
                             IconButton(
                               tooltip: 'Descartar',
-                              onPressed: () => unawaited(_marcar(c, 'descartada')),
-                              icon: Icon(Icons.archive_outlined, color: context.colores.tintaSuave),
+                              onPressed: () =>
+                                  unawaited(_marcar(c, 'descartada')),
+                              icon: Icon(
+                                Icons.archive_outlined,
+                                color: context.colores.tintaSuave,
+                              ),
                             ),
                           ],
                         ),

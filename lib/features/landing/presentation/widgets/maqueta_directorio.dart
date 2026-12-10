@@ -28,8 +28,12 @@ class MaquetaDirectorio extends StatefulWidget {
   State<MaquetaDirectorio> createState() => _MaquetaDirectorioState();
 }
 
-class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTickerProviderStateMixin {
-  late final _sello = AnimationController(vsync: this, duration: Duracion.sello);
+class _MaquetaDirectorioState extends State<MaquetaDirectorio>
+    with SingleTickerProviderStateMixin {
+  late final _sello = AnimationController(
+    vsync: this,
+    duration: Duracion.sello,
+  );
   Timer? _espera;
 
   // Ejemplos de muestra: la maqueta es una ilustración de la interfaz.
@@ -87,7 +91,10 @@ class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTicker
     if (MediaQuery.disableAnimationsOf(context)) {
       _sello.value = 1;
     } else {
-      _espera = Timer(const Duration(milliseconds: 650), () => mounted ? _sello.forward() : null);
+      _espera = Timer(
+        const Duration(milliseconds: 650),
+        () => mounted ? _sello.forward() : null,
+      );
     }
   }
 
@@ -105,7 +112,9 @@ class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTicker
     const anchoLogico = 360.0;
     const altoLogico = 680.0;
     final escala = widget.ancho / (anchoLogico + 24);
-    final marco = c.esOscuro ? const Color(0xFF334155) : const Color(0xFF0F172A);
+    final marco = c.esOscuro
+        ? const Color(0xFF334155)
+        : const Color(0xFF0F172A);
 
     final pantalla = SizedBox(
       width: anchoLogico,
@@ -113,25 +122,56 @@ class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTicker
       child: ColoredBox(
         color: c.fondo,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(Espacio.s2, Espacio.s3, Espacio.s2, 0),
+          padding: const EdgeInsets.fromLTRB(
+            Espacio.s2,
+            Espacio.s3,
+            Espacio.s2,
+            0,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Talachas', style: AppTheme.rotulo(TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.tinta))),
+              Text(
+                'Talachas',
+                style: AppTheme.rotulo(
+                  TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: c.tinta,
+                  ),
+                ),
+              ),
               const SizedBox(height: Espacio.s3),
               Text.rich(
                 TextSpan(
                   children: [
                     const TextSpan(text: 'Busco un '),
-                    TextSpan(text: 'plomero', style: TextStyle(decoration: TextDecoration.underline, decorationColor: c.tinta, decorationThickness: 2)),
+                    TextSpan(
+                      text: 'plomero',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        decorationColor: c.tinta,
+                        decorationThickness: 2,
+                      ),
+                    ),
                     const TextSpan(text: ' en '),
-                    TextSpan(text: 'Narvarte', style: TextStyle(decoration: TextDecoration.underline, decorationColor: c.tinta, decorationThickness: 2)),
+                    TextSpan(
+                      text: 'Narvarte',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        decorationColor: c.tinta,
+                        decorationThickness: 2,
+                      ),
+                    ),
                   ],
                 ),
                 style: t.headlineMedium,
               ),
               const SizedBox(height: Espacio.s3),
-              Text('3 plomeros en Narvarte', style: t.labelMedium?.copyWith(color: c.tintaSuave)),
+              Text(
+                '3 plomeros en Narvarte',
+                style: t.labelMedium?.copyWith(color: c.tintaSuave),
+              ),
               const SizedBox(height: Espacio.s1),
               for (final (i, p) in _ejemplos.indexed) ...[
                 if (i > 0) const SizedBox(height: Espacio.s1),
@@ -140,7 +180,9 @@ class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTicker
                   enRejilla: false,
                   onTap: widget.alTocar ?? () {},
                   // La primera ficha recibe el sello animado en su lugar de siempre.
-                  selloPropio: i == 0 ? _SelloQueCae(animacion: _sello, perfil: p) : null,
+                  selloPropio: i == 0
+                      ? _SelloQueCae(animacion: _sello, perfil: p)
+                      : null,
                 ),
               ],
             ],
@@ -160,8 +202,14 @@ class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTicker
             alignment: Alignment.topCenter,
             child: Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: marco, borderRadius: BorderRadius.circular(44)),
-              child: ClipRRect(borderRadius: BorderRadius.circular(32), child: pantalla),
+              decoration: BoxDecoration(
+                color: marco,
+                borderRadius: BorderRadius.circular(44),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(32),
+                child: pantalla,
+              ),
             ),
           ),
         ),
@@ -180,8 +228,14 @@ class _SelloQueCae extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final escala = Tween(begin: 1.9, end: 1.0).chain(CurveTween(curve: Curves.easeOutBack)).animate(animacion);
-    final opacidad = CurvedAnimation(parent: animacion, curve: const Interval(0, 0.35, curve: Curves.easeOut));
+    final escala = Tween(
+      begin: 1.9,
+      end: 1.0,
+    ).chain(CurveTween(curve: Curves.easeOutBack)).animate(animacion);
+    final opacidad = CurvedAnimation(
+      parent: animacion,
+      curve: const Interval(0, 0.35, curve: Curves.easeOut),
+    );
     return FadeTransition(
       opacity: opacidad,
       child: ScaleTransition(

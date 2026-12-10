@@ -40,7 +40,8 @@ enum SeccionCuenta {
   final IconData icono;
 
   /// Lee el segmento de la URL.
-  static SeccionCuenta desde(String? v) => values.firstWhere((s) => s.name == v, orElse: () => perfil);
+  static SeccionCuenta desde(String? v) =>
+      values.firstWhere((s) => s.name == v, orElse: () => perfil);
 }
 
 /// Cuenta en la web: navegación lateral en escritorio y pestañas en móvil.
@@ -94,7 +95,10 @@ class _CuentaPageState extends State<CuentaPage> {
           children: [
             EncabezadoWeb(
               acciones: [
-                TextButton(onPressed: () => context.go('/directorio'), child: const Text('Directorio')),
+                TextButton(
+                  onPressed: () => context.go('/directorio'),
+                  child: const Text('Directorio'),
+                ),
               ],
             ),
             Expanded(
@@ -102,13 +106,25 @@ class _CuentaPageState extends State<CuentaPage> {
                 valueListenable: _perfiles.actual,
                 builder: (context, perfil, _) {
                   final contenido = perfil == null
-                      ? (_error == null ? const _Cargando() : _ErrorCarga(mensaje: _error!, alReintentar: _cargar))
+                      ? (_error == null
+                            ? const _Cargando()
+                            : _ErrorCarga(
+                                mensaje: _error!,
+                                alReintentar: _cargar,
+                              ))
                       : switch (widget.seccion) {
-                          SeccionCuenta.perfil => SeccionPerfil(key: ValueKey(perfil.id), perfil: perfil),
-                          SeccionCuenta.direcciones => const SeccionDirecciones(),
+                          SeccionCuenta.perfil => SeccionPerfil(
+                            key: ValueKey(perfil.id),
+                            perfil: perfil,
+                          ),
+                          SeccionCuenta.direcciones =>
+                            const SeccionDirecciones(),
                           SeccionCuenta.ajustes => const SeccionAjustes(),
                         };
-                  final titulo = Semantics(header: true, child: Text(widget.seccion.titulo, style: t.headlineLarge));
+                  final titulo = Semantics(
+                    header: true,
+                    child: Text(widget.seccion.titulo, style: t.headlineLarge),
+                  );
 
                   if (!amplio) {
                     return Column(
@@ -116,10 +132,19 @@ class _CuentaPageState extends State<CuentaPage> {
                         _Pestanas(actual: widget.seccion, alElegir: _ir),
                         Expanded(
                           child: SingleChildScrollView(
-                            padding: EdgeInsets.fromLTRB(Espacio.margen(ancho), Espacio.s3, Espacio.margen(ancho), Espacio.s6),
+                            padding: EdgeInsets.fromLTRB(
+                              Espacio.margen(ancho),
+                              Espacio.s3,
+                              Espacio.margen(ancho),
+                              Espacio.s6,
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [titulo, const SizedBox(height: Espacio.s3), contenido],
+                              children: [
+                                titulo,
+                                const SizedBox(height: Espacio.s3),
+                                contenido,
+                              ],
                             ),
                           ),
                         ),
@@ -128,22 +153,42 @@ class _CuentaPageState extends State<CuentaPage> {
                   }
                   return Center(
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: Espacio.anchoMaximo),
+                      constraints: const BoxConstraints(
+                        maxWidth: Espacio.anchoMaximo,
+                      ),
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: Espacio.margen(ancho)),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: Espacio.margen(ancho),
+                        ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(width: 256, child: _Lateral(perfil: perfil, actual: widget.seccion, alElegir: _ir)),
+                            SizedBox(
+                              width: 256,
+                              child: _Lateral(
+                                perfil: perfil,
+                                actual: widget.seccion,
+                                alElegir: _ir,
+                              ),
+                            ),
                             const SizedBox(width: Espacio.s6),
                             Expanded(
                               child: SingleChildScrollView(
-                                padding: const EdgeInsets.symmetric(vertical: Espacio.s6),
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: Espacio.s6,
+                                ),
                                 child: ConstrainedBox(
-                                  constraints: const BoxConstraints(maxWidth: 720),
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 720,
+                                  ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                                    children: [titulo, const SizedBox(height: Espacio.s4), contenido],
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      titulo,
+                                      const SizedBox(height: Espacio.s4),
+                                      contenido,
+                                    ],
                                   ),
                                 ),
                               ),
@@ -164,7 +209,11 @@ class _CuentaPageState extends State<CuentaPage> {
 }
 
 class _Lateral extends StatelessWidget {
-  const _Lateral({required this.perfil, required this.actual, required this.alElegir});
+  const _Lateral({
+    required this.perfil,
+    required this.actual,
+    required this.alElegir,
+  });
 
   final MiPerfil? perfil;
   final SeccionCuenta actual;
@@ -189,15 +238,30 @@ class _Lateral extends StatelessWidget {
                 else
                   ClipRRect(
                     borderRadius: BorderRadius.circular(48 * 0.28),
-                    child: Image.network(url, width: 48, height: 48, fit: BoxFit.cover, cacheWidth: 96, semanticLabel: 'Tu foto'),
+                    child: Image.network(
+                      url,
+                      width: 48,
+                      height: 48,
+                      fit: BoxFit.cover,
+                      cacheWidth: 96,
+                      semanticLabel: 'Tu foto',
+                    ),
                   ),
                 const SizedBox(width: Espacio.s2),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(perfil!.nombre, style: t.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text(perfil!.esMaestro ? 'Maestro' : 'Cliente', style: t.bodySmall),
+                      Text(
+                        perfil!.nombre,
+                        style: t.titleSmall,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        perfil!.esMaestro ? 'Maestro' : 'Cliente',
+                        style: t.bodySmall,
+                      ),
                     ],
                   ),
                 ),
@@ -215,7 +279,12 @@ class _Lateral extends StatelessWidget {
             Divider(color: c.borde),
             const SizedBox(height: Espacio.s2),
           ],
-          for (final s in SeccionCuenta.values) _ItemLateral(seccion: s, activo: s == actual, alTocar: () => alElegir(s)),
+          for (final s in SeccionCuenta.values)
+            _ItemLateral(
+              seccion: s,
+              activo: s == actual,
+              alTocar: () => alElegir(s),
+            ),
         ],
       ),
     );
@@ -223,7 +292,11 @@ class _Lateral extends StatelessWidget {
 }
 
 class _ItemLateral extends StatelessWidget {
-  const _ItemLateral({required this.seccion, required this.activo, required this.alTocar});
+  const _ItemLateral({
+    required this.seccion,
+    required this.activo,
+    required this.alTocar,
+  });
 
   final SeccionCuenta seccion;
   final bool activo;
@@ -251,11 +324,18 @@ class _ItemLateral extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: Espacio.s2),
               child: Row(
                 children: [
-                  Icon(seccion.icono, size: 22, color: activo ? c.tinta : c.tintaSuave),
+                  Icon(
+                    seccion.icono,
+                    size: 22,
+                    color: activo ? c.tinta : c.tintaSuave,
+                  ),
                   const SizedBox(width: Espacio.s2),
                   Text(
                     seccion.titulo,
-                    style: TextStyle(fontWeight: activo ? FontWeight.w600 : FontWeight.w500, color: activo ? c.tinta : c.tintaSuave),
+                    style: TextStyle(
+                      fontWeight: activo ? FontWeight.w600 : FontWeight.w500,
+                      color: activo ? c.tinta : c.tintaSuave,
+                    ),
                   ),
                 ],
               ),
@@ -275,15 +355,15 @@ class _Pestanas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
-        key: ValueKey(actual),
-        length: SeccionCuenta.values.length,
-        initialIndex: actual.index,
-        child: TabBar(
-          onTap: (i) => alElegir(SeccionCuenta.values[i]),
-          indicatorSize: TabBarIndicatorSize.tab,
-          tabs: [for (final s in SeccionCuenta.values) Tab(text: s.titulo)],
-        ),
-      );
+    key: ValueKey(actual),
+    length: SeccionCuenta.values.length,
+    initialIndex: actual.index,
+    child: TabBar(
+      onTap: (i) => alElegir(SeccionCuenta.values[i]),
+      indicatorSize: TabBarIndicatorSize.tab,
+      tabs: [for (final s in SeccionCuenta.values) Tab(text: s.titulo)],
+    ),
+  );
 }
 
 class _Cargando extends StatelessWidget {
@@ -291,17 +371,17 @@ class _Cargando extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Skeleton(height: 96, width: 96, radius: 27),
-          SizedBox(height: Espacio.s3),
-          Skeleton(height: 56),
-          SizedBox(height: Espacio.s2),
-          Skeleton(height: 56),
-          SizedBox(height: Espacio.s2),
-          Skeleton(height: 120),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Skeleton(height: 96, width: 96, radius: 27),
+      SizedBox(height: Espacio.s3),
+      Skeleton(height: 56),
+      SizedBox(height: Espacio.s2),
+      Skeleton(height: 56),
+      SizedBox(height: Espacio.s2),
+      Skeleton(height: 120),
+    ],
+  );
 }
 
 class _ErrorCarga extends StatelessWidget {
@@ -312,11 +392,15 @@ class _ErrorCarga extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AvisoInfo(icono: Icons.cloud_off_rounded, color: context.colores.peligro, texto: mensaje),
-          const SizedBox(height: Espacio.s2),
-          OutlinedButton(onPressed: alReintentar, child: const Text('Reintentar')),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      AvisoInfo(
+        icono: Icons.cloud_off_rounded,
+        color: context.colores.peligro,
+        texto: mensaje,
+      ),
+      const SizedBox(height: Espacio.s2),
+      OutlinedButton(onPressed: alReintentar, child: const Text('Reintentar')),
+    ],
+  );
 }

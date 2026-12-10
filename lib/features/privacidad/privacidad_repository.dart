@@ -8,7 +8,12 @@ import '../../core/error/result.dart';
 /// Versión del aviso de privacidad (tabla `aviso_privacidad_versiones`).
 class AvisoPrivacidad extends Equatable {
   /// Crea el aviso.
-  const AvisoPrivacidad({required this.id, required this.version, required this.titulo, required this.contenido});
+  const AvisoPrivacidad({
+    required this.id,
+    required this.version,
+    required this.titulo,
+    required this.contenido,
+  });
 
   /// Id.
   final String id;
@@ -50,7 +55,12 @@ class Consentimiento extends Equatable {
   final bool contactoWhatsapp;
 
   @override
-  List<Object?> get props => [publicarFotos, mostrarColonia, contactoEmpresas, contactoWhatsapp];
+  List<Object?> get props => [
+    publicarFotos,
+    mostrarColonia,
+    contactoEmpresas,
+    contactoWhatsapp,
+  ];
 }
 
 /// Aviso de privacidad dinámico y consentimiento versionado (HU-02).
@@ -74,12 +84,14 @@ class PrivacidadRepository {
           .order('vigente_desde', ascending: false)
           .limit(1)
           .single();
-      return Ok(AvisoPrivacidad(
-        id: f['id'] as String,
-        version: f['version'] as String,
-        titulo: f['titulo'] as String,
-        contenido: f['contenido_md'] as String,
-      ));
+      return Ok(
+        AvisoPrivacidad(
+          id: f['id'] as String,
+          version: f['version'] as String,
+          titulo: f['titulo'] as String,
+          contenido: f['contenido_md'] as String,
+        ),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
@@ -104,24 +116,31 @@ class PrivacidadRepository {
     try {
       final f = await _client
           .from('consentimientos')
-          .select('publicar_fotos, mostrar_colonia, contacto_empresas, contacto_whatsapp')
+          .select(
+            'publicar_fotos, mostrar_colonia, contacto_empresas, contacto_whatsapp',
+          )
           .order('aceptado_at', ascending: false)
           .limit(1)
           .maybeSingle();
       if (f == null) return const Ok(null);
-      return Ok(Consentimiento(
-        publicarFotos: f['publicar_fotos'] as bool,
-        mostrarColonia: f['mostrar_colonia'] as bool,
-        contactoEmpresas: f['contacto_empresas'] as bool,
-        contactoWhatsapp: f['contacto_whatsapp'] as bool? ?? false,
-      ));
+      return Ok(
+        Consentimiento(
+          publicarFotos: f['publicar_fotos'] as bool,
+          mostrarColonia: f['mostrar_colonia'] as bool,
+          contactoEmpresas: f['contacto_empresas'] as bool,
+          contactoWhatsapp: f['contacto_whatsapp'] as bool? ?? false,
+        ),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
   }
 
   /// Registra la decisión (fila nueva e inmutable; la hora la pone el servidor).
-  Future<Result<void>> registrar(AvisoPrivacidad aviso, Consentimiento c) async {
+  Future<Result<void>> registrar(
+    AvisoPrivacidad aviso,
+    Consentimiento c,
+  ) async {
     try {
       await _client.from('consentimientos').insert({
         'aviso_version_id': aviso.id,
@@ -129,7 +148,11 @@ class PrivacidadRepository {
         'mostrar_colonia': c.mostrarColonia,
         'contacto_empresas': c.contactoEmpresas,
         'contacto_whatsapp': c.contactoWhatsapp,
-        'plataforma': kIsWeb ? 'web' : defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+        'plataforma': kIsWeb
+            ? 'web'
+            : defaultTargetPlatform == TargetPlatform.iOS
+            ? 'ios'
+            : 'android',
       });
       return const Ok(null);
     } on Object catch (e) {

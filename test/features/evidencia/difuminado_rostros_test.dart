@@ -17,7 +17,12 @@ ImagenPreparada _tablero(int w, int h) {
       ..g = v
       ..b = v;
   }
-  return ImagenPreparada(rgba: im.getBytes(order: img.ChannelOrder.rgba), ancho: w, alto: h, escala: 1);
+  return ImagenPreparada(
+    rgba: im.getBytes(order: img.ChannelOrder.rgba),
+    ancho: w,
+    alto: h,
+    escala: 1,
+  );
 }
 
 /// Varianza de luminancia dentro de una zona (alta = nítido, baja = difuminado).
@@ -29,25 +34,33 @@ double _varianza(Uint8List rgba, int ancho, Rect z) {
     }
   }
   final media = valores.reduce((a, b) => a + b) / valores.length;
-  return valores.map((v) => (v - media) * (v - media)).reduce((a, b) => a + b) / valores.length;
+  return valores.map((v) => (v - media) * (v - media)).reduce((a, b) => a + b) /
+      valores.length;
 }
 
 void main() {
   group('ZonasPrivadas', () {
-    test('escala la caja de ML Kit a la imagen preparada y añade 25 % de margen', () {
-      // Original enderezado de 3200 px de ancho → preparado a 1600 (escala 0.5).
-      final zonas = ZonasPrivadas.desdeDetecciones(
-        [const Rect.fromLTWH(1000, 800, 400, 400)],
-        escala: 0.5,
-        ancho: 1600,
-        alto: 1200,
-      );
-      expect(zonas.single, const Rect.fromLTRB(450, 350, 750, 650));
-    });
+    test(
+      'escala la caja de ML Kit a la imagen preparada y añade 25 % de margen',
+      () {
+        // Original enderezado de 3200 px de ancho → preparado a 1600 (escala 0.5).
+        final zonas = ZonasPrivadas.desdeDetecciones(
+          [const Rect.fromLTWH(1000, 800, 400, 400)],
+          escala: 0.5,
+          ancho: 1600,
+          alto: 1200,
+        );
+        expect(zonas.single, const Rect.fromLTRB(450, 350, 750, 650));
+      },
+    );
 
     test('recorta al borde de la imagen y descarta cajas vacías', () {
       final zonas = ZonasPrivadas.desdeDetecciones(
-        [const Rect.fromLTWH(-50, -50, 100, 100), Rect.zero, const Rect.fromLTWH(5000, 5000, 10, 10)],
+        [
+          const Rect.fromLTWH(-50, -50, 100, 100),
+          Rect.zero,
+          const Rect.fromLTWH(5000, 5000, 10, 10),
+        ],
         escala: 1,
         ancho: 800,
         alto: 600,
@@ -59,7 +72,10 @@ void main() {
 
     test('el desenfoque crece con el tamaño del rostro (mínimo 8)', () {
       expect(ZonasPrivadas.sigmaPara(const Rect.fromLTWH(0, 0, 20, 20)), 8);
-      expect(ZonasPrivadas.sigmaPara(const Rect.fromLTWH(0, 0, 400, 300)), closeTo(48, 0.001));
+      expect(
+        ZonasPrivadas.sigmaPara(const Rect.fromLTWH(0, 0, 400, 300)),
+        closeTo(48, 0.001),
+      );
     });
   });
 
@@ -71,17 +87,33 @@ void main() {
 
       final salida = DifuminadorDartPuro.difuminarSincrono(base, [zona]);
 
-      expect(_varianza(salida, 320, zona), lessThan(_varianza(base.rgba, 320, zona) * 0.1),
-          reason: 'el rostro deja de ser reconocible');
-      expect(_varianza(salida, 320, fuera), _varianza(base.rgba, 320, fuera), reason: 'el resto de la obra intacto');
+      expect(
+        _varianza(salida, 320, zona),
+        lessThan(_varianza(base.rgba, 320, zona) * 0.1),
+        reason: 'el rostro deja de ser reconocible',
+      );
+      expect(
+        _varianza(salida, 320, fuera),
+        _varianza(base.rgba, 320, fuera),
+        reason: 'el resto de la obra intacto',
+      );
     });
 
     test('el pipeline completo acepta la imagen difuminada', () {
       final base = _tablero(640, 480);
-      final privada = base.conPixeles(DifuminadorDartPuro.difuminarSincrono(base, [const Rect.fromLTWH(100, 100, 200, 200)]));
+      final privada = base.conPixeles(
+        DifuminadorDartPuro.difuminarSincrono(base, [
+          const Rect.fromLTWH(100, 100, 200, 200),
+        ]),
+      );
       final r = ProcesadorEvidencia.finalizarSincrono(
         privada,
-        MarcaAgua(fechaLocal: DateTime(2026, 11, 11), ubicacionAproximada: '19.43, -99.13', precisionM: 8, idCorto: 'abc123'),
+        MarcaAgua(
+          fechaLocal: DateTime(2026, 11, 11),
+          ubicacionAproximada: '19.43, -99.13',
+          precisionM: 8,
+          idCorto: 'abc123',
+        ),
       );
       expect(img.decodeJpg(r.bytes), isNotNull);
       expect(r.ancho, 640);
@@ -90,7 +122,8 @@ void main() {
 
   test('DifuminadorConRespaldo usa el respaldo si la GPU falla', () async {
     final base = _tablero(64, 64);
-    final r = await const DifuminadorConRespaldo(principal: _Falla()).difuminar(base, [const Rect.fromLTWH(0, 0, 32, 32)]);
+    final r = await const DifuminadorConRespaldo(principal: _Falla())
+        .difuminar(base, [const Rect.fromLTWH(0, 0, 32, 32)]);
     expect(r, isNot(equals(base.rgba)));
   });
 
@@ -107,5 +140,6 @@ class _Falla implements Difuminador {
   const _Falla();
 
   @override
-  Future<Uint8List> difuminar(ImagenPreparada imagen, List<Rect> zonas) => throw StateError('sin GPU');
+  Future<Uint8List> difuminar(ImagenPreparada imagen, List<Rect> zonas) =>
+      throw StateError('sin GPU');
 }

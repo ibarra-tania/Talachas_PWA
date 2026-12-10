@@ -20,7 +20,8 @@ class _PuenteNulo implements PuenteWeb {
   Future<void> publicarSesion(String? accessToken) async {}
 
   @override
-  Future<Map<String, String>?> suscribirPush(String vapidPublicKey) async => null;
+  Future<Map<String, String>?> suscribirPush(String vapidPublicKey) async =>
+      null;
 
   @override
   EstadoInstalacion get estadoInstalacion => EstadoInstalacion.instalada;
@@ -33,8 +34,13 @@ class _PuenteNulo implements PuenteWeb {
 
   @override
   PlataformaVisitante get plataforma =>
-      defaultTargetPlatform == TargetPlatform.iOS ? PlataformaVisitante.ios : PlataformaVisitante.android;
+      defaultTargetPlatform == TargetPlatform.iOS
+      ? PlataformaVisitante.ios
+      : PlataformaVisitante.android;
 
   @override
-  Future<ImagenElegida?> elegirImagen({int maxLado = 512, double calidad = 0.85}) async => null;
+  Future<ImagenElegida?> elegirImagen({
+    int maxLado = 512,
+    double calidad = 0.85,
+  }) async => null;
 }

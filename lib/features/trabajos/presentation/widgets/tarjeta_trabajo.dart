@@ -17,7 +17,10 @@ import 'foto_trabajo.dart';
 /// Foto de portada: la del "después" (muestra el resultado) o la última.
 FotoEvidencia? portadaDe(Trabajo t) {
   if (t.fotos.isEmpty) return null;
-  return t.fotos.lastWhere((f) => f.etapa == EtapaFoto.despues, orElse: () => t.fotos.last);
+  return t.fotos.lastWhere(
+    (f) => f.etapa == EtapaFoto.despues,
+    orElse: () => t.fotos.last,
+  );
 }
 
 /// Tarjeta de un trabajo: miniatura, datos, estado y avance del recorrido.
@@ -45,7 +48,10 @@ class TarjetaTrabajo extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(6),
-                    child: SizedBox.square(dimension: 76, child: _Miniatura(portadaDe(t))),
+                    child: SizedBox.square(
+                      dimension: 76,
+                      child: _Miniatura(portadaDe(t)),
+                    ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -54,7 +60,10 @@ class TarjetaTrabajo extends StatelessWidget {
                       children: [
                         Text(
                           t.titulo,
-                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -62,16 +71,34 @@ class TarjetaTrabajo extends StatelessWidget {
                         Text(
                           '${oficios[t.oficio] ?? t.oficio}, '
                           '${DateFormat.MMMd('es_MX').add_Hm().format(t.sello.capturadoEn.toLocal())}',
-                          style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
+                          style: TextStyle(
+                            color: context.colores.tintaSuave,
+                            fontSize: 13,
+                          ),
                         ),
                         const SizedBox(height: 8),
                         Row(
                           children: [
-                            PastillaEstado(texto: e.etiqueta, color: e.color, icono: e.icono, compacta: true),
+                            PastillaEstado(
+                              texto: e.etiqueta,
+                              color: e.color,
+                              icono: e.icono,
+                              compacta: true,
+                            ),
                             const Spacer(),
-                            Icon(Icons.photo_library_outlined, size: 15, color: context.colores.tintaSuave),
+                            Icon(
+                              Icons.photo_library_outlined,
+                              size: 15,
+                              color: context.colores.tintaSuave,
+                            ),
                             const SizedBox(width: 4),
-                            Text('${t.fotos.length}', style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
+                            Text(
+                              '${t.fotos.length}',
+                              style: TextStyle(
+                                color: context.colores.tintaSuave,
+                                fontSize: 13,
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -82,7 +109,10 @@ class TarjetaTrabajo extends StatelessWidget {
                   if (t.estado == EstadoTrabajo.verificado)
                     Sello(tamano: 60, semilla: t.id)
                   else
-                    Icon(Icons.chevron_right_rounded, color: context.colores.tintaSuave),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: context.colores.tintaSuave,
+                    ),
                 ],
               ),
             ),
@@ -94,7 +124,9 @@ class TarjetaTrabajo extends StatelessWidget {
                     child: Container(
                       height: 3,
                       margin: EdgeInsets.only(right: i < 3 ? 2 : 0),
-                      color: i < e.completadas ? e.color : context.colores.borde.withValues(alpha: 0.5),
+                      color: i < e.completadas
+                          ? e.color
+                          : context.colores.borde.withValues(alpha: 0.5),
                     ),
                   ),
               ],
@@ -128,7 +160,9 @@ class _MiniaturaState extends State<_Miniatura> {
   @override
   void didUpdateWidget(_Miniatura old) {
     super.didUpdateWidget(old);
-    if (old.foto?.id != widget.foto?.id || old.foto?.subida != widget.foto?.subida) _resolver();
+    if (old.foto?.id != widget.foto?.id ||
+        old.foto?.subida != widget.foto?.subida)
+      _resolver();
   }
 
   void _resolver() {
@@ -142,7 +176,10 @@ class _MiniaturaState extends State<_Miniatura> {
     if (f == null) {
       return ColoredBox(
         color: context.colores.superficieAlta,
-        child: Icon(Icons.image_not_supported_outlined, color: context.colores.tintaSuave),
+        child: Icon(
+          Icons.image_not_supported_outlined,
+          color: context.colores.tintaSuave,
+        ),
       );
     }
     return FutureBuilder(

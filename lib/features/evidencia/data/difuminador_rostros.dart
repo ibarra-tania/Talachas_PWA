@@ -24,15 +24,25 @@ class DifuminadorImageFilter implements Difuminador {
   const DifuminadorImageFilter();
 
   @override
-  Future<Uint8List> difuminar(ImagenPreparada imagen, List<ui.Rect> zonas) async {
+  Future<Uint8List> difuminar(
+    ImagenPreparada imagen,
+    List<ui.Rect> zonas,
+  ) async {
     if (zonas.isEmpty) return imagen.rgba;
 
     final listo = Completer<ui.Image>();
-    ui.decodeImageFromPixels(imagen.rgba, imagen.ancho, imagen.alto, ui.PixelFormat.rgba8888, listo.complete);
+    ui.decodeImageFromPixels(
+      imagen.rgba,
+      imagen.ancho,
+      imagen.alto,
+      ui.PixelFormat.rgba8888,
+      listo.complete,
+    );
     final fuente = await listo.future;
 
     final grabadora = ui.PictureRecorder();
-    final lienzo = ui.Canvas(grabadora)..drawImage(fuente, ui.Offset.zero, ui.Paint());
+    final lienzo = ui.Canvas(grabadora)
+      ..drawImage(fuente, ui.Offset.zero, ui.Paint());
     for (final zona in zonas) {
       final sigma = ZonasPrivadas.sigmaPara(zona);
       lienzo
@@ -41,16 +51,27 @@ class DifuminadorImageFilter implements Difuminador {
         ..drawImage(
           fuente,
           ui.Offset.zero,
-          ui.Paint()..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma, tileMode: ui.TileMode.clamp),
+          ui.Paint()
+            ..imageFilter = ui.ImageFilter.blur(
+              sigmaX: sigma,
+              sigmaY: sigma,
+              tileMode: ui.TileMode.clamp,
+            ),
         )
         ..restore();
     }
 
-    final resultado = await grabadora.endRecording().toImage(imagen.ancho, imagen.alto);
-    final datos = await resultado.toByteData(format: ui.ImageByteFormat.rawRgba);
+    final resultado = await grabadora.endRecording().toImage(
+      imagen.ancho,
+      imagen.alto,
+    );
+    final datos = await resultado.toByteData(
+      format: ui.ImageByteFormat.rawRgba,
+    );
     fuente.dispose();
     resultado.dispose();
-    if (datos == null) throw StateError('No se pudo leer la imagen difuminada.');
+    if (datos == null)
+      throw StateError('No se pudo leer la imagen difuminada.');
     return datos.buffer.asUint8List(datos.offsetInBytes, datos.lengthInBytes);
   }
 }
@@ -62,20 +83,34 @@ class DifuminadorDartPuro implements Difuminador {
   const DifuminadorDartPuro();
 
   @override
-  Future<Uint8List> difuminar(ImagenPreparada imagen, List<ui.Rect> zonas) async =>
-      difuminarSincrono(imagen, zonas);
+  Future<Uint8List> difuminar(
+    ImagenPreparada imagen,
+    List<ui.Rect> zonas,
+  ) async => difuminarSincrono(imagen, zonas);
 
   /// Versión síncrona.
-  static Uint8List difuminarSincrono(ImagenPreparada imagen, List<ui.Rect> zonas) {
+  static Uint8List difuminarSincrono(
+    ImagenPreparada imagen,
+    List<ui.Rect> zonas,
+  ) {
     final destino = img.Image.from(imagen.aImagen());
     for (final z in zonas) {
       final x = z.left.floor(), y = z.top.floor();
       final w = z.width.ceil(), h = z.height.ceil();
       // Pixelado + desenfoque: doblemente irreversible.
       final recorte = img.copyCrop(destino, x: x, y: y, width: w, height: h);
-      final bloques = img.copyResize(recorte, width: (w / 12).ceil().clamp(1, w), interpolation: img.Interpolation.average);
+      final bloques = img.copyResize(
+        recorte,
+        width: (w / 12).ceil().clamp(1, w),
+        interpolation: img.Interpolation.average,
+      );
       final borroso = img.gaussianBlur(
-        img.copyResize(bloques, width: w, height: h, interpolation: img.Interpolation.linear),
+        img.copyResize(
+          bloques,
+          width: w,
+          height: h,
+          interpolation: img.Interpolation.linear,
+        ),
         radius: (ZonasPrivadas.sigmaPara(z) / 2).round(),
       );
       img.compositeImage(destino, borroso, dstX: x, dstY: y);
@@ -88,7 +123,10 @@ class DifuminadorDartPuro implements Difuminador {
 /// sin difuminar por un error del motor gráfico.
 class DifuminadorConRespaldo implements Difuminador {
   /// Crea el difuminador.
-  const DifuminadorConRespaldo({this.principal = const DifuminadorImageFilter(), this.respaldo = const DifuminadorDartPuro()});
+  const DifuminadorConRespaldo({
+    this.principal = const DifuminadorImageFilter(),
+    this.respaldo = const DifuminadorDartPuro(),
+  });
 
   /// Implementación preferida.
   final Difuminador principal;
@@ -97,7 +135,10 @@ class DifuminadorConRespaldo implements Difuminador {
   final Difuminador respaldo;
 
   @override
-  Future<Uint8List> difuminar(ImagenPreparada imagen, List<ui.Rect> zonas) async {
+  Future<Uint8List> difuminar(
+    ImagenPreparada imagen,
+    List<ui.Rect> zonas,
+  ) async {
     try {
       return await principal.difuminar(imagen, zonas);
     } on Object {
