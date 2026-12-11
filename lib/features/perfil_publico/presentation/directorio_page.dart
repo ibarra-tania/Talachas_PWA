@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -74,7 +75,7 @@ class _DirectorioState extends State<_Directorio> {
       // Actualiza la barra de direcciones sin navegar (enlace compartible).
       SystemNavigator.routeInformationUpdated(
         uri: Uri(
-          path: '/',
+          path: '/directorio',
           queryParameters: {'oficio': ?o, if (_colonia.text.trim().isNotEmpty) 'colonia': _colonia.text.trim()},
         ),
         replace: true,
@@ -96,24 +97,29 @@ class _DirectorioState extends State<_Directorio> {
               SliverToBoxAdapter(
                 child: _Portada(colonia: _colonia, estado: s, onBuscar: _buscar),
               ),
+              SliverToBoxAdapter(child: _Centrado(child: _Encabezado(s))),
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                sliver: SliverToBoxAdapter(child: _Centrado(child: _Encabezado(s))),
-              ),
-              SliverPadding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: (MediaQuery.sizeOf(context).width - 1200).clamp(40, double.infinity) / 2,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: _margenLateral(context)),
                 sliver: switch (s) {
                   DirectorioState(cargando: true) => SliverAdaptativo(
                     cantidad: 6,
+                    altoCelda: 324,
                     constructor: (_, _, rejilla) => TarjetaMaestroSkeleton(enRejilla: rejilla),
                   ),
                   DirectorioState(maestros: []) => SliverToBoxAdapter(
-                    child: _SinResultados(sinConexion: s.sinConexion),
+                    child: _SinResultados(
+                      sinConexion: s.sinConexion,
+                      hayFiltros: s.oficio != null || s.colonia.isNotEmpty,
+                      onReintentar: () => _buscar(),
+                      onLimpiarFiltros: () {
+                        _colonia.clear();
+                        _buscar(oficio: () => null);
+                      },
+                    ),
                   ),
                   _ => SliverAdaptativo(
                     cantidad: s.maestros.length,
+                    altoCelda: 324,
                     constructor: (c, i, rejilla) => TarjetaMaestro(
                       perfil: s.maestros[i],
                       enRejilla: rejilla,
@@ -166,14 +172,23 @@ class _DirectorioState extends State<_Directorio> {
   }
 }
 
+/// Margen lateral común a buscador, encabezado y fichas: el de la retícula
+/// (24/32/48) o el que centra los 1200 px de contenido, el mayor.
+double _margenLateral(BuildContext context) {
+  final ancho = MediaQuery.sizeOf(context).width;
+  return math.max(Espacio.margen(ancho), (ancho - Espacio.anchoMaximo) / 2);
+}
+
+/// Alinea su contenido al mismo borde izquierdo que la rejilla de fichas.
 class _Centrado extends StatelessWidget {
   const _Centrado({required this.child});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1160), child: child),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.symmetric(horizontal: _margenLateral(context)),
+    child: SizedBox(width: double.infinity, child: child),
   );
 }
 
@@ -195,12 +210,7 @@ class _Portada extends StatelessWidget {
 
     return _Centrado(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          Espacio.s3,
-          kIsWeb ? Espacio.s6 : Espacio.s2,
-          Espacio.s3,
-          compacta ? Espacio.s3 : Espacio.s4,
-        ),
+        padding: EdgeInsets.fromLTRB(0, kIsWeb ? Espacio.s6 : Espacio.s2, 0, compacta ? Espacio.s3 : Espacio.s4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -229,8 +239,8 @@ class _Portada extends StatelessWidget {
                     onCambio: (o) => onBuscar(oficio: () => o),
                   ),
                   Text('en', style: frase),
-                  SizedBox(
-                    width: compacta ? 230 : 340,
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: compacta ? 230 : 340),
                     child: TextField(
                       controller: colonia,
                       style: hueco,
@@ -279,8 +289,9 @@ class _Portada extends StatelessWidget {
 }
 
 /// "plomero" → "plomeros", "albañil" → "albañiles".
-String _plural(String? oficio) {
+String _plural(String? oficio, {int cantidad = 2}) {
   final o = oficios[oficio]?.toLowerCase();
+  if (cantidad == 1) return o ?? 'maestro';
   if (o == null) return 'maestros';
   return RegExp(r'[aeiou]$').hasMatch(o) ? '${o}s' : '${o}es';
 }
@@ -296,7 +307,7 @@ class _Encabezado extends StatelessWidget {
         ? 'Buscando maestros…'
         : s.maestros.isEmpty
         ? ''
-        : '${s.maestros.length}${s.hayMas ? '+' : ''} ${_plural(s.oficio)}'
+        : '${s.maestros.length}${s.hayMas ? '+' : ''} ${_plural(s.oficio, cantidad: s.hayMas ? 2 : s.maestros.length)}'
               '${s.colonia.isEmpty ? '' : ' en ${s.colonia}'}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -315,9 +326,12 @@ class _Encabezado extends StatelessWidget {
 }
 
 class _SinResultados extends StatelessWidget {
-  const _SinResultados({required this.sinConexion});
+  const _SinResultados({required this.sinConexion, this.hayFiltros = false, this.onReintentar, this.onLimpiarFiltros});
 
   final bool sinConexion;
+  final bool hayFiltros;
+  final VoidCallback? onReintentar;
+  final VoidCallback? onLimpiarFiltros;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -331,6 +345,21 @@ class _SinResultados extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(color: context.colores.tintaSuave),
         ),
+        if (sinConexion && onReintentar != null) ...[
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: onReintentar,
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('Reintentar'),
+          ),
+        ] else if (hayFiltros && onLimpiarFiltros != null) ...[
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: onLimpiarFiltros,
+            icon: const Icon(Icons.filter_alt_off_rounded),
+            label: const Text('Ver todos los maestros'),
+          ),
+        ],
       ],
     ),
   );
@@ -342,7 +371,7 @@ class _Pie extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     color: context.colores.superficie,
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+    padding: const EdgeInsets.symmetric(vertical: Espacio.s3),
     child: _Centrado(
       child: Wrap(
         spacing: 24,

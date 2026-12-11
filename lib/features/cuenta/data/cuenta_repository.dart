@@ -29,8 +29,11 @@ class CuentaRepository {
     final uid = _uid;
     if (uid == null) return _sinSesion();
     try {
-      final fila =
-          await _client.from('contactos_privados').select('telefono_whatsapp').eq('usuario_id', uid).maybeSingle();
+      final fila = await _client
+          .from('contactos_privados')
+          .select('telefono_whatsapp')
+          .eq('usuario_id', uid)
+          .maybeSingle();
       final guardado = fila?['telefono_whatsapp'] as String?;
       if (guardado != null) return Ok(guardado);
       final deAcceso = _client.auth.currentUser?.phone;
@@ -106,6 +109,54 @@ class CuentaRepository {
     if (_uid == null) return _sinSesion();
     try {
       await _client.rpc<void>('marcar_direccion_predeterminada', params: {'p_id': id});
+      return const Ok(null);
+    } on Object catch (e) {
+      return Err(mapearError(e));
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Suscripciones Web Push (VAPID)
+  // ---------------------------------------------------------------------------
+
+  /// Guarda o actualiza la suscripción Web Push del dispositivo actual.
+  Future<Result<void>> guardarSuscripcionPush({
+    required String endpoint,
+    required String p256dh,
+    required String auth,
+    String plataforma = 'web',
+  }) async {
+    final uid = _uid;
+    if (uid == null) return _sinSesion();
+    try {
+      await _client
+          .from('push_suscripciones')
+          .upsert(
+            {
+              'usuario_id': uid,
+              'endpoint': endpoint,
+              'p256dh': p256dh,
+              'auth': auth,
+              'plataforma': plataforma,
+              // DO NOTHING y no DO UPDATE: `authenticated` solo tiene select/insert/delete
+              // en esta tabla (0004_rls). Un mismo endpoint conserva sus llaves, así que
+              // repetir la suscripción no tiene nada que actualizar.
+            },
+            onConflict: 'endpoint',
+            ignoreDuplicates: true,
+          );
+      return const Ok(null);
+    } on Object catch (e) {
+      return Err(mapearError(e));
+    }
+  }
+
+  /// Elimina una suscripción Web Push del usuario autenticado.
+  Future<Result<void>> eliminarSuscripcionPush(String endpoint) async {
+    final uid = _uid;
+    if (uid == null) return _sinSesion();
+    try {
+      await _client.from('push_suscripciones').delete().eq('usuario_id', uid).eq('endpoint', endpoint);
       return const Ok(null);
     } on Object catch (e) {
       return Err(mapearError(e));

@@ -12,8 +12,10 @@ Failure mapearError(Object error) {
   return switch (error) {
     TimeoutException() => const NetworkFailure(),
     AuthException() => const AuthFailure(),
-    PostgrestException(:final code) when code == '42501' =>
-      ServerFailure('No tienes permiso para esta acción.', codigo: code),
+    // 42501 también lo usan RAISE de negocio (TRABAJO_NO_CONFIRMABLE,
+    // ROL_NO_PERMITIDO): su mensaje propio va primero.
+    PostgrestException(:final code, :final message) when code == '42501' =>
+      ServerFailure(_mensajeNegocio(message) ?? 'No tienes permiso para esta acción.', codigo: code),
     PostgrestException(:final code) when code == 'PGRST301' || code == '401' => const AuthFailure(),
     PostgrestException(:final code, :final message) =>
       ServerFailure(_mensajeNegocio(message) ?? 'El servidor rechazó la operación.', codigo: code),
@@ -31,7 +33,7 @@ Failure mapearError(Object error) {
 String? _mensajeNegocio(String message) => switch (message) {
       'AVAL_NO_PERMITIDO' => 'Necesitas 5 trabajos verificados y máximo 3 avales al mes.',
       'HORA_CAPTURA_INVALIDA' => 'La hora del teléfono no es válida. Revisa la fecha del sistema.',
-      'TRABAJO_NO_CONFIRMABLE' => 'Este trabajo ya no puede generar un código.',
+      'TRABAJO_NO_CONFIRMABLE' => 'Este trabajo todavía no está en el servidor o ya no espera confirmación.',
       'YA_CONFIRMADO' => 'Este trabajo ya fue confirmado.',
       'LIMITE_DIRECCIONES' => 'Puedes guardar hasta 10 direcciones. Borra una para agregar otra.',
       'DIRECCION_NO_ENCONTRADA' => 'Esa dirección ya no existe. Recarga la lista.',

@@ -6,6 +6,8 @@
  *   talachas.outbox.supportsSync()  → ¿hay Background Sync API?
  *   talachas.outbox.flush()         → reintento manual (Safari/Firefox).
  *   talachas.push.subscribe(vapid)  → suscripción Web Push → JSON | null.
+ *   talachas.push.status()          → "granted" | "denied" | "default" | "no_soportado".
+ *   talachas.push.unsubscribe()     → endpoint cancelado | null.
  */
 (function () {
   "use strict";
@@ -54,8 +56,15 @@
     return salida;
   }
 
+  function pushStatus() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      return "no_soportado";
+    }
+    return Notification.permission;
+  }
+
   function subscribe(vapidKey) {
-    if (!("PushManager" in window) || !("Notification" in window)) return Promise.resolve(null);
+    if (pushStatus() === "no_soportado" || !vapidKey) return Promise.resolve(null);
     return Notification.requestPermission().then(function (permiso) {
       if (permiso !== "granted") return null;
       return swListo().then(function (reg) {
@@ -72,10 +81,21 @@
     }).catch(function () { return null; });
   }
 
+  function unsubscribe() {
+    if (pushStatus() === "no_soportado") return Promise.resolve(null);
+    return swListo().then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (!sub) return null;
+        var endpoint = sub.endpoint;
+        return sub.unsubscribe().then(function (ok) { return ok ? endpoint : null; });
+      });
+    }).catch(function () { return null; });
+  }
+
   window.addEventListener("online", flush);
 
   // Se fusiona: js/instalar.js ya dejó `talachas.instalar`.
   window.talachas = window.talachas || {};
   window.talachas.outbox = { enqueue: enqueue, setSession: setSession, supportsSync: soportaSync, flush: flush };
-  window.talachas.push = { subscribe: subscribe };
+  window.talachas.push = { status: pushStatus, subscribe: subscribe, unsubscribe: unsubscribe };
 })();

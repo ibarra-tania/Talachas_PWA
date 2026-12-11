@@ -10,7 +10,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/di/injector.dart';
 import '../core/network/estado_red.dart';
 import '../core/network/servicio_conectividad.dart';
+import '../core/platform/puente_web.dart';
 import '../core/security/boveda_sesion.dart';
+import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
 import '../core/theme/preferencia_tema.dart';
 import '../features/auth/domain/auth_repository.dart';
@@ -91,23 +93,73 @@ class _ShellMovil extends StatelessWidget {
   }
 }
 
-/// Web: banner de conectividad sobre cualquier ruta.
-class _ShellWeb extends StatelessWidget {
+/// Web: banner de conectividad y aviso no intrusivo de actualización del SW.
+class _ShellWeb extends StatefulWidget {
   const _ShellWeb({required this.child});
 
   final Widget child;
 
   @override
+  State<_ShellWeb> createState() => _ShellWebState();
+}
+
+class _ShellWebState extends State<_ShellWeb> {
+  final _red = sl<ServicioConectividad>();
+  final _puente = sl<PuenteWeb>();
+  bool _hayActualizacion = false;
+  bool _aplicando = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _puente.escucharActualizacionSw(() {
+      if (mounted) setState(() => _hayActualizacion = true);
+    });
+  }
+
+  Future<void> _actualizar() async {
+    setState(() => _aplicando = true);
+    await _puente.aplicarActualizacionSw();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final red = sl<ServicioConectividad>();
+    final c = context.colores;
     return Column(
       children: [
         StreamBuilder<EstadoRed>(
-          stream: red.cambios,
-          initialData: red.actual,
+          stream: _red.cambios,
+          initialData: _red.actual,
           builder: (_, s) => Material(child: BannerConectividad(red: s.data ?? EstadoRed.enLinea)),
         ),
-        Expanded(child: child),
+        if (_hayActualizacion)
+          Material(
+            color: c.tinta,
+            child: Semantics(
+              liveRegion: true,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(Icons.system_update_rounded, size: 18, color: c.acento),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Hay una nueva versión de Talachas disponible.',
+                        style: TextStyle(color: c.fondo, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _aplicando ? null : _actualizar,
+                      style: TextButton.styleFrom(foregroundColor: c.acento),
+                      child: Text(_aplicando ? 'Actualizando…' : 'Actualizar'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        Expanded(child: widget.child),
       ],
     );
   }

@@ -14,9 +14,23 @@ abstract interface class PuenteWeb {
   /// lo que también purga la caché de API).
   Future<void> publicarSesion(String? accessToken);
 
+  /// Estado actual del permiso de notificaciones Web Push.
+  EstadoPermisoPush get estadoPermisoPush;
+
   /// Suscribe el navegador a Web Push con la llave pública VAPID.
   /// Devuelve `{endpoint, p256dh, auth}` o `null` si el usuario lo rechaza.
   Future<Map<String, String>?> suscribirPush(String vapidPublicKey);
+
+  /// Cancela la suscripción Web Push del navegador y devuelve el `endpoint`
+  /// cancelado (o `null` si no había suscripción).
+  Future<String?> desuscribirPush();
+
+  /// Registra [alHaberActualizacion] para avisar cuando un nuevo Service Worker
+  /// queda listo para activar.
+  void escucharActualizacionSw(void Function() alHaberActualizacion);
+
+  /// Solicita al Service Worker en espera activar la nueva versión.
+  Future<void> aplicarActualizacionSw();
 
   /// Si la PWA se puede instalar desde este navegador y cómo.
   EstadoInstalacion get estadoInstalacion;
@@ -85,10 +99,33 @@ enum EstadoInstalacion {
 
   /// Convierte el texto de `talachas.instalar.estado()`.
   static EstadoInstalacion desdeJs(String? v) => switch (v) {
-        'instalada' => instalada,
-        'disponible' => disponible,
-        'ios' => ios,
-        'manual' => manual,
-        _ => noSoportada,
-      };
+    'instalada' => instalada,
+    'disponible' => disponible,
+    'ios' => ios,
+    'manual' => manual,
+    _ => noSoportada,
+  };
+}
+
+/// Estado del permiso de notificaciones en el navegador.
+enum EstadoPermisoPush {
+  /// El usuario concedió permiso.
+  concedido,
+
+  /// El usuario bloqueó las notificaciones en el sitio.
+  denegado,
+
+  /// Aún no se pregunta al usuario.
+  pendiente,
+
+  /// El navegador o plataforma no soporta Web Push.
+  noSoportado;
+
+  /// Convierte el valor devuelto por `talachas.push.status()`.
+  static EstadoPermisoPush desdeJs(String? v) => switch (v) {
+    'granted' => concedido,
+    'denied' => denegado,
+    'default' => pendiente,
+    _ => noSoportado,
+  };
 }

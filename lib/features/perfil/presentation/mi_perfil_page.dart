@@ -11,6 +11,7 @@ import '../../../core/di/injector.dart';
 import '../../../core/error/result.dart';
 import '../../../core/security/accion_critica.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/tokens.dart';
 import '../../../core/ui/avisos.dart';
 import '../../../core/ui/componentes.dart';
 import '../../../core/ui/skeleton.dart';
@@ -48,91 +49,96 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
         onRefresh: _repo.refrescar,
         child: ValueListenableBuilder<MiPerfil?>(
           valueListenable: _repo.actual,
-          builder: (context, p, _) => ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            children: [
-              if (p == null) const Skeleton(height: 140) else _Cabecera(p),
-              const SizedBox(height: 16),
-              StreamBuilder<List<Trabajo>>(
-                stream: _trabajos,
-                builder: (_, s) {
-                  final t = s.data ?? const <Trabajo>[];
-                  return Row(
-                    children: [
-                      Expanded(
-                        child: TarjetaMetrica(
-                          valor: t.length,
-                          etiqueta: 'Registrados',
-                          icono: Icons.construction_rounded,
-                          color: context.colores.primario,
-                          onTap: () => context.go('/trabajos'),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: TarjetaMetrica(
-                          valor: t.where(FiltroTrabajos.verificados.incluye).length,
-                          etiqueta: 'Verificados',
-                          icono: Icons.verified_rounded,
-                          color: context.colores.sello,
-                          onTap: () => context.go('/trabajos?f=verificados'),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              if (p != null) ...[
-                const SizedBox(height: 20),
-                const TituloSeccion('Tu enlace público'),
-                _EnlacePublico(p),
-              ],
-              const SizedBox(height: 20),
-              const TituloSeccion('Cuenta'),
-              Card(
-                child: Column(
-                  children: [
-                    _Opcion(
-                      icono: Icons.edit_rounded,
-                      titulo: 'Editar mi perfil',
-                      detalle: 'Nombre, oficio, colonia y presentación',
-                      onTap: () => context.push('/editar-perfil'),
-                    ),
-                    const Divider(height: 1),
-                    _Opcion(
-                      icono: Icons.request_quote_outlined,
-                      titulo: 'Solicitudes de clientes',
-                      detalle: 'Cotizaciones que te pidieron desde tu perfil',
-                      onTap: () => context.push('/cotizaciones'),
-                    ),
-                    const Divider(height: 1),
-                    _Opcion(
-                      icono: Icons.privacy_tip_outlined,
-                      titulo: 'Privacidad y permisos',
-                      detalle: 'Qué se publica de ti y aviso de privacidad',
-                      onTap: () => context.push('/privacidad'),
-                    ),
-                    const Divider(height: 1),
-                    _Opcion(
-                      icono: Icons.logout_rounded,
-                      titulo: 'Cerrar sesión',
-                      onTap: () => _cerrarSesion(context),
-                    ),
+          builder: (context, p, _) => Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(Espacio.s2, Espacio.s1, Espacio.s2, Espacio.s4),
+                children: [
+                  if (p == null) const Skeleton(height: 140) else _Cabecera(p),
+                  const SizedBox(height: 16),
+                  StreamBuilder<List<Trabajo>>(
+                    stream: _trabajos,
+                    builder: (_, s) {
+                      final t = s.data ?? const <Trabajo>[];
+                      return Row(
+                        children: [
+                          Expanded(
+                            child: TarjetaMetrica(
+                              valor: t.length,
+                              etiqueta: 'Registrados',
+                              icono: Icons.construction_rounded,
+                              color: context.colores.primario,
+                              onTap: () => context.go('/trabajos'),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: TarjetaMetrica(
+                              valor: t.where(FiltroTrabajos.verificados.incluye).length,
+                              etiqueta: 'Verificados',
+                              icono: Icons.verified_rounded,
+                              color: context.colores.sello,
+                              onTap: () => context.go('/trabajos?f=verificados'),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  if (p != null) ...[
+                    const SizedBox(height: 20),
+                    const TituloSeccion('Tu enlace público'),
+                    _EnlacePublico(p),
                   ],
-                ),
+                  const SizedBox(height: 20),
+                  const TituloSeccion('Cuenta'),
+                  Card(
+                    child: Column(
+                      children: [
+                        _Opcion(
+                          icono: Icons.edit_rounded,
+                          titulo: 'Editar mi perfil',
+                          detalle: 'Nombre, oficio, colonia y presentación',
+                          onTap: () => context.push('/editar-perfil'),
+                        ),
+                        const Divider(height: 1),
+                        _Opcion(
+                          icono: Icons.request_quote_outlined,
+                          titulo: 'Solicitudes de clientes',
+                          detalle: 'Cotizaciones que te pidieron desde tu perfil',
+                          onTap: () => context.push('/cotizaciones'),
+                        ),
+                        const Divider(height: 1),
+                        _Opcion(
+                          icono: Icons.privacy_tip_outlined,
+                          titulo: 'Privacidad y permisos',
+                          detalle: 'Qué se publica de ti y aviso de privacidad',
+                          onTap: () => context.push('/privacidad'),
+                        ),
+                        const Divider(height: 1),
+                        _Opcion(
+                          icono: Icons.logout_rounded,
+                          titulo: 'Cerrar sesión',
+                          onTap: () => _cerrarSesion(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Card(
+                    child: _Opcion(
+                      icono: Icons.delete_forever_rounded,
+                      color: context.colores.peligro,
+                      titulo: 'Eliminar mi cuenta',
+                      detalle: 'Borra tu perfil, trabajos y fotos de forma definitiva',
+                      onTap: () => _eliminarCuenta(context),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 20),
-              Card(
-                child: _Opcion(
-                  icono: Icons.delete_forever_rounded,
-                  color: context.colores.peligro,
-                  titulo: 'Eliminar mi cuenta',
-                  detalle: 'Borra tu perfil, trabajos y fotos de forma definitiva',
-                  onTap: () => _eliminarCuenta(context),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -169,8 +175,10 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Se borran tu perfil, tus trabajos, fotos y reseñas. No se puede deshacer.\n\n'
-                  'Escribe ELIMINAR para confirmar.'),
+              const Text(
+                'Se borran tu perfil, tus trabajos, fotos y reseñas. No se puede deshacer.\n\n'
+                'Escribe ELIMINAR para confirmar.',
+              ),
               const SizedBox(height: 12),
               TextField(controller: ctrl, autofocus: true, onChanged: (_) => set(() {})),
             ],
@@ -178,7 +186,10 @@ class _MiPerfilPageState extends State<MiPerfilPage> {
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: context.colores.peligro),
+              style: FilledButton.styleFrom(
+                backgroundColor: context.colores.peligro,
+                foregroundColor: context.colores.sobrePrimario,
+              ),
               onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR' ? () => Navigator.pop(c, true) : null,
               child: const Text('Eliminar cuenta'),
             ),
@@ -237,7 +248,9 @@ class _Cabecera extends StatelessWidget {
                           children: [
                             Icon(Icons.place_outlined, size: 15, color: context.colores.tintaSuave),
                             const SizedBox(width: 4),
-                            Expanded(child: Text(lugar, style: TextStyle(color: context.colores.tintaSuave))),
+                            Expanded(
+                              child: Text(lugar, style: TextStyle(color: context.colores.tintaSuave)),
+                            ),
                           ],
                         ),
                       ],
@@ -309,7 +322,7 @@ class _EnlacePublico extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: () => context.push('/m/${p.slug}'),
                     icon: const Icon(Icons.visibility_rounded),
-                    label: const Text('VER'),
+                    label: const Text('Ver perfil', maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -322,14 +335,17 @@ class _EnlacePublico extends StatelessWidget {
                       }
                     },
                     icon: const Icon(Icons.copy_rounded),
-                    label: const Text('Copiar'),
+                    label: const Text('Copiar', maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.tinta),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.whatsapp,
+                foregroundColor: context.colores.sobreAcento,
+              ),
               onPressed: () => launchUrl(
                 Uri.https('wa.me', '/', {'text': 'Mira mis trabajos verificados en Talachas: $enlace'}),
                 mode: LaunchMode.externalApplication,
@@ -355,10 +371,13 @@ class _Opcion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-        onTap: onTap,
-        leading: Icon(icono, color: color ?? context.colores.primario),
-        title: Text(titulo, style: TextStyle(fontWeight: FontWeight.w700, color: color)),
-        subtitle: detalle == null ? null : Text(detalle!, style: TextStyle(color: context.colores.tintaSuave)),
-        trailing: Icon(Icons.chevron_right_rounded, color: context.colores.tintaSuave),
-      );
+    onTap: onTap,
+    leading: Icon(icono, color: color ?? context.colores.primario),
+    title: Text(
+      titulo,
+      style: TextStyle(fontWeight: FontWeight.w700, color: color),
+    ),
+    subtitle: detalle == null ? null : Text(detalle!, style: TextStyle(color: context.colores.tintaSuave)),
+    trailing: Icon(Icons.chevron_right_rounded, color: context.colores.tintaSuave),
+  );
 }

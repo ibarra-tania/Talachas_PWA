@@ -2,27 +2,40 @@
 <html lang="es-MX">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FAFAFA">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <title>Sin conexión · Talachas</title>
   <style>
-    html, body { margin:0; min-height:100%; background:#FAFAFA; color:#0F172A;
-                 font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    main { max-width:520px; margin:0 auto; padding:48px 24px; }
-    h1 { margin:0; font:800 39px/1.05 "Bahnschrift Condensed", "Arial Narrow", sans-serif; }
-    p { color:#56606A; line-height:1.5; font-size:17px; }
-    a.boton { display:inline-flex; align-items:center; margin-top:20px; min-height:52px; padding:0 22px;
-              border-radius:8px; background:#F5B800; color:#0F172A; font-weight:600; font-size:16px; text-decoration:none; }
-    a.boton:focus-visible { outline:3px solid #0F172A; outline-offset:3px; }
+    :root { --fondo:#FAFAFA; --superficie:#FFFFFF; --borde:#E2E8F0; --tinta:#0F172A; --suave:#475569; --acento:#F5B800; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo:#0F172A; --superficie:#1E293B; --borde:#334155; --tinta:#F1F5F9; --suave:#94A3B8; }
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--fondo); color:var(--tinta);
+                 font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body::before { content:""; display:block; height:3px; background:var(--acento); }
+    main { max-width:540px; margin:0 auto; padding:56px 24px; }
+    .tarjeta { background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:28px; }
+    .marca { font-weight:700; font-size:18px; letter-spacing:-0.4px; margin-bottom:16px; display:inline-block; }
+    h1 { margin:0; font-weight:600; font-size:32px; line-height:1.15; letter-spacing:-0.4px; }
+    p { margin:14px 0 0; color:var(--suave); line-height:1.55; font-size:17px; }
+    a.boton { display:inline-flex; align-items:center; justify-content:center; margin-top:24px; min-height:48px; padding:0 22px;
+              border-radius:8px; background:var(--acento); color:#0F172A; font-weight:600; font-size:16px; text-decoration:none; }
+    a.boton:focus-visible { outline:2px solid var(--tinta); outline-offset:3px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Sin conexión</h1>
-    <p>No hay señal en este momento. Los perfiles que ya abriste siguen disponibles y
-       tus confirmaciones se enviarán solas cuando vuelva el internet.</p>
-    <!-- Sin JS en línea: la CSP prohíbe 'unsafe-inline' en scripts. -->
-    <a class="boton" href="./">Volver a intentar</a>
+    <div class="tarjeta">
+      <span class="marca">Talachas</span>
+      <h1>Sin conexión</h1>
+      <p>No hay señal en este momento. Los perfiles que ya abriste siguen disponibles y
+         tus confirmaciones se enviarán solas cuando vuelva el internet.</p>
+      <!-- Sin JS en línea: la CSP prohíbe 'unsafe-inline' en scripts. -->
+      <a class="boton" href="./">Volver a intentar</a>
+    </div>
   </main>
 </body>
 </html>

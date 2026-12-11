@@ -18,6 +18,7 @@ class SliverAdaptativo extends StatelessWidget {
     required this.constructor,
     this.anchoMaximoCelda = 360,
     this.proporcionCelda = 1.15,
+    this.altoCelda,
     this.separacion = 12,
   });
 
@@ -30,8 +31,11 @@ class SliverAdaptativo extends StatelessWidget {
   /// Ancho máximo de cada celda de la rejilla.
   final double anchoMaximoCelda;
 
-  /// Ancho / alto de cada celda en la rejilla.
+  /// Ancho / alto de cada celda en la rejilla (se ignora si [altoCelda] no es nulo).
   final double proporcionCelda;
+
+  /// Alto fijo de cada celda en la rejilla (evita desbordamientos en tabletas/escritorio).
+  final double? altoCelda;
 
   /// Espacio entre elementos.
   final double separacion;
@@ -52,6 +56,7 @@ class SliverAdaptativo extends StatelessWidget {
         mainAxisSpacing: separacion,
         crossAxisSpacing: separacion,
         childAspectRatio: proporcionCelda,
+        mainAxisExtent: altoCelda,
       ),
       itemBuilder: (c, i) => constructor(c, i, true),
     );

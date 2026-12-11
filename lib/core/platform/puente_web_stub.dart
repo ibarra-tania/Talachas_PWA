@@ -20,7 +20,19 @@ class _PuenteNulo implements PuenteWeb {
   Future<void> publicarSesion(String? accessToken) async {}
 
   @override
+  EstadoPermisoPush get estadoPermisoPush => EstadoPermisoPush.noSoportado;
+
+  @override
   Future<Map<String, String>?> suscribirPush(String vapidPublicKey) async => null;
+
+  @override
+  Future<String?> desuscribirPush() async => null;
+
+  @override
+  void escucharActualizacionSw(void Function() alHaberActualizacion) {}
+
+  @override
+  Future<void> aplicarActualizacionSw() async {}
 
   @override
   EstadoInstalacion get estadoInstalacion => EstadoInstalacion.instalada;

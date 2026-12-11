@@ -50,7 +50,10 @@ class PerfilPublicoPage extends StatelessWidget {
           builder: (context, estado) => switch (estado) {
             null => const _PerfilSkeleton(),
             PerfilNoEncontrado() => const _Vacio('Este perfil no existe o ya no es público.'),
-            PerfilSinDatos() => const _Vacio('Sin conexión. Abre este perfil con internet al menos una vez.'),
+            PerfilSinDatos() => _Vacio(
+              'Sin conexión. Abre este perfil con internet al menos una vez.',
+              onReintentar: () => context.read<PerfilCubit>().cargar(slug),
+            ),
             PerfilDisponible(:final perfil, :final obsoleto) => _Perfil(perfil: perfil, obsoleto: obsoleto),
           },
         ),
@@ -73,11 +76,13 @@ class _Perfil extends StatelessWidget {
       if (obsoleto)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
-          child: Row(children: [
-            Icon(Icons.history_rounded, size: 16, color: context.colores.tintaSuave),
-            const SizedBox(width: 6),
-            Text('Mostrando la última copia guardada', style: TextStyle(color: context.colores.tintaSuave)),
-          ]),
+          child: Row(
+            children: [
+              Icon(Icons.history_rounded, size: 16, color: context.colores.tintaSuave),
+              const SizedBox(width: 6),
+              Text('Mostrando la última copia guardada', style: TextStyle(color: context.colores.tintaSuave)),
+            ],
+          ),
         ),
       _Seccion('Trabajos verificados (${perfil.trabajosVerificados})'),
       // Móvil: lista de fichas a todo el ancho (fotos grandes, legibles).
@@ -98,18 +103,20 @@ class _Perfil extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(width: 380, child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: cabecera)),
+              SizedBox(
+                width: 380,
+                child: SingleChildScrollView(padding: const EdgeInsets.all(24), child: cabecera),
+              ),
               const VerticalDivider(width: 1),
-              Expanded(child: ListView(padding: const EdgeInsets.all(24), children: contenido)),
+              Expanded(
+                child: ListView(padding: const EdgeInsets.all(24), children: contenido),
+              ),
             ],
           ),
         ),
       );
     }
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [cabecera, const SizedBox(height: 24), ...contenido],
-    );
+    return ListView(padding: const EdgeInsets.all(16), children: [cabecera, const SizedBox(height: 24), ...contenido]);
   }
 }
 
@@ -121,7 +128,10 @@ class _Cabecera extends StatelessWidget {
   Future<void> _compartir() async {
     final enlace = perfil.enlace(Env.publicBaseUrl);
     final texto = 'Mira los trabajos verificados de ${perfil.nombre} en Talachas: $enlace';
-    await launchUrl(Uri.parse('https://wa.me/?text=${Uri.encodeComponent(texto)}'), mode: LaunchMode.externalApplication);
+    await launchUrl(
+      Uri.parse('https://wa.me/?text=${Uri.encodeComponent(texto)}'),
+      mode: LaunchMode.externalApplication,
+    );
   }
 
   @override
@@ -183,29 +193,25 @@ class _Cabecera extends StatelessWidget {
                     _Dato('${perfil.numAvales}', perfil.numAvales == 1 ? 'aval' : 'avales'),
                   ],
                 ),
-                if (perfil.bio != null) ...[
-                  const SizedBox(height: 16),
-                  Text(perfil.bio!),
-                ],
+                if (perfil.bio != null) ...[const SizedBox(height: 16), Text(perfil.bio!)],
                 const SizedBox(height: 20),
                 // CTA principal: contactar sin crear cuenta.
                 AccionesContacto(slug: perfil.slug, nombre: perfil.nombre, aceptaWhatsapp: perfil.aceptaWhatsapp),
                 const SizedBox(height: 4),
-                Row(
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  alignment: WrapAlignment.spaceEvenly,
                   children: [
-                    Expanded(
-                      child: TextButton.icon(
-                        onPressed: _compartir,
-                        icon: const Icon(Icons.share_rounded, size: 18),
-                        label: const Text('Compartir'),
-                      ),
+                    TextButton.icon(
+                      onPressed: _compartir,
+                      icon: const Icon(Icons.share_rounded, size: 18),
+                      label: const Text('Compartir'),
                     ),
-                    Expanded(
-                      child: TextButton.icon(
-                        onPressed: () => context.push('/m/${perfil.slug}/confirmar'),
-                        icon: const Icon(Icons.pin_rounded, size: 18),
-                        label: const Text('Tengo un código'),
-                      ),
+                    TextButton.icon(
+                      onPressed: () => context.push('/m/${perfil.slug}/confirmar'),
+                      icon: const Icon(Icons.pin_rounded, size: 18),
+                      label: const Text('Tengo un código'),
                     ),
                   ],
                 ),
@@ -255,14 +261,27 @@ class _Galeria extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(t.titulo, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
+            Text(
+              t.titulo,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 4),
-            Row(children: [
-              Icon(Icons.verified_rounded, size: 14, color: context.colores.sello),
-              const SizedBox(width: 4),
-              Text('Confirmado ${fecha.format(t.verificadoEn.toLocal())}',
-                  style: TextStyle(fontSize: 12, color: context.colores.tintaSuave)),
-            ]),
+            Row(
+              children: [
+                Icon(Icons.verified_rounded, size: 14, color: context.colores.sello),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Text(
+                    'Confirmado ${fecha.format(t.verificadoEn.toLocal())}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12, color: context.colores.tintaSuave),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       );
@@ -272,7 +291,10 @@ class _Galeria extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Sin fotos públicas (el maestro no autorizó publicarlas), en lista no se deja un hueco.
-            if (enRejilla) Expanded(child: foto) else if (t.fotos.isNotEmpty) AspectRatio(aspectRatio: 16 / 10, child: foto),
+            if (enRejilla)
+              Expanded(child: foto)
+            else if (t.fotos.isNotEmpty)
+              AspectRatio(aspectRatio: 16 / 10, child: foto),
             texto,
           ],
         ),
@@ -282,7 +304,8 @@ class _Galeria extends StatelessWidget {
     if (!enRejilla) {
       return Column(
         children: [
-          for (var i = 0; i < trabajos.length; i++) Padding(padding: const EdgeInsets.only(bottom: 12), child: ficha(i)),
+          for (var i = 0; i < trabajos.length; i++)
+            Padding(padding: const EdgeInsets.only(bottom: 12), child: ficha(i)),
         ],
       );
     }
@@ -308,31 +331,36 @@ class _Resena extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  label: '${r.calificacion} de 5 estrellas',
-                  child: ExcludeSemantics(
-                    child: Row(children: [
-                      for (var i = 1; i <= 5; i++)
-                        Icon(i <= r.calificacion ? Icons.star_rounded : Icons.star_outline_rounded,
-                            size: 18, color: context.colores.primario),
-                      const SizedBox(width: 8),
-                      Text('Cliente verificado', style: TextStyle(color: context.colores.tintaSuave, fontSize: 12)),
-                    ]),
-                  ),
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              label: '${r.calificacion} de 5 estrellas',
+              child: ExcludeSemantics(
+                child: Row(
+                  children: [
+                    for (var i = 1; i <= 5; i++)
+                      Icon(
+                        i <= r.calificacion ? Icons.star_rounded : Icons.star_outline_rounded,
+                        size: 18,
+                        color: context.colores.primario,
+                      ),
+                    const SizedBox(width: 8),
+                    Text('Cliente verificado', style: TextStyle(color: context.colores.tintaSuave, fontSize: 12)),
+                  ],
                 ),
-                if (r.comentario != null) ...[const SizedBox(height: 6), Text(r.comentario!)],
-              ],
+              ),
             ),
-          ),
+            if (r.comentario != null) ...[const SizedBox(height: 6), Text(r.comentario!)],
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _Insignia extends StatelessWidget {
@@ -344,14 +372,23 @@ class _Insignia extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(border: Border.all(color: color), borderRadius: BorderRadius.circular(6)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icono, size: 16, color: color),
-          const SizedBox(width: 6),
-          Text(texto, style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 13)),
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+    decoration: BoxDecoration(
+      border: Border.all(color: color),
+      borderRadius: BorderRadius.circular(6),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icono, size: 16, color: color),
+        const SizedBox(width: 6),
+        Text(
+          texto,
+          style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 13),
+        ),
+      ],
+    ),
+  );
 }
 
 class _Dato extends StatelessWidget {
@@ -362,13 +399,18 @@ class _Dato extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Column(children: [
-          Row(mainAxisSize: MainAxisSize.min, children: [
+    child: Column(
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
             Text(valor, style: AppTheme.rotulo(const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, height: 1))),
-          ]),
-          Text(etiqueta, style: TextStyle(fontSize: 13, color: context.colores.tintaSuave)),
-        ]),
-      );
+          ],
+        ),
+        Text(etiqueta, style: TextStyle(fontSize: 13, color: context.colores.tintaSuave)),
+      ],
+    ),
+  );
 }
 
 class _Seccion extends StatelessWidget {
@@ -378,23 +420,41 @@ class _Seccion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Semantics(header: true, child: Text(texto, style: Theme.of(context).textTheme.titleLarge)),
-      );
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Semantics(header: true, child: Text(texto, style: Theme.of(context).textTheme.titleLarge)),
+  );
 }
 
 class _Vacio extends StatelessWidget {
-  const _Vacio(this.texto);
+  const _Vacio(this.texto, {this.onReintentar});
 
   final String texto;
+  final VoidCallback? onReintentar;
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Text(texto, textAlign: TextAlign.center, style: TextStyle(color: context.colores.tintaSuave)),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            texto,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: context.colores.tintaSuave),
+          ),
+          if (onReintentar != null) ...[
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: onReintentar,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Reintentar'),
+            ),
+          ],
+        ],
+      ),
+    ),
+  );
 }
 
 class _PerfilSkeleton extends StatelessWidget {
@@ -402,21 +462,25 @@ class _PerfilSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.all(16),
-        children: const [
-          Row(children: [
-            Skeleton.circulo(size: 72),
-            SizedBox(width: 16),
-            Expanded(child: Column(children: [Skeleton(height: 22), SizedBox(height: 8), Skeleton(height: 14)])),
-          ]),
-          SizedBox(height: 24),
-          Skeleton(height: 52),
-          SizedBox(height: 24),
-          Row(children: [
-            Expanded(child: Skeleton(height: 180)),
-            SizedBox(width: 12),
-            Expanded(child: Skeleton(height: 180)),
-          ]),
+    padding: const EdgeInsets.all(16),
+    children: const [
+      Row(
+        children: [
+          Skeleton.circulo(size: 72),
+          SizedBox(width: 16),
+          Expanded(child: Column(children: [Skeleton(height: 22), SizedBox(height: 8), Skeleton(height: 14)])),
         ],
-      );
+      ),
+      SizedBox(height: 24),
+      Skeleton(height: 52),
+      SizedBox(height: 24),
+      Row(
+        children: [
+          Expanded(child: Skeleton(height: 180)),
+          SizedBox(width: 12),
+          Expanded(child: Skeleton(height: 180)),
+        ],
+      ),
+    ],
+  );
 }

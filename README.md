@@ -8,7 +8,8 @@ Una sola base de código **Dart/Flutter**:
 - **PWA (Flutter Web)** para clientes y empresas: perfil compartible por WhatsApp, App Shell, Service Worker con estrategias de caché, IndexedDB, Background Sync y Web Push.
 - **Supabase**: PostgreSQL con RLS en todas las tablas, Storage con URL firmadas, Realtime y Edge Functions.
 
-📐 Arquitectura, diagramas Mermaid y justificación de patrones: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
+📐 Arquitectura completa, mapa Criterio → Código y comandos Release: [ARCHITECTURE.md](ARCHITECTURE.md)
+📐 Arquitectura detallada y diagramas Mermaid: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
 📜 Contratos de API (OpenAPI 3.1): [docs/openapi.yaml](docs/openapi.yaml)
 🧪 Pruebas, permisos nativos y despliegue: [docs/PRUEBAS_Y_DESPLIEGUE.md](docs/PRUEBAS_Y_DESPLIEGUE.md)
 🎨 Sistema de diseño ("libreta de obra con sello"): [docs/DISENO.md](docs/DISENO.md)
@@ -63,6 +64,11 @@ Requisitos: Flutter ≥ 3.35, Supabase CLI, Node 20.
 6. Ejecuta la PWA:
    ```bash
    flutter run -d chrome --web-port 8080 --dart-define-from-file=.env
+   ```
+7. Compila los artefactos Release:
+   ```bash
+   flutter build web --release --wasm --no-web-resources-cdn --dart-define-from-file=.env && node tool/stamp_sw.mjs build/web
+   flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=.env
    ```
 
 ## Cumplimiento de la rúbrica (resumen)

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -22,18 +23,32 @@ class TrabajoRemoteDataSource {
   /// Id del usuario autenticado o `null`.
   String? get uidActual => _client.auth.currentUser?.id;
 
+  /// Tope por foto (~150 KB): sobra con 3G lento y evita esperar a una
+  /// conexión muerta (p. ej. el teléfono pasó de datos a Wi-Fi a media subida).
+  /// Al vencer lanza [TimeoutException] → `NetworkFailure` → reintento en segundos.
+  static const limiteFoto = Duration(seconds: 30);
+
+  /// Tope para las escrituras en PostgREST.
+  static const limiteEscritura = Duration(seconds: 15);
+
   /// Sube (o reemplaza) el JPEG en `evidencias/<ruta>`.
   Future<void> subirFoto({required String ruta, required Uint8List bytes}) async {
-    await _client.storage.from(bucket).uploadBinary(
+    await _client.storage
+        .from(bucket)
+        .uploadBinary(
           ruta,
           bytes,
           fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: true, cacheControl: '31536000'),
-        );
+        )
+        .timeout(limiteFoto);
   }
 
   /// Inserta el trabajo si no existe.
   Future<void> upsertTrabajo(TrabajoDto dto) async {
-    await _client.from('trabajos').upsert(dto.toJson(), onConflict: 'id', ignoreDuplicates: true);
+    await _client
+        .from('trabajos')
+        .upsert(dto.toJson(), onConflict: 'id', ignoreDuplicates: true)
+        .timeout(limiteEscritura);
   }
 
   /// Inserta las filas de fotos que no existan.
@@ -41,20 +56,23 @@ class TrabajoRemoteDataSource {
     if (dtos.isEmpty) return;
     await _client
         .from('fotos_trabajo')
-        .upsert(dtos.map((d) => d.toJson()).toList(), onConflict: 'id', ignoreDuplicates: true);
+        .upsert(dtos.map((d) => d.toJson()).toList(), onConflict: 'id', ignoreDuplicates: true)
+        .timeout(limiteEscritura);
   }
 
   /// URL firmadas temporales de fotos propias (política `evidencias_dueno_lee`).
   ///
   /// Las rutas que no existan o no se puedan firmar se omiten del resultado.
   Future<Map<String, String>> firmarFotos(List<String> rutas, {int segundos = 3600}) async {
-    final firmadas = await Future.wait(rutas.map((ruta) async {
-      try {
-        return MapEntry(ruta, await _client.storage.from(bucket).createSignedUrl(ruta, segundos));
-      } on Object {
-        return null;
-      }
-    }));
+    final firmadas = await Future.wait(
+      rutas.map((ruta) async {
+        try {
+          return MapEntry(ruta, await _client.storage.from(bucket).createSignedUrl(ruta, segundos));
+        } on Object {
+          return null;
+        }
+      }),
+    );
     return Map.fromEntries(firmadas.nonNulls);
   }
 

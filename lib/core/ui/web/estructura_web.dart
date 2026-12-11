@@ -39,7 +39,10 @@ class Seccion extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.fromLTRB(Espacio.margen(ancho), arriba ?? ritmo, Espacio.margen(ancho), abajo ?? ritmo),
         child: Center(
-          child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: Espacio.anchoMaximo), child: child),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: Espacio.anchoMaximo),
+            child: child,
+          ),
         ),
       ),
     );
@@ -59,24 +62,30 @@ class Marca extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        link: true,
-        label: 'Talachas, ir al inicio',
-        child: InkWell(
-          onTap: alTocar ?? () => context.go('/'),
-          borderRadius: BorderRadius.circular(Radios.control),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Espacio.s1),
-            child: ExcludeSemantics(
-              child: Text(
-                'Talachas',
-                style: AppTheme.rotulo(
-                  TextStyle(fontSize: tamano, fontWeight: FontWeight.w700, letterSpacing: -0.6, color: context.colores.tinta, height: 1),
-                ),
+    link: true,
+    label: 'Talachas, ir al inicio',
+    child: InkWell(
+      onTap: alTocar ?? () => context.go('/'),
+      borderRadius: BorderRadius.circular(Radios.control),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Espacio.s1),
+        child: ExcludeSemantics(
+          child: Text(
+            'Talachas',
+            style: AppTheme.rotulo(
+              TextStyle(
+                fontSize: tamano,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.6,
+                color: context.colores.tinta,
+                height: 1,
               ),
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Encabezado de las páginas públicas de la web (landing, acceso, cuenta).
@@ -114,14 +123,27 @@ class EncabezadoWeb extends StatelessWidget {
               children: [
                 const Marca(),
                 if (amplio && enlaces.isNotEmpty) ...[
-                  const SizedBox(width: Espacio.s6),
-                  for (final e in enlaces) _Enlace(e),
-                ],
-                const Spacer(),
-                for (final (i, a) in acciones.indexed) ...[
-                  if (i > 0) const SizedBox(width: Espacio.s1),
-                  a,
-                ],
+                  const SizedBox(width: Espacio.s4),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(children: [for (final e in enlaces) _Enlace(e)]),
+                    ),
+                  ),
+                ] else
+                  const Spacer(),
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final (i, a) in acciones.indexed) ...[if (i > 0) const SizedBox(width: Espacio.s1), a],
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -150,8 +172,9 @@ class _Enlace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextButton(
-        onPressed: e.alTocar,
-        style: TextButton.styleFrom(
+    onPressed: e.alTocar,
+    style:
+        TextButton.styleFrom(
           foregroundColor: context.colores.tintaSuave,
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500, decoration: TextDecoration.none),
         ).copyWith(
@@ -161,8 +184,8 @@ class _Enlace extends StatelessWidget {
                 : context.colores.tintaSuave,
           ),
         ),
-        child: Text(e.texto),
-      );
+    child: Text(e.texto),
+  );
 }
 
 /// Pie de página de la web.
@@ -174,28 +197,28 @@ class PieWeb extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final c = context.colores;
-    final compacta = context.claseTamano == ClaseTamano.compacta;
+    final expandido = context.claseTamano == ClaseTamano.expandida;
     Widget columna(String titulo, List<(String, String)> enlaces) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(titulo, style: t.labelMedium?.copyWith(color: c.tintaSuave)),
-            const SizedBox(height: Espacio.s1),
-            for (final (texto, ruta) in enlaces)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
-                child: Semantics(
-                  link: true,
-                  child: InkWell(
-                    onTap: () => context.go(ruta),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
-                      child: Text(texto, style: t.bodyMedium),
-                    ),
-                  ),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(titulo, style: t.labelMedium?.copyWith(color: c.tintaSuave)),
+        const SizedBox(height: Espacio.s1),
+        for (final (texto, ruta) in enlaces)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
+            child: Semantics(
+              link: true,
+              child: InkWell(
+                onTap: () => context.go(ruta),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Espacio.s05),
+                  child: Text(texto, style: t.bodyMedium),
                 ),
               ),
-          ],
-        );
+            ),
+          ),
+      ],
+    );
 
     final columnas = [
       columna('Buscar', [('Directorio de maestros', '/directorio'), ('Confirmar un trabajo', '/confirmar')]),
@@ -212,11 +235,11 @@ class PieWeb extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Flex(
-            direction: compacta ? Axis.vertical : Axis.horizontal,
+            direction: expandido ? Axis.horizontal : Axis.vertical,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                width: compacta ? double.infinity : 360,
+                width: expandido ? 360 : double.infinity,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -230,7 +253,7 @@ class PieWeb extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: Espacio.s6, height: Espacio.s4),
-              if (compacta)
+              if (!expandido)
                 Wrap(spacing: Espacio.s6, runSpacing: Espacio.s3, children: columnas)
               else
                 for (final col in columnas) ...[Expanded(child: col)],

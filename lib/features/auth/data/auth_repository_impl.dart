@@ -47,12 +47,13 @@ class AuthRepositoryImpl implements AuthRepository {
       _intentar(() => _client.auth.verifyOTP(type: OtpType.sms, phone: telefonoE164, token: codigo));
 
   @override
-  Future<Result<void>> enviarEnlaceCorreo({required String correo, required Uri redireccion}) =>
-      _intentar(() => _client.auth.signInWithOtp(
-            email: correo.trim(),
-            emailRedirectTo: kIsWeb ? redireccion.toString() : null,
-            data: {'rol': 'cliente'},
-          ));
+  Future<Result<void>> enviarEnlaceCorreo({required String correo, required Uri redireccion}) => _intentar(
+    () => _client.auth.signInWithOtp(
+      email: correo.trim(),
+      emailRedirectTo: kIsWeb ? redireccion.toString() : null,
+      data: {'rol': 'cliente'},
+    ),
+  );
 
   @override
   Future<Result<void>> entrarConCorreo({required String correo, required String contrasena}) =>
@@ -115,7 +116,8 @@ class AuthRepositoryImpl implements AuthRepository {
   /// Los errores de acceso necesitan mensajes propios: "tu sesión expiró"
   /// (el genérico de [mapearError]) confunde a quien solo se equivocó de contraseña.
   static Failure _mapear(Object e) {
-    if (e is AuthRetryableFetchException) return const NetworkFailure('Sin conexión. Revisa tu internet e intenta de nuevo.');
+    if (e is AuthRetryableFetchException)
+      return const NetworkFailure('Sin conexión. Revisa tu internet e intenta de nuevo.');
     if (e is! AuthException) return mapearError(e);
     final mensaje = switch (e.code) {
       'invalid_credentials' => 'El correo o la contraseña no coinciden.',
@@ -123,12 +125,15 @@ class AuthRepositoryImpl implements AuthRepository {
       'user_already_exists' || 'email_exists' => 'Ya existe una cuenta con ese correo. Entra o recupera tu contraseña.',
       'weak_password' => 'Esa contraseña es fácil de adivinar. Usa 8 caracteres o más, con letras y números.',
       'same_password' => 'La nueva contraseña debe ser distinta de la anterior.',
-      'over_email_send_rate_limit' || 'over_request_rate_limit' || 'over_sms_send_rate_limit' =>
-        'Demasiados intentos seguidos. Espera un minuto y vuelve a intentar.',
+      'over_email_send_rate_limit' ||
+      'over_request_rate_limit' ||
+      'over_sms_send_rate_limit' => 'Demasiados intentos seguidos. Espera un minuto y vuelve a intentar.',
       'email_address_invalid' => 'Ese correo no es válido.',
       'signup_disabled' || 'email_provider_disabled' => 'El registro con correo está desactivado por ahora.',
       'otp_expired' || 'flow_state_expired' => 'El enlace o el código expiró. Pide uno nuevo.',
       'otp_disabled' || 'phone_provider_disabled' => 'La entrada con celular no está disponible por ahora.',
+      // Twilio rechazó el envío (p. ej. cuenta de prueba y número no verificado).
+      'sms_send_failed' => 'No pudimos enviar el SMS a ese número. Intenta de nuevo en unos minutos.',
       'session_not_found' || 'refresh_token_not_found' => 'Tu sesión expiró. Vuelve a entrar.',
       _ => null,
     };

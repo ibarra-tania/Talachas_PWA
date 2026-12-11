@@ -99,14 +99,18 @@ lib/
 ├── app/                     # MaterialApp, router (go_router), ShellNavegacion, SesionNotifier
 ├── core/                    # config, DI (get_it), errores tipados, red, seguridad, tema, UI base
 └── features/
-    ├── auth/                # OTP SMS (trabajador), enlace mágico (cliente), biometría
-    ├── inicio/              # panel Inicio: métricas, siguiente paso, guía de verificación
+    ├── auth/                # OTP SMS (trabajador), correo/contraseña, enlace mágico, biometría
+    ├── confirmacion/        # QR/OTP antifraude, Realtime, escáner, reseñas
+    ├── contacto/            # Contacto WhatsApp privado y bandeja de cotizaciones
+    ├── cuenta/              # Perfil web, direcciones, tema y suscripciones Web Push
+    ├── descarga/            # Diálogo de instalación PWA / APK / QR
+    ├── evidencia/           # cámara sin galería, GPS antifraude, difuminado ML Kit, dHash
+    ├── inicio/              # panel Inicio: métricas responsivas, siguiente paso, guía
+    ├── landing/             # portada web responsiva y buscador en frase
     ├── perfil/              # panel Perfil: perfil propio (editar), enlace público, cuenta
+    ├── perfil_publico/      # PWA: directorio y perfil público SWR, caché IndexedDB
     ├── privacidad/          # aviso dinámico y consentimiento granular
-    ├── trabajos/            # motor offline-first: SQLite, cola, SyncBloc, WorkManager; lista y detalle
-    ├── evidencia/           # cámara, GPS antifraude, marca de agua, compresión, dHash
-    ├── confirmacion/        # QR/OTP antifraude, Realtime, reseñas
-    └── perfil_publico/      # PWA: perfil SWR, búsqueda, caché IndexedDB
+    └── trabajos/            # motor offline-first: SQLite, cola, SyncBloc, WorkManager; lista y detalle
 ```
 
 **Regla de dependencias:** `presentation → domain ← data`. `domain` no importa Flutter ni Supabase, por eso sus pruebas corren en milisegundos y la cobertura supera el 80 %.
@@ -284,10 +288,10 @@ erDiagram
 
 | Criterio | Evidencia en el repositorio |
 |---|---|
-| 1.1 Planificación y versionamiento | GitFlow (`main` protegida, `feature/HU-xx`), CI obligatorio, este documento |
-| 1.2 Arquitectura y UI/UX | App Shell (`web/index.html`), `core/theme`, `breakpoints.dart`, skeletons, hápticos, transiciones |
-| 2.1 Service Worker, Manifest y PWA | `web/sw.js`, `web/manifest.json`, `tool/stamp_sw.mjs`, íconos maskable |
-| 2.2 Sync, almacenamiento y notificaciones | `web/js/outbox.js` (IndexedDB + Background Sync), Hive CE, `sw.js` push, Edge Function con VAPID |
+| 1.1 Planificación y versionamiento | GitFlow (`main` protegida, `feature/HU-xx`), CI obligatorio, `ARCHITECTURE.md` y este documento |
+| 1.2 Arquitectura y UI/UX | App Shell (`web/index.html`), `core/theme`, `breakpoints.dart`, `ShellNavegacion` responsivo, skeletons, hápticos |
+| 2.1 Service Worker, Manifest y PWA | `web/sw.js`, `web/manifest.json`, `tool/stamp_sw.mjs`, íconos maskable, aviso de actualización en `_ShellWeb` |
+| 2.2 Sync, almacenamiento y notificaciones | `web/js/outbox.js` (IndexedDB + Background Sync), Hive CE, `sw.js` push, `SeccionAjustes` + `CuentaRepository` + Edge Function VAPID |
 | 3.1 Cloud y APIs | `supabase_flutter`, RPC, Realtime, Edge Functions, `docs/openapi.yaml` |
 | 3.2 Seguridad móvil y hardware | cámara, GPS, `local_auth`, `flutter_secure_storage`, permisos (ver PRUEBAS_Y_DESPLIEGUE.md) |
 | 4.1 Pruebas y Lighthouse | `test/`, `integration_test/`, `supabase/tests`, `lighthouserc.json` |

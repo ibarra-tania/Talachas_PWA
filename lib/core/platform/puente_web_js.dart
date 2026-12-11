@@ -15,8 +15,20 @@ external JSPromise<JSAny?> _setSession(JSString? token);
 @JS('talachas.outbox.supportsSync')
 external JSBoolean _supportsSync();
 
+@JS('talachas.push.status')
+external JSString _estadoPush();
+
 @JS('talachas.push.subscribe')
 external JSPromise<JSString?> _subscribe(JSString vapidKey);
+
+@JS('talachas.push.unsubscribe')
+external JSPromise<JSString?> _unsubscribe();
+
+@JS('talachas.sw.alHaberActualizacion')
+external void _alHaberActualizacionSw(JSFunction fn);
+
+@JS('talachas.sw.activarActualizacion')
+external JSPromise<JSAny?> _activarActualizacionSw();
 
 // Funciones expuestas por web/js/instalar.js.
 @JS('talachas.instalar.estado')
@@ -55,17 +67,57 @@ class _PuenteJs implements PuenteWeb {
   }
 
   @override
-  Future<void> encolarConfirmacion(Map<String, Object?> operacion) =>
-      _enqueue(jsonEncode(operacion).toJS).toDart;
+  Future<void> encolarConfirmacion(Map<String, Object?> operacion) => _enqueue(jsonEncode(operacion).toJS).toDart;
 
   @override
   Future<void> publicarSesion(String? accessToken) => _setSession(accessToken?.toJS).toDart;
 
   @override
+  EstadoPermisoPush get estadoPermisoPush {
+    try {
+      return EstadoPermisoPush.desdeJs(_estadoPush().toDart);
+    } on Object {
+      return EstadoPermisoPush.noSoportado;
+    }
+  }
+
+  @override
   Future<Map<String, String>?> suscribirPush(String vapidPublicKey) async {
-    final r = await _subscribe(vapidPublicKey.toJS).toDart;
-    if (r == null) return null;
-    return (jsonDecode(r.toDart) as Map<String, dynamic>).cast<String, String>();
+    try {
+      final r = await _subscribe(vapidPublicKey.toJS).toDart;
+      if (r == null) return null;
+      return (jsonDecode(r.toDart) as Map<String, dynamic>).cast<String, String>();
+    } on Object {
+      return null;
+    }
+  }
+
+  @override
+  Future<String?> desuscribirPush() async {
+    try {
+      final r = await _unsubscribe().toDart;
+      return r?.toDart;
+    } on Object {
+      return null;
+    }
+  }
+
+  @override
+  void escucharActualizacionSw(void Function() alHaberActualizacion) {
+    try {
+      _alHaberActualizacionSw(alHaberActualizacion.toJS);
+    } on Object {
+      // Sin arranque.js: no hay notificaciones de SW.
+    }
+  }
+
+  @override
+  Future<void> aplicarActualizacionSw() async {
+    try {
+      await _activarActualizacionSw().toDart;
+    } on Object {
+      // Ignorado si no hay SW en espera.
+    }
   }
 
   // Si instalar.js no cargó (caché vieja, bloqueador), no se ofrece instalar.

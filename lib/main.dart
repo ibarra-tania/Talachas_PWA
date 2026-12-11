@@ -27,7 +27,14 @@ SemanticsHandle? _semantica;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy(); // URLs limpias: /m/<slug> (necesario para WhatsApp)
-  Env.validar();
+  try {
+    Env.validar();
+  } on StateError catch (e) {
+    // Sin esto la app se queda para siempre en el logo de Flutter y el motivo
+    // solo aparece en logcat. Pasa al correr sin --dart-define-from-file=.env.
+    runApp(_ConfiguracionFaltante(e.message));
+    return;
+  }
 
   if (kIsWeb) {
     // Flutter Web pinta en <canvas>; sin esto el árbol de accesibilidad solo
@@ -45,4 +52,31 @@ Future<void> main() async {
     await sl<SesionNotifier>().refrescarConsentimiento();
     runApp(const TalachasApp());
   });
+}
+
+/// Pantalla de desarrollo cuando el build no trae la configuración de Supabase.
+class _ConfiguracionFaltante extends StatelessWidget {
+  const _ConfiguracionFaltante(this.motivo);
+
+  final String motivo;
+
+  @override
+  Widget build(BuildContext context) => Directionality(
+        textDirection: TextDirection.ltr,
+        child: ColoredBox(
+          color: const Color(0xFFFAFAFA),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                'Esta compilación no trae la configuración de Supabase.\n\n'
+                '$motivo\n\n'
+                'Ejecútala con:\nflutter run --dart-define-from-file=.env',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Color(0xFF0F172A), fontSize: 16, height: 1.5),
+              ),
+            ),
+          ),
+        ),
+      );
 }

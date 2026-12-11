@@ -30,10 +30,7 @@ class CapturaEvidenciaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => sl<CapturaCubit>()..inicializar(),
-      child: const _CapturaVista(),
-    );
+    return BlocProvider(create: (_) => sl<CapturaCubit>()..inicializar(), child: const _CapturaVista());
   }
 }
 
@@ -138,10 +135,7 @@ class _CapturaVistaState extends State<_CapturaVista> with WidgetsBindingObserve
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: SafeArea(
-                    child: _PanelInferior(
-                      estado: s,
-                      onContinuar: s.completo ? () => _continuar(context) : null,
-                    ),
+                    child: _PanelInferior(estado: s, onContinuar: s.completo ? () => _continuar(context) : null),
                   ),
                 ),
               ],
@@ -181,7 +175,10 @@ class _BarraSuperior extends StatelessWidget {
                 children: [
                   Icon(Icons.lock_rounded, size: 14, color: AppColors.visorTexto),
                   SizedBox(width: 6),
-                  Text('Solo cámara', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.visorTexto)),
+                  Text(
+                    'Solo cámara',
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.visorTexto),
+                  ),
                 ],
               ),
             ),
@@ -241,9 +238,7 @@ class _PanelInferior extends StatelessWidget {
             ),
           const SizedBox(height: 12),
           SegmentedButton<EtapaFoto>(
-            segments: [
-              for (final e in EtapaFoto.values) ButtonSegment(value: e, label: Text(e.etiqueta)),
-            ],
+            segments: [for (final e in EtapaFoto.values) ButtonSegment(value: e, label: Text(e.etiqueta))],
             selected: {estado.etapa},
             showSelectedIcon: false,
             onSelectionChanged: ocupado ? null : (s) => cubit.seleccionarEtapa(s.first),
@@ -268,7 +263,10 @@ class _PanelInferior extends StatelessWidget {
           if (!estado.completo && estado.fotos.isNotEmpty)
             const Padding(
               padding: EdgeInsets.only(top: 8),
-              child: Text('Falta una foto de "Después"', style: TextStyle(color: AppColors.visorTexto, fontWeight: FontWeight.w700)),
+              child: Text(
+                'Falta una foto de "Después"',
+                style: TextStyle(color: AppColors.visorTexto, fontWeight: FontWeight.w700),
+              ),
             ),
         ],
       ),
@@ -418,9 +416,25 @@ class _SinPermiso extends StatelessWidget {
               style: TextStyle(color: AppColors.visorTextoSuave),
             ),
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => sl<ServicioUbicacion>().abrirAjustes(),
-              child: const Text('Abrir ajustes'),
+            Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.visorTexto,
+                    backgroundColor: Colors.transparent,
+                    side: const BorderSide(color: AppColors.visorTextoSuave),
+                  ),
+                  onPressed: () => unawaited(context.read<CapturaCubit>().inicializar()),
+                  child: const Text('Reintentar'),
+                ),
+                FilledButton(
+                  onPressed: () => sl<ServicioUbicacion>().abrirAjustes(),
+                  child: const Text('Abrir ajustes'),
+                ),
+              ],
             ),
           ],
         ),

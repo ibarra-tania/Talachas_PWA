@@ -38,26 +38,26 @@ class GenerarQrPage extends StatelessWidget {
               child: switch (s) {
                 QrCargando() => const Center(key: ValueKey('cargando'), child: CircularProgressIndicator()),
                 QrListo(:final confirmacion, :final restante) => _QrVigente(
-                    key: const ValueKey('listo'),
-                    datos: confirmacion.enlace(Env.publicBaseUrl).toString(),
-                    otp: confirmacion.otp,
-                    restante: restante,
-                  ),
+                  key: const ValueKey('listo'),
+                  datos: confirmacion.enlace(Env.publicBaseUrl).toString(),
+                  otp: confirmacion.otp,
+                  restante: restante,
+                ),
                 QrConfirmado() => const _Confirmado(key: ValueKey('ok')),
                 QrExpirado() => _Mensaje(
-                    key: const ValueKey('exp'),
-                    icono: Icons.timer_off_rounded,
-                    texto: 'El código expiró.',
-                    accion: 'Generar otro código',
-                    onAccion: () => context.read<QrConfirmacionCubit>().iniciar(trabajoId),
-                  ),
+                  key: const ValueKey('exp'),
+                  icono: Icons.timer_off_rounded,
+                  texto: 'El código expiró.',
+                  accion: 'Generar otro código',
+                  onAccion: () => context.read<QrConfirmacionCubit>().iniciar(trabajoId),
+                ),
                 QrError(:final failure) => _Mensaje(
-                    key: const ValueKey('err'),
-                    icono: Icons.cloud_off_rounded,
-                    texto: '${failure.mensaje}\nEl trabajo debe estar sincronizado para generar el código.',
-                    accion: 'Reintentar',
-                    onAccion: () => context.read<QrConfirmacionCubit>().iniciar(trabajoId),
-                  ),
+                  key: const ValueKey('err'),
+                  icono: Icons.cloud_off_rounded,
+                  texto: '${failure.mensaje}\nEl trabajo debe estar sincronizado para generar el código.',
+                  accion: 'Reintentar',
+                  onAccion: () => context.read<QrConfirmacionCubit>().iniciar(trabajoId),
+                ),
               },
             ),
           ),
@@ -81,59 +81,81 @@ class _QrVigente extends StatelessWidget {
     final seg = restante.inSeconds.remainder(60).toString().padLeft(2, '0');
     final lado = MediaQuery.sizeOf(context).shortestSide.clamp(200.0, 360.0) - 48;
 
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Text('Pide a tu cliente que escanee este código con la cámara de su celular.',
-            style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
-        const SizedBox(height: 20),
-        Center(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: context.colores.primario, width: 6),
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            Text(
+              'Pide a tu cliente que escanee este código con la cámara de su celular.',
+              style: Theme.of(context).textTheme.titleMedium,
+              textAlign: TextAlign.center,
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Semantics(
-                label: 'Código QR de confirmación',
-                child: QrImageView(
-                  data: datos,
-                  size: lado,
-                  backgroundColor: Colors.white,
-                  errorCorrectionLevel: QrErrorCorrectLevel.M,
-                  eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: context.colores.sobrePrimario),
-                  dataModuleStyle: QrDataModuleStyle(
-                    dataModuleShape: QrDataModuleShape.square,
-                    color: context.colores.sobrePrimario,
+            const SizedBox(height: 20),
+            Center(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: context.colores.primario, width: 6),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Semantics(
+                    label: 'Código QR de confirmación',
+                    child: QrImageView(
+                      data: datos,
+                      size: lado,
+                      backgroundColor: Colors.white,
+                      errorCorrectionLevel: QrErrorCorrectLevel.M,
+                      // Tinta oscura fija sobre fondo blanco para garantizar escaneo en modo claro y oscuro.
+                      eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: AppColors.claro.tinta),
+                      dataModuleStyle: QrDataModuleStyle(
+                        dataModuleShape: QrDataModuleShape.square,
+                        color: AppColors.claro.tinta,
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        const Divider(),
-        const SizedBox(height: 16),
-        Text('¿Sin cámara? Código de 6 dígitos:', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
-        const SizedBox(height: 8),
-        SelectableText(
-          '${otp.substring(0, 3)} ${otp.substring(3)}',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: 8, color: context.colores.primario),
-        ),
-        const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const _Pulso(),
-            const SizedBox(width: 10),
-            Text('Esperando al cliente. Vence en ${h}h $m:$seg',
-                style: TextStyle(color: context.colores.tintaSuave)),
+            const SizedBox(height: 16),
+            const Divider(),
+            const SizedBox(height: 16),
+            Text(
+              '¿Sin cámara? Código de 6 dígitos:',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            SelectableText(
+              '${otp.substring(0, 3)} ${otp.substring(3)}',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 40,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 8,
+                color: context.colores.primario,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const _Pulso(),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(
+                    'Esperando al cliente. Vence en ${h}h $m:$seg',
+                    style: TextStyle(color: context.colores.tintaSuave),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -163,12 +185,12 @@ class _PulsoState extends State<_Pulso> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) => FadeTransition(
-        opacity: Tween(begin: 0.3, end: 1.0).animate(_c),
-        child: DecoratedBox(
-          decoration: BoxDecoration(color: context.colores.primario, shape: BoxShape.circle),
-          child: const SizedBox.square(dimension: 12),
-        ),
-      );
+    opacity: Tween(begin: 0.3, end: 1.0).animate(_c),
+    child: DecoratedBox(
+      decoration: BoxDecoration(color: context.colores.primario, shape: BoxShape.circle),
+      child: const SizedBox.square(dimension: 12),
+    ),
+  );
 }
 
 class _Confirmado extends StatelessWidget {
@@ -209,18 +231,18 @@ class _Mensaje extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icono, size: 64, color: context.colores.ladrillo),
-              const SizedBox(height: 16),
-              Text(texto, textAlign: TextAlign.center),
-              const SizedBox(height: 24),
-              OutlinedButton(onPressed: onAccion, child: Text(accion)),
-            ],
-          ),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icono, size: 64, color: context.colores.ladrillo),
+          const SizedBox(height: 16),
+          Text(texto, textAlign: TextAlign.center),
+          const SizedBox(height: 24),
+          OutlinedButton(onPressed: onAccion, child: Text(accion)),
+        ],
+      ),
+    ),
+  );
 }

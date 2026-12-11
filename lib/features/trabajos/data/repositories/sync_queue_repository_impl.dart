@@ -36,12 +36,12 @@ class SyncQueueRepositoryImpl implements SyncQueueRepository {
     DateTime Function()? reloj,
     Random? azar,
     this.maxIntentos = 10,
-  })  : _local = local,
-        _remoto = remoto,
-        _leer = leerArchivo,
-        _borrar = borrarArchivo,
-        _reloj = reloj ?? DateTime.now,
-        _azar = azar ?? Random();
+  }) : _local = local,
+       _remoto = remoto,
+       _leer = leerArchivo,
+       _borrar = borrarArchivo,
+       _reloj = reloj ?? DateTime.now,
+       _azar = azar ?? Random();
 
   final LocalDatabaseService _local;
   final TrabajoRemoteDataSource _remoto;
@@ -122,11 +122,16 @@ class SyncQueueRepositoryImpl implements SyncQueueRepository {
       return;
     }
 
-    for (final foto in trabajo.fotos.where((f) => !f.subida)) {
-      final bytes = await _leer(foto.rutaLocal);
-      await _remoto.subirFoto(ruta: foto.rutaRemota(uid), bytes: bytes);
-      await _local.marcarFotoSubida(foto.id);
-    }
+    // En paralelo: 5 fotos tardan lo que tarda la más lenta, no la suma.
+    // Cada una se marca al terminar, así un fallo parcial no repite las demás.
+    await Future.wait([
+      for (final foto in trabajo.fotos.where((f) => !f.subida))
+        () async {
+          final bytes = await _leer(foto.rutaLocal);
+          await _remoto.subirFoto(ruta: foto.rutaRemota(uid), bytes: bytes);
+          await _local.marcarFotoSubida(foto.id);
+        }(),
+    ]);
 
     await _remoto.upsertTrabajo(TrabajoDto.fromEntity(trabajo, trabajadorId: uid));
     await _remoto.upsertFotos([for (final f in trabajo.fotos) FotoDto.fromEntity(f, trabajadorId: uid)]);

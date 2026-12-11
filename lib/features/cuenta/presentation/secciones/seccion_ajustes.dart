@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/env.dart';
 import '../../../../core/di/injector.dart';
 import '../../../../core/error/result.dart';
+import '../../../../core/platform/puente_web.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/preferencia_tema.dart';
 import '../../../../core/theme/tokens.dart';
@@ -10,6 +13,7 @@ import '../../../../core/ui/avisos.dart';
 import '../../../auth/domain/auth_repository.dart';
 import '../../../auth/presentation/web/componentes_acceso.dart';
 import '../../../perfil/data/mi_perfil_repository.dart';
+import '../../data/cuenta_repository.dart';
 
 /// Ajustes de la cuenta: acceso, apariencia, privacidad, sesión y borrado.
 class SeccionAjustes extends StatelessWidget {
@@ -51,8 +55,16 @@ class SeccionAjustes extends StatelessWidget {
                 onChanged: (m) => tema.cambiar(m!),
                 child: const Column(
                   children: [
-                    RadioListTile(value: ThemeMode.system, title: Text('Como el sistema'), subtitle: Text('Cambia sola entre claro y oscuro.')),
-                    RadioListTile(value: ThemeMode.light, title: Text('Claro'), subtitle: Text('Se lee mejor a pleno sol.')),
+                    RadioListTile(
+                      value: ThemeMode.system,
+                      title: Text('Como el sistema'),
+                      subtitle: Text('Cambia sola entre claro y oscuro.'),
+                    ),
+                    RadioListTile(
+                      value: ThemeMode.light,
+                      title: Text('Claro'),
+                      subtitle: Text('Se lee mejor a pleno sol.'),
+                    ),
                     RadioListTile(value: ThemeMode.dark, title: Text('Oscuro')),
                   ],
                 ),
@@ -75,6 +87,7 @@ class SeccionAjustes extends StatelessWidget {
             ),
           ],
         ),
+        if (kIsWeb) const _NotificacionesWeb(),
         _Grupo(
           titulo: 'Sesión',
           filas: [
@@ -94,7 +107,10 @@ class SeccionAjustes extends StatelessWidget {
               detalle: 'Se borran tu perfil, trabajos, fotos, reseñas y direcciones. No se puede deshacer.',
               accion: OutlinedButton(
                 onPressed: () => _eliminar(context),
-                style: OutlinedButton.styleFrom(foregroundColor: c.peligro, side: BorderSide(color: c.peligro)),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: c.peligro,
+                  side: BorderSide(color: c.peligro),
+                ),
                 child: const Text('Eliminar cuenta'),
               ),
             ),
@@ -140,7 +156,10 @@ class SeccionAjustes extends StatelessWidget {
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: context.colores.peligro, foregroundColor: context.colores.sobrePrimario),
+              style: FilledButton.styleFrom(
+                backgroundColor: context.colores.peligro,
+                foregroundColor: context.colores.sobrePrimario,
+              ),
               onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR' ? () => Navigator.pop(c, true) : null,
               child: const Text('Eliminar cuenta'),
             ),
@@ -190,10 +209,7 @@ class _Grupo extends StatelessWidget {
             ),
             child: Column(
               children: [
-                for (final (i, f) in filas.indexed) ...[
-                  if (i > 0) const Divider(),
-                  f,
-                ],
+                for (final (i, f) in filas.indexed) ...[if (i > 0) const Divider(), f],
               ],
             ),
           ),
@@ -274,25 +290,120 @@ class _DialogoContrasenaState extends State<_DialogoContrasena> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Cambiar contraseña'),
-        content: SizedBox(
-          width: 400,
-          child: Form(
-            key: _form,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                CampoContrasena(controlador: _nueva, nueva: true, etiqueta: 'Contraseña nueva', alEnviar: _guardar),
-                const SizedBox(height: Espacio.s2),
-                ErrorFormulario(_error),
-              ],
-            ),
-          ),
+    title: const Text('Cambiar contraseña'),
+    content: SizedBox(
+      width: 400,
+      child: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CampoContrasena(controlador: _nueva, nueva: true, etiqueta: 'Contraseña nueva', alEnviar: _guardar),
+            const SizedBox(height: Espacio.s2),
+            ErrorFormulario(_error),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: _cargando ? null : _guardar, child: Text(_cargando ? 'Guardando…' : 'Guardar')),
-        ],
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+      FilledButton(onPressed: _cargando ? null : _guardar, child: Text(_cargando ? 'Guardando…' : 'Guardar')),
+    ],
+  );
+}
+
+class _NotificacionesWeb extends StatefulWidget {
+  const _NotificacionesWeb();
+
+  @override
+  State<_NotificacionesWeb> createState() => _NotificacionesWebState();
+}
+
+class _NotificacionesWebState extends State<_NotificacionesWeb> {
+  final _puente = sl<PuenteWeb>();
+  bool _ocupado = false;
+
+  Future<void> _activar() async {
+    if (Env.vapidPublicKey.isEmpty) {
+      Avisos.mostrar(context, 'Falta configurar VAPID_PUBLIC_KEY para activar alertas push.');
+      return;
+    }
+    setState(() => _ocupado = true);
+    final datos = await _puente.suscribirPush(Env.vapidPublicKey);
+    if (!mounted) return;
+    if (datos == null) {
+      setState(() => _ocupado = false);
+      final bloqueado = _puente.estadoPermisoPush == EstadoPermisoPush.denegado;
+      Avisos.mostrar(
+        context,
+        bloqueado
+            ? 'Permiso bloqueado en el navegador. Habilita las notificaciones desde el candado de la barra.'
+            : 'No se activaron las notificaciones.',
       );
+      return;
+    }
+    final r = await sl<CuentaRepository>().guardarSuscripcionPush(
+      endpoint: datos['endpoint']!,
+      p256dh: datos['p256dh']!,
+      auth: datos['auth']!,
+    );
+    if (!mounted) return;
+    setState(() => _ocupado = false);
+    switch (r) {
+      case Ok():
+        Avisos.mostrar(context, 'Alertas Web Push activadas en este navegador.', tipo: TipoAviso.exito);
+      case Err(:final failure):
+        Avisos.fallo(context, failure);
+    }
+  }
+
+  Future<void> _desactivar() async {
+    setState(() => _ocupado = true);
+    final endpoint = await _puente.desuscribirPush();
+    if (endpoint != null) {
+      await sl<CuentaRepository>().eliminarSuscripcionPush(endpoint);
+    }
+    if (!mounted) return;
+    setState(() => _ocupado = false);
+    Avisos.mostrar(context, 'Alertas desactivadas en este navegador.');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final estado = _puente.estadoPermisoPush;
+    final sinLlave = Env.vapidPublicKey.isEmpty;
+    final detalle = switch (estado) {
+      EstadoPermisoPush.concedido =>
+        'Activas en este navegador. Recibirás aviso cuando un cliente confirme tu trabajo.',
+      EstadoPermisoPush.denegado =>
+        'Bloqueadas en el navegador. Actívalas en los permisos del sitio para recibir avisos.',
+      EstadoPermisoPush.pendiente =>
+        sinLlave
+            ? 'Configura VAPID_PUBLIC_KEY en el entorno para habilitar alertas en este navegador.'
+            : 'Entérate al instante cuando un cliente confirme un servicio.',
+      EstadoPermisoPush.noSoportado => 'Este navegador no soporta notificaciones Web Push.',
+    };
+
+    return _Grupo(
+      titulo: 'Notificaciones',
+      filas: [
+        _Fila(
+          titulo: 'Alertas en este navegador',
+          detalle: detalle,
+          accion: switch (estado) {
+            EstadoPermisoPush.concedido => OutlinedButton(
+              onPressed: _ocupado ? null : _desactivar,
+              child: Text(_ocupado ? 'Actualizando…' : 'Desactivar'),
+            ),
+            EstadoPermisoPush.pendiente when !sinLlave => OutlinedButton(
+              onPressed: _ocupado ? null : _activar,
+              child: Text(_ocupado ? 'Activando…' : 'Activar alertas'),
+            ),
+            _ => null,
+          },
+        ),
+      ],
+    );
+  }
 }

@@ -50,22 +50,35 @@
   <link rel="preload" href="flutter_bootstrap.js" as="script" fetchpriority="high">
 
   <style>
-    :root { --fondo:#FAFAFA; --superficie:#FFFFFF; --borde:#E2E8F0; --tinta:#0F172A; --suave:#475569; --acento:#F5B800; }
+    :root { --fondo:#FAFAFA; --superficie:#FFFFFF; --superficie-alta:#EEF1F4; --borde:#E2E8F0; --tinta:#0F172A; --suave:#475569; --acento:#F5B800; }
     @media (prefers-color-scheme: dark) {
-      :root { --fondo:#0F172A; --superficie:#1E293B; --borde:#334155; --tinta:#F1F5F9; --suave:#94A3B8; }
+      :root { --fondo:#0F172A; --superficie:#1E293B; --superficie-alta:#273449; --borde:#334155; --tinta:#F1F5F9; --suave:#94A3B8; }
     }
     *, *::before, *::after { box-sizing:border-box; }
     html, body { margin:0; min-height:100%; background:var(--fondo); color:var(--tinta);
                  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
-    #shell { position:fixed; inset:0; overflow:hidden; transition:opacity .2s ease; }
+    #shell { position:fixed; inset:0; overflow:hidden; background:var(--fondo); transition:opacity .2s ease; }
+    #shell::before { content:""; display:block; height:3px; background:var(--acento); }
     #shell.oculto { opacity:0; pointer-events:none; }
-    .barra { height:72px; border-bottom:1px solid var(--borde); padding:0 24px; display:flex; align-items:center; }
-    .marca { font-weight:700; font-size:24px; letter-spacing:-0.6px; }
+    .barra { height:69px; border-bottom:1px solid var(--borde); padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+    .marca { display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:24px; letter-spacing:-0.6px; }
+    .marca-punto { width:10px; height:10px; border-radius:2px; background:var(--acento); flex:none; }
+    .estado-shell { font-size:12px; font-weight:600; color:var(--suave); padding:4px 10px; border-radius:999px; border:1px solid var(--borde); background:var(--superficie); }
     .contenedor { max-width:1200px; margin:0 auto; padding:48px 24px 0; }
     h1 { margin:0; max-width:880px; font-weight:600; font-size:36px; line-height:40px; letter-spacing:-0.6px; }
     p  { margin:24px 0 0; max-width:560px; color:var(--suave); font-size:18px; line-height:28px; }
-    .buscador { margin-top:32px; max-width:600px; height:176px; border:1px solid var(--borde); border-radius:12px; background:var(--superficie); }
+    .buscador { margin-top:32px; max-width:600px; min-height:176px; padding:24px; border:1px solid var(--borde); border-radius:12px; background:var(--superficie); display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
+    .esqueleto-frase { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .esqueleto-linea { height:28px; border-radius:6px; background:var(--superficie-alta); animation:pulso 1.4s ease-in-out infinite; }
+    .esqueleto-linea.l1 { width:132px; }
+    .esqueleto-linea.l2 { width:156px; }
+    .esqueleto-linea.l3 { width:124px; }
+    .esqueleto-acciones { display:flex; flex-wrap:wrap; gap:8px; }
+    .esqueleto-btn { height:48px; border-radius:8px; }
+    .esqueleto-btn.primario { width:176px; background:var(--acento); opacity:.85; }
+    .esqueleto-btn.secundario { width:148px; border:1px solid var(--borde); background:var(--superficie-alta); animation:pulso 1.4s ease-in-out infinite; }
+    @keyframes pulso { 0%, 100% { opacity:.65; } 50% { opacity:1; } }
 
     @media (min-width:600px) {
       .barra, .contenedor { padding-left:32px; padding-right:32px; }
@@ -76,17 +89,30 @@
       .contenedor { padding-top:96px; }
       h1 { font-size:56px; line-height:64px; letter-spacing:-1.4px; max-width:680px; }
     }
-    @media (prefers-reduced-motion: reduce) { #shell { transition:none } }
+    @media (prefers-reduced-motion: reduce) { #shell { transition:none } .esqueleto-linea, .esqueleto-btn.secundario { animation:none; } }
   </style>
 </head>
 <body>
   <!-- App Shell estático: se retira en el primer frame de Flutter (js/arranque.js) -->
   <div id="shell" aria-busy="true">
-    <div class="barra"><span class="marca">Talachas</span></div>
+    <div class="barra">
+      <span class="marca"><span class="marca-punto" aria-hidden="true"></span>Talachas</span>
+      <span class="estado-shell">Cargando…</span>
+    </div>
     <main class="contenedor">
       <h1>Maestros de oficio con trabajos que sus clientes confirmaron.</h1>
       <p>Cada trabajo lleva fotos selladas en la obra y la confirmación del cliente con un código QR. Busca por oficio y colonia, y escríbele al maestro sin crear cuenta.</p>
-      <div class="buscador" role="status" aria-label="Cargando el buscador"></div>
+      <div class="buscador" role="status" aria-label="Cargando el buscador">
+        <div class="esqueleto-frase" aria-hidden="true">
+          <span class="esqueleto-linea l1"></span>
+          <span class="esqueleto-linea l2"></span>
+          <span class="esqueleto-linea l3"></span>
+        </div>
+        <div class="esqueleto-acciones" aria-hidden="true">
+          <span class="esqueleto-btn primario"></span>
+          <span class="esqueleto-btn secundario"></span>
+        </div>
+      </div>
     </main>
   </div>
 

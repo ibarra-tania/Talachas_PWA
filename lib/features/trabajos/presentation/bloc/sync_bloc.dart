@@ -29,13 +29,16 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
     required ServicioConectividad red,
     required SyncQueueRepository cola,
     required SincronizarPendientes sincronizar,
-    this.intervaloReintento = const Duration(seconds: 30),
+    // Solo corre con red y pendientes, y la cola respeta el backoff de cada
+    // elemento: revisar seguido no golpea al servidor, pero un corte breve
+    // (cambio de datos a Wi-Fi) se recupera en segundos y no en medio minuto.
+    this.intervaloReintento = const Duration(seconds: 10),
     DateTime Function()? reloj,
-  })  : _red = red,
-        _cola = cola,
-        _sincronizar = sincronizar,
-        _reloj = reloj ?? DateTime.now,
-        super(const SyncState()) {
+  }) : _red = red,
+       _cola = cola,
+       _sincronizar = sincronizar,
+       _reloj = reloj ?? DateTime.now,
+       super(const SyncState()) {
     on<SyncIniciado>(_onIniciado);
     on<_RedCambio>(_onRed);
     on<_PendientesCambio>(_onPendientes);
@@ -83,12 +86,14 @@ class SyncBloc extends Bloc<SyncEvent, SyncState> {
     emit(state.copyWith(fase: FaseSync.sincronizando));
     try {
       final reporte = await _sincronizar();
-      emit(state.copyWith(
-        fase: reporte.fallidos > 0 ? FaseSync.conErrores : FaseSync.inactiva,
-        ultimoReporte: reporte,
-        pendientes: reporte.restantes,
-        ultimaSync: _reloj(),
-      ));
+      emit(
+        state.copyWith(
+          fase: reporte.fallidos > 0 ? FaseSync.conErrores : FaseSync.inactiva,
+          ultimoReporte: reporte,
+          pendientes: reporte.restantes,
+          ultimaSync: _reloj(),
+        ),
+      );
     } on Object {
       emit(state.copyWith(fase: FaseSync.conErrores));
     }

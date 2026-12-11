@@ -49,11 +49,7 @@ class _AccionesContactoState extends State<AccionesContacto> {
   Future<void> _cotizar() async {
     final enviado = await mostrarFormularioCotizacion(context, slug: widget.slug, nombreMaestro: widget.nombre);
     if (enviado == true && mounted) {
-      Avisos.mostrar(
-        context,
-        'Listo. ${widget.nombre} recibió tu solicitud y te contactará.',
-        tipo: TipoAviso.exito,
-      );
+      Avisos.mostrar(context, 'Listo. ${widget.nombre} recibió tu solicitud y te contactará.', tipo: TipoAviso.exito);
     }
   }
 
@@ -67,16 +63,28 @@ class _AccionesContactoState extends State<AccionesContacto> {
     if (!widget.aceptaWhatsapp) return cotizar;
 
     final whatsapp = FilledButton.icon(
-      style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.tinta),
+      style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.sobreAcento),
       onPressed: _abriendo ? null : () => unawaited(_whatsapp()),
       icon: _abriendo
-          ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2.5))
+          ? SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator(strokeWidth: 2.5, color: context.colores.sobreAcento),
+            )
           : const Icon(Icons.chat_rounded),
       label: const Text('Escribir por WhatsApp'),
     );
     // En pantallas medianas, lado a lado; en móvil, apiladas a todo el ancho.
     return context.claseTamano == ClaseTamano.media
-        ? Row(children: [Expanded(child: whatsapp), const SizedBox(width: 8), Expanded(child: cotizar)])
-        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [whatsapp, const SizedBox(height: 8), cotizar]);
+        ? Row(
+            children: [
+              Expanded(child: whatsapp),
+              const SizedBox(width: 8),
+              Expanded(child: cotizar),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [whatsapp, const SizedBox(height: 8), cotizar],
+          );
   }
 }

@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injector.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/breakpoints.dart';
+import '../../../../core/theme/tokens.dart';
 import '../../../../core/ui/sello.dart';
 import '../../../../core/ui/skeleton.dart';
 import '../../domain/entities/trabajo.dart';
@@ -37,12 +39,12 @@ enum FiltroTrabajos {
 
   /// `true` si [t] pertenece al filtro.
   bool incluye(Trabajo t) => switch (this) {
-        FiltroTrabajos.todos => true,
-        FiltroTrabajos.confirmar =>
-          t.estadoSync == EstadoSync.sincronizado && t.estado == EstadoTrabajo.pendienteConfirmacion,
-        FiltroTrabajos.verificados => t.estado == EstadoTrabajo.verificado,
-        FiltroTrabajos.telefono => t.estadoSync != EstadoSync.sincronizado,
-      };
+    FiltroTrabajos.todos => true,
+    FiltroTrabajos.confirmar =>
+      t.estadoSync == EstadoSync.sincronizado && t.estado == EstadoTrabajo.pendienteConfirmacion,
+    FiltroTrabajos.verificados => t.estado == EstadoTrabajo.verificado,
+    FiltroTrabajos.telefono => t.estadoSync != EstadoSync.sincronizado,
+  };
 }
 
 /// Panel "Trabajos": todos los registros con su estado, filtrables.
@@ -78,13 +80,7 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mis trabajos'),
-        actions: [
-          IconButton(
-            tooltip: 'Actualizar',
-            onPressed: _actualizar,
-            icon: const Icon(Icons.sync_rounded),
-          ),
-        ],
+        actions: [IconButton(tooltip: 'Actualizar', onPressed: _actualizar, icon: const Icon(Icons.sync_rounded))],
       ),
       body: StreamBuilder<List<Trabajo>>(
         stream: _trabajos,
@@ -100,58 +96,79 @@ class _MisTrabajosPageState extends State<MisTrabajosPage> {
           final todos = snap.data!;
           if (todos.isEmpty) return const _SinTrabajos();
           final visibles = todos.where(_filtro.incluye).toList();
+          final compacto = context.claseTamano == ClaseTamano.compacta;
+          final ancho = MediaQuery.sizeOf(context).width;
+          final margen = Espacio.margen(ancho);
 
-          return Column(
-            children: [
-              SizedBox(
-                height: 56,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                  children: [
-                    for (final f in FiltroTrabajos.values)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text('${f.etiqueta} (${todos.where(f.incluye).length})'),
-                          selected: _filtro == f,
-                          showCheckmark: false,
-                          labelStyle: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: _filtro == f ? context.colores.sobrePrimario : context.colores.tinta,
-                          ),
-                          onSelected: (_) => setState(() => _filtro = f),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: RefreshIndicator(
-                  onRefresh: _actualizar,
-                  child: visibles.isEmpty
-                      ? ListView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          children: [
-                            const SizedBox(height: 80),
-                            Center(
-                              child: Text(
-                                'No hay trabajos en "${_filtro.etiqueta}".',
-                                style: TextStyle(color: context.colores.tintaSuave),
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: Espacio.anchoMaximo),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: 56,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      padding: EdgeInsets.fromLTRB(margen, 8, margen, 8),
+                      children: [
+                        for (final f in FiltroTrabajos.values)
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              label: Text('${f.etiqueta} (${todos.where(f.incluye).length})'),
+                              selected: _filtro == f,
+                              showCheckmark: false,
+                              labelStyle: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: _filtro == f ? context.colores.fondo : context.colores.tinta,
                               ),
+                              onSelected: (_) => setState(() => _filtro = f),
                             ),
-                          ],
-                        )
-                      : ListView.separated(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 104),
-                          itemCount: visibles.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 12),
-                          itemBuilder: (_, i) => TarjetaTrabajo(visibles[i]),
-                        ),
-                ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: RefreshIndicator(
+                      onRefresh: _actualizar,
+                      child: visibles.isEmpty
+                          ? ListView(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              children: [
+                                const SizedBox(height: 80),
+                                Center(
+                                  child: Text(
+                                    'No hay trabajos en "${_filtro.etiqueta}".',
+                                    style: TextStyle(color: context.colores.tintaSuave),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : compacto
+                          ? ListView.separated(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              padding: EdgeInsets.fromLTRB(margen, 4, margen, 104),
+                              itemCount: visibles.length,
+                              separatorBuilder: (_, _) => const SizedBox(height: 12),
+                              itemBuilder: (_, i) => TarjetaTrabajo(visibles[i]),
+                            )
+                          : GridView.builder(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              padding: EdgeInsets.fromLTRB(margen, 4, margen, 32),
+                              itemCount: visibles.length,
+                              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                                maxCrossAxisExtent: 520,
+                                mainAxisExtent: 122,
+                                mainAxisSpacing: 12,
+                                crossAxisSpacing: 12,
+                              ),
+                              itemBuilder: (_, i) => TarjetaTrabajo(visibles[i]),
+                            ),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           );
         },
       ),
@@ -164,28 +181,28 @@ class _SinTrabajos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Sello.vacio(),
-              const SizedBox(height: 24),
-              Text('Registra tu primer trabajo', style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
-              Text(
-                'Toma fotos del antes, durante y después. Funciona aunque no tengas señal.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: context.colores.tintaSuave),
-              ),
-              const SizedBox(height: 20),
-              FilledButton.icon(
-                onPressed: () => context.push('/captura'),
-                icon: const Icon(Icons.photo_camera_rounded),
-                label: const Text('Nuevo trabajo'),
-              ),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Sello.vacio(),
+          const SizedBox(height: 24),
+          Text('Registra tu primer trabajo', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(
+            'Toma fotos del antes, durante y después. Funciona aunque no tengas señal.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: context.colores.tintaSuave),
           ),
-        ),
-      );
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            onPressed: () => context.push('/captura'),
+            icon: const Icon(Icons.photo_camera_rounded),
+            label: const Text('Nuevo trabajo'),
+          ),
+        ],
+      ),
+    ),
+  );
 }

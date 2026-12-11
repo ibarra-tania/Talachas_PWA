@@ -171,6 +171,12 @@ class CapturaCubit extends Cubit<CapturaState> {
       );
       await ctrl.initialize();
       await ctrl.setFlashMode(FlashMode.off);
+      // Si la persona salió de la pantalla mientras la cámara abría, `close()`
+      // ya corrió: soltarla aquí y no abrir el GPS, o quedan encendidos.
+      if (isClosed) {
+        await ctrl.dispose();
+        return;
+      }
       _camara = ctrl;
       _subGps ??= _ubicacion.precisionEnVivo().listen(
             (p) => emit(state.copyWith(precisionGps: p)),
@@ -344,7 +350,14 @@ class CapturaCubit extends Cubit<CapturaState> {
 
   /// Reabre la cámara al volver a primer plano.
   Future<void> reanudar() async {
-    if (_camara == null && state.fase != FaseCaptura.guardado) await inicializar();
+    if (!isClosed && _camara == null && state.fase != FaseCaptura.guardado) await inicializar();
+  }
+
+  /// Las operaciones async (permisos, cámara, GPS) pueden terminar después de
+  /// cerrar la pantalla; ese estado ya no le importa a nadie.
+  @override
+  void emit(CapturaState state) {
+    if (!isClosed) super.emit(state);
   }
 
   @override

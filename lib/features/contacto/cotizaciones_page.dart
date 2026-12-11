@@ -6,7 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/di/injector.dart';
+import '../../core/error/mapeo_errores.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/ui/avisos.dart';
 import '../../core/ui/componentes.dart';
 import '../../core/ui/skeleton.dart';
 
@@ -25,14 +27,14 @@ class Cotizacion {
 
   /// Deserializa una fila de `cotizaciones`.
   factory Cotizacion.fromJson(Map<String, dynamic> j) => Cotizacion(
-        id: j['id'] as String,
-        nombre: j['nombre_cliente'] as String,
-        contacto: j['contacto_cliente'] as String,
-        descripcion: j['descripcion'] as String,
-        colonia: j['colonia'] as String?,
-        estado: j['estado'] as String,
-        fecha: DateTime.parse(j['created_at'] as String),
-      );
+    id: j['id'] as String,
+    nombre: j['nombre_cliente'] as String,
+    contacto: j['contacto_cliente'] as String,
+    descripcion: j['descripcion'] as String,
+    colonia: j['colonia'] as String?,
+    estado: j['estado'] as String,
+    fecha: DateTime.parse(j['created_at'] as String),
+  );
 
   /// Id.
   final String id;
@@ -83,8 +85,12 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
   }
 
   Future<void> _marcar(Cotizacion c, String estado) async {
-    await _client.from('cotizaciones').update({'estado': estado}).eq('id', c.id);
-    setState(() => _datos = _cargar());
+    try {
+      await _client.from('cotizaciones').update({'estado': estado}).eq('id', c.id);
+      if (mounted) setState(() => _datos = _cargar());
+    } on Object catch (e) {
+      if (mounted) Avisos.fallo(context, mapearError(e));
+    }
   }
 
   Future<void> _responder(Cotizacion c) async {
@@ -112,14 +118,28 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
             }
             final lista = snap.data ?? const [];
             if (snap.hasError || lista.isEmpty) {
+              final mensajeError = snap.hasError ? mapearError(snap.error!).mensaje : null;
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
                   AvisoInfo(
-                    texto: snap.hasError
-                        ? 'Sin conexión. Desliza hacia abajo para reintentar.'
-                        : 'Aún no tienes solicitudes. Comparte tu perfil: los clientes pueden pedirte cotización sin crear cuenta.',
+                    color: snap.hasError ? context.colores.peligro : null,
+                    icono: snap.hasError ? Icons.cloud_off_rounded : Icons.info_outline_rounded,
+                    texto:
+                        mensajeError ??
+                        'Aún no tienes solicitudes. Comparte tu perfil: los clientes pueden pedirte cotización sin crear cuenta.',
                   ),
+                  if (snap.hasError) ...[
+                    const SizedBox(height: 12),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        onPressed: () => setState(() => _datos = _cargar()),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('Reintentar'),
+                      ),
+                    ),
+                  ],
                 ],
               );
             }
@@ -137,9 +157,16 @@ class _CotizacionesPageState extends State<CotizacionesPage> {
                       children: [
                         Row(
                           children: [
-                            Expanded(child: Text(c.nombre, style: const TextStyle(fontWeight: FontWeight.w800))),
+                            Expanded(
+                              child: Text(c.nombre, style: const TextStyle(fontWeight: FontWeight.w800)),
+                            ),
                             if (c.estado == 'nueva')
-                              PastillaEstado(texto: 'Nueva', color: context.colores.alerta, icono: Icons.fiber_new_rounded, compacta: true),
+                              PastillaEstado(
+                                texto: 'Nueva',
+                                color: context.colores.alerta,
+                                icono: Icons.fiber_new_rounded,
+                                compacta: true,
+                              ),
                           ],
                         ),
                         Text(

@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/di/injector.dart';
+import '../../../../core/error/result.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/breakpoints.dart';
+import '../../../../core/ui/componentes.dart';
 import '../../../auth/domain/auth_repository.dart';
 import '../../domain/entities/confirmacion_qr.dart';
 import '../cubit/confirmar_servicio_cubit.dart';
@@ -72,7 +74,11 @@ class _Contenido extends StatelessWidget {
           if (s.error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text(s.error!.mensaje, style: TextStyle(color: context.colores.peligro)),
+              child: AvisoInfo(
+                color: context.colores.peligro,
+                icono: Icons.error_outline_rounded,
+                texto: s.error!.mensaje,
+              ),
             ),
         ];
 
@@ -80,38 +86,40 @@ class _Contenido extends StatelessWidget {
           duration: context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 300),
           child: switch (s.fase) {
             FaseConfirmar.enviando => const Padding(
-                key: ValueKey('env'),
-                padding: EdgeInsets.all(48),
-                child: Center(child: CircularProgressIndicator()),
-              ),
+              key: ValueKey('env'),
+              padding: EdgeInsets.all(48),
+              child: Center(child: CircularProgressIndicator()),
+            ),
             FaseConfirmar.resuelto || FaseConfirmar.resenado => Column(
-                key: const ValueKey('res'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ...hijos,
-                  _TarjetaResultado(respuesta: s.respuesta!),
-                  if (s.fase == FaseConfirmar.resenado)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 16),
-                      child: Text('¡Gracias! Tu reseña ya es pública.', textAlign: TextAlign.center),
-                    )
-                  else if (s.puedeResenar)
-                    _FormularioResena(onEnviar: (e, c) => cubit.resenar(estrellas: e, comentario: c)),
-                ],
-              ),
+              key: const ValueKey('res'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ...hijos,
+                _TarjetaResultado(respuesta: s.respuesta!),
+                if (s.fase == FaseConfirmar.resenado)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 16),
+                    child: Text('¡Gracias! Tu reseña ya es pública.', textAlign: TextAlign.center),
+                  )
+                else if (s.puedeResenar)
+                  _FormularioResena(
+                    onEnviar: (e, c) => cubit.resenar(estrellas: e, comentario: c),
+                  ),
+              ],
+            ),
             FaseConfirmar.inicial => Column(
-                key: const ValueKey('ini'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ...hijos,
-                  if (slug != null)
-                    _EntradaOtp(onEnviar: (otp) => cubit.conOtp(slug!, otp))
-                  else if (token != null)
-                    FilledButton(onPressed: () => cubit.conToken(token!), child: const Text('Confirmar trabajo'))
-                  else
-                    _Escaner(onToken: cubit.conToken),
-                ],
-              ),
+              key: const ValueKey('ini'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ...hijos,
+                if (slug != null)
+                  _EntradaOtp(onEnviar: (otp) => cubit.conOtp(slug!, otp))
+                else if (token != null)
+                  FilledButton(onPressed: () => cubit.conToken(token!), child: const Text('Confirmar trabajo'))
+                else
+                  _Escaner(onToken: cubit.conToken),
+              ],
+            ),
           },
         );
       },
@@ -138,7 +146,11 @@ class _TarjetaResultado extends StatelessWidget {
               color: ok ? context.colores.sello : context.colores.ladrillo,
             ),
             const SizedBox(height: 12),
-            Text(respuesta.resultado.mensaje, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              respuesta.resultado.mensaje,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ],
         ),
       ),
@@ -174,15 +186,18 @@ class _FormularioResenaState extends State<_FormularioResena> {
         children: [
           Text('¿Cómo quedó el trabajo?', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
             children: [
               for (var i = 1; i <= 5; i++)
                 IconButton(
                   iconSize: 40,
                   tooltip: '$i de 5 estrellas',
                   onPressed: () => setState(() => _estrellas = i),
-                  icon: Icon(i <= _estrellas ? Icons.star_rounded : Icons.star_outline_rounded, color: context.colores.primario),
+                  icon: Icon(
+                    i <= _estrellas ? Icons.star_rounded : Icons.star_outline_rounded,
+                    color: context.colores.primario,
+                  ),
                 ),
             ],
           ),
@@ -285,7 +300,47 @@ class _EscanerState extends State<_Escaner> {
           borderRadius: BorderRadius.circular(8),
           child: AspectRatio(
             aspectRatio: 1,
-            child: MobileScanner(controller: _ctrl, onDetect: _onDetect),
+            child: MobileScanner(
+              controller: _ctrl,
+              onDetect: _onDetect,
+              errorBuilder: (context, error) {
+                final sinPermiso = error.errorCode == MobileScannerErrorCode.permissionDenied;
+                return ColoredBox(
+                  color: context.colores.superficieAlta,
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.no_photography_outlined, size: 48, color: context.colores.tintaSuave),
+                          const SizedBox(height: 12),
+                          Text(
+                            sinPermiso
+                                ? 'Necesitamos permiso de cámara para escanear el QR.'
+                                : 'No se pudo abrir la cámara en este dispositivo.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'También puedes confirmar escribiendo el código de 6 dígitos en el perfil del maestro.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
+                          ),
+                          const SizedBox(height: 16),
+                          OutlinedButton.icon(
+                            onPressed: () => unawaited(_ctrl.start()),
+                            icon: const Icon(Icons.refresh_rounded),
+                            label: const Text('Reintentar cámara'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ],
@@ -305,6 +360,7 @@ class _AccesoCliente extends StatefulWidget {
 class _AccesoClienteState extends State<_AccesoCliente> {
   final _correo = TextEditingController();
   bool _enviado = false;
+  bool _enviando = false;
   String? _error;
 
   @override
@@ -314,10 +370,20 @@ class _AccesoClienteState extends State<_AccesoCliente> {
   }
 
   Future<void> _enviar() async {
-    final r = await sl<AuthRepository>().enviarEnlaceCorreo(correo: _correo.text, redireccion: widget.regreso);
+    if (_enviando) return;
     setState(() {
+      _enviando = true;
+      _error = null;
+    });
+    final r = await sl<AuthRepository>().enviarEnlaceCorreo(correo: _correo.text, redireccion: widget.regreso);
+    if (!mounted) return;
+    setState(() {
+      _enviando = false;
       _enviado = r.isOk;
-      _error = r.isOk ? null : 'Revisa el correo e intenta de nuevo.';
+      _error = switch (r) {
+        Ok() => null,
+        Err(:final failure) => failure.mensaje,
+      };
     });
   }
 
@@ -349,7 +415,12 @@ class _AccesoClienteState extends State<_AccesoCliente> {
           onSubmitted: (_) => _enviar(),
         ),
         const SizedBox(height: 12),
-        FilledButton(onPressed: _enviar, child: const Text('Enviarme el enlace')),
+        FilledButton(
+          onPressed: _enviando ? null : _enviar,
+          child: _enviando
+              ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
+              : const Text('Enviarme el enlace'),
+        ),
       ],
     );
   }
