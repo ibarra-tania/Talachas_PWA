@@ -41,7 +41,9 @@ class DetalleTrabajoPage extends StatefulWidget {
 
 class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
   final _repo = sl<TrabajoRepository>();
-  late final Stream<Trabajo?> _trabajo = _repo.observarTrabajo(widget.trabajoId);
+  late final Stream<Trabajo?> _trabajo = _repo.observarTrabajo(
+    widget.trabajoId,
+  );
   Map<String, FuenteFoto> _fuentes = const {};
   String _firmaFotos = '';
 
@@ -57,9 +59,11 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
     final firma = t.fotos.map((f) => '${f.id}:${f.subida}').join(',');
     if (firma == _firmaFotos) return;
     _firmaFotos = firma;
-    unawaited(_repo.fuentesFotos(t.fotos).then((f) {
-      if (mounted) setState(() => _fuentes = f);
-    }));
+    unawaited(
+      _repo.fuentesFotos(t.fotos).then((f) {
+        if (mounted) setState(() => _fuentes = f);
+      }),
+    );
   }
 
   @override
@@ -70,14 +74,19 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
         if (snap.connectionState == ConnectionState.waiting && !snap.hasData) {
           return Scaffold(
             appBar: AppBar(),
-            body: const Padding(padding: EdgeInsets.all(16), child: Skeleton(height: 260)),
+            body: const Padding(
+              padding: EdgeInsets.all(16),
+              child: Skeleton(height: 260),
+            ),
           );
         }
         final t = snap.data;
         if (t == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: const Center(child: Text('Este trabajo ya no está en el teléfono.')),
+            body: const Center(
+              child: Text('Este trabajo ya no está en el teléfono.'),
+            ),
           );
         }
         _resolverFotos(t);
@@ -99,19 +108,27 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
                   expandedHeight: 280,
                   backgroundColor: context.colores.fondo,
                   flexibleSpace: FlexibleSpaceBar(
-                    titlePadding: const EdgeInsetsDirectional.only(start: 56, bottom: 14, end: 16),
+                    titlePadding: const EdgeInsetsDirectional.only(
+                      start: 56,
+                      bottom: 14,
+                      end: 16,
+                    ),
                     title: Text(
                       t.titulo,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 17,
+                      ),
                     ),
                     background: Stack(
                       fit: StackFit.expand,
                       children: [
                         if (portada != null)
                           GestureDetector(
-                            onTap: () => _abrirVisor(t.fotos, t.fotos.indexOf(portada)),
+                            onTap: () =>
+                                _abrirVisor(t.fotos, t.fotos.indexOf(portada)),
                             child: FotoTrabajo(fuente: _fuentes[portada.id]),
                           )
                         else
@@ -123,7 +140,11 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
-                                colors: [Color(0x66000000), Color(0x00000000), Color(0xE612161C)],
+                                colors: [
+                                  Color(0x66000000),
+                                  Color(0x00000000),
+                                  Color(0xE612161C),
+                                ],
                                 stops: [0, 0.4, 1],
                               ),
                             ),
@@ -140,11 +161,18 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
                       _TarjetaEstado(trabajo: t, estado: e),
                       const SizedBox(height: 20),
                       const TituloSeccion('Evidencia'),
-                      _Galeria(trabajo: t, fuentes: _fuentes, onAbrir: (i) => _abrirVisor(t.fotos, i)),
+                      _Galeria(
+                        trabajo: t,
+                        fuentes: _fuentes,
+                        onAbrir: (i) => _abrirVisor(t.fotos, i),
+                      ),
                       const SizedBox(height: 20),
                       const TituloSeccion('Recorrido'),
                       Card(
-                        child: Padding(padding: const EdgeInsets.all(16), child: LineaTiempoTrabajo(e)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: LineaTiempoTrabajo(e),
+                        ),
                       ),
                       const SizedBox(height: 20),
                       const TituloSeccion('Datos del registro'),
@@ -177,25 +205,35 @@ class _TarjetaEstado extends StatelessWidget {
     final slug = sl<MiPerfilRepository>().actual.value?.slug;
     final accion = switch ((t.estadoSync, t.estado)) {
       (EstadoSync.pendiente || EstadoSync.fallido, _) => FilledButton.icon(
-          onPressed: () {
-            context.read<SyncBloc>().add(const SyncSolicitado());
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Intentando subir… si no hay señal, se reintenta solo.')),
-            );
-          },
-          icon: const Icon(Icons.cloud_upload_rounded),
-          label: const Text('Enviar ahora'),
-        ),
-      (EstadoSync.sincronizado, EstadoTrabajo.pendienteConfirmacion) => FilledButton.icon(
+        onPressed: () {
+          context.read<SyncBloc>().add(const SyncSolicitado());
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Intentando subir… si no hay señal, se reintenta solo.',
+              ),
+            ),
+          );
+        },
+        icon: const Icon(Icons.cloud_upload_rounded),
+        label: const Text('Enviar ahora'),
+      ),
+      (EstadoSync.sincronizado, EstadoTrabajo.pendienteConfirmacion) =>
+        FilledButton.icon(
           // Acción crítica: quien genera el QR podría autoconfirmar el trabajo.
           onPressed: () async {
-            final ok = await AccionCritica.confirmar(context, motivo: 'Confirma que eres tú para generar el código del cliente');
-            if (ok && context.mounted) unawaited(context.push('/trabajo/${t.id}/qr'));
+            final ok = await AccionCritica.confirmar(
+              context,
+              motivo: 'Confirma que eres tú para generar el código del cliente',
+            );
+            if (ok && context.mounted)
+              unawaited(context.push('/trabajo/${t.id}/qr'));
           },
           icon: const Icon(Icons.qr_code_2_rounded),
           label: const Text('Pedir confirmación al cliente'),
         ),
-      (EstadoSync.sincronizado, EstadoTrabajo.verificado) when slug != null => OutlinedButton.icon(
+      (EstadoSync.sincronizado, EstadoTrabajo.verificado) when slug != null =>
+        OutlinedButton.icon(
           onPressed: () => context.push('/m/$slug'),
           icon: const Icon(Icons.public_rounded),
           label: const Text('Ver en mi perfil público'),
@@ -205,14 +243,20 @@ class _TarjetaEstado extends StatelessWidget {
 
     return Card(
       child: Container(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: estado.color, width: 3))),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: estado.color, width: 3)),
+        ),
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: PastillaEstado(texto: estado.etiqueta, color: estado.color, icono: estado.icono),
+              child: PastillaEstado(
+                texto: estado.etiqueta,
+                color: estado.color,
+                icono: estado.icono,
+              ),
             ),
             const SizedBox(height: 12),
             Text(estado.siguiente, style: const TextStyle(height: 1.45)),
@@ -226,7 +270,11 @@ class _TarjetaEstado extends StatelessWidget {
 
 /// Fotos agrupadas por etapa: antes / durante / después.
 class _Galeria extends StatelessWidget {
-  const _Galeria({required this.trabajo, required this.fuentes, required this.onAbrir});
+  const _Galeria({
+    required this.trabajo,
+    required this.fuentes,
+    required this.onAbrir,
+  });
 
   final Trabajo trabajo;
   final Map<String, FuenteFoto> fuentes;
@@ -235,7 +283,9 @@ class _Galeria extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fotos = trabajo.fotos;
-    final pendientesDeFirmar = fotos.any((f) => fuentes[f.id] is FotoNoDisponible);
+    final pendientesDeFirmar = fotos.any(
+      (f) => fuentes[f.id] is FotoNoDisponible,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -245,7 +295,10 @@ class _Galeria extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 '${etapa.etiqueta} (${fotos.where((f) => f.etapa == etapa).length})',
-                style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  color: context.colores.tintaSuave,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             GridView.count(
@@ -263,7 +316,10 @@ class _Galeria extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                       child: InkWell(
                         onTap: () => onAbrir(fotos.indexOf(f)),
-                        child: FotoTrabajo(fuente: fuentes[f.id], anchoCache: 360),
+                        child: FotoTrabajo(
+                          fuente: fuentes[f.id],
+                          anchoCache: 360,
+                        ),
                       ),
                     ),
                   ),
@@ -274,7 +330,8 @@ class _Galeria extends StatelessWidget {
         if (pendientesDeFirmar)
           const AvisoInfo(
             icono: Icons.cloud_off_rounded,
-            texto: 'Estas fotos ya se subieron y se borraron del teléfono para ahorrar espacio. '
+            texto:
+                'Estas fotos ya se subieron y se borraron del teléfono para ahorrar espacio. '
                 'Se ven en cuanto haya señal.',
           ),
       ],
@@ -289,29 +346,50 @@ class _Datos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lugar = [t.colonia, t.municipio].where((s) => s != null && s.trim().isNotEmpty).join(', ');
+    final lugar = [
+      t.colonia,
+      t.municipio,
+    ].where((s) => s != null && s.trim().isNotEmpty).join(', ');
     return Card(
       child: Column(
         children: [
-          _Fila(Icons.handyman_rounded, 'Oficio', oficios[t.oficio] ?? t.oficio),
+          _Fila(
+            Icons.handyman_rounded,
+            'Oficio',
+            oficios[t.oficio] ?? t.oficio,
+          ),
           _Fila(
             Icons.schedule_rounded,
             'Capturado',
-            DateFormat.yMMMMd('es_MX').add_Hm().format(t.sello.capturadoEn.toLocal()),
+            DateFormat.yMMMMd('es_MX')
+                .add_Hm()
+                .format(t.sello.capturadoEn.toLocal()),
           ),
-          _Fila(Icons.gps_fixed_rounded, 'Precisión GPS', '± ${t.sello.precisionM.round()} m'),
+          _Fila(
+            Icons.gps_fixed_rounded,
+            'Precisión GPS',
+            '± ${t.sello.precisionM.round()} m',
+          ),
           if (lugar.isNotEmpty) _Fila(Icons.place_outlined, 'Zona', lugar),
-          if ((t.descripcion ?? '').trim().isNotEmpty) _Fila(Icons.notes_rounded, 'Descripción', t.descripcion!),
+          if ((t.descripcion ?? '').trim().isNotEmpty)
+            _Fila(Icons.notes_rounded, 'Descripción', t.descripcion!),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
             child: Row(
               children: [
-                Icon(Icons.lock_outline_rounded, size: 15, color: context.colores.tintaSuave),
+                Icon(
+                  Icons.lock_outline_rounded,
+                  size: 15,
+                  color: context.colores.tintaSuave,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'La ubicación exacta solo sirve como prueba antifraude; nunca se publica.',
-                    style: TextStyle(color: context.colores.tintaSuave, fontSize: 12),
+                    style: TextStyle(
+                      color: context.colores.tintaSuave,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ],
@@ -332,8 +410,18 @@ class _Fila extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-        leading: Icon(icono, color: context.colores.primario),
-        title: Text(etiqueta, style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
-        subtitle: Text(valor, style: TextStyle(color: context.colores.tinta, fontSize: 15, fontWeight: FontWeight.w600)),
-      );
+    leading: Icon(icono, color: context.colores.primario),
+    title: Text(
+      etiqueta,
+      style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
+    ),
+    subtitle: Text(
+      valor,
+      style: TextStyle(
+        color: context.colores.tinta,
+        fontSize: 15,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
 }

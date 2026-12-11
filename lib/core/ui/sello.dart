@@ -29,12 +29,12 @@ class Sello extends StatelessWidget {
 
   /// Sello "en blanco" para estados vacíos (trazo tenue, sin texto central).
   const Sello.vacio({super.key, this.tamano = 132, this.semilla = 'vacio'})
-      : centro = null,
-        arriba = 'AQUÍ VA TU PRIMER SELLO',
-        abajo = 'TALACHAS',
-        color = null,
-        _vacio = true,
-        etiquetaAccesible = 'Todavía no tienes trabajos verificados';
+    : centro = null,
+      arriba = 'AQUÍ VA TU PRIMER SELLO',
+      abajo = 'TALACHAS',
+      color = null,
+      _vacio = true,
+      etiquetaAccesible = 'Todavía no tienes trabajos verificados';
 
   /// Diámetro en dp.
   final double tamano;
@@ -61,24 +61,28 @@ class Sello extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        label: etiquetaAccesible + (centro == null ? '' : ': $centro'),
-        image: true,
-        child: ExcludeSemantics(
-          child: RepaintBoundary(
-            child: CustomPaint(
-              size: Size.square(tamano),
-              painter: _SelloPainter(
-                semilla: semilla.hashCode,
-                centro: centro,
-                arriba: arriba,
-                abajo: abajo,
-                color: color ?? (_vacio ? context.colores.borde : context.colores.sello),
-                estilo: AppTheme.rotulo(const TextStyle(fontWeight: FontWeight.w800)),
-              ),
+    label: etiquetaAccesible + (centro == null ? '' : ': $centro'),
+    image: true,
+    child: ExcludeSemantics(
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size.square(tamano),
+          painter: _SelloPainter(
+            semilla: semilla.hashCode,
+            centro: centro,
+            arriba: arriba,
+            abajo: abajo,
+            color:
+                color ??
+                (_vacio ? context.colores.borde : context.colores.sello),
+            estilo: AppTheme.rotulo(
+              const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _SelloPainter extends CustomPainter {
@@ -145,7 +149,10 @@ class _SelloPainter extends CustomPainter {
       );
     } else {
       final tp = TextPainter(
-        text: TextSpan(text: centro, style: estilo.copyWith(color: color, fontSize: r * 0.5, height: 1)),
+        text: TextSpan(
+          text: centro,
+          style: estilo.copyWith(color: color, fontSize: r * 0.5, height: 1),
+        ),
         textDirection: TextDirection.ltr,
       )..layout(maxWidth: r * 1.2);
       tp.paint(canvas, Offset(-tp.width / 2, -tp.height / 2));
@@ -156,7 +163,11 @@ class _SelloPainter extends CustomPainter {
     for (var i = 0; i < 70; i++) {
       final a = azar.nextDouble() * 2 * pi;
       final d = sqrt(azar.nextDouble()) * r;
-      canvas.drawCircle(Offset(cos(a) * d, sin(a) * d), r * (0.008 + azar.nextDouble() * 0.028), borra);
+      canvas.drawCircle(
+        Offset(cos(a) * d, sin(a) * d),
+        r * (0.008 + azar.nextDouble() * 0.028),
+        borra,
+      );
     }
 
     canvas
@@ -165,16 +176,31 @@ class _SelloPainter extends CustomPainter {
   }
 
   /// Escribe [texto] siguiendo el círculo de radio [radio].
-  void _arco(Canvas canvas, String texto, {required double radio, required double tamano, required bool superior}) {
+  void _arco(
+    Canvas canvas,
+    String texto, {
+    required double radio,
+    required double tamano,
+    required bool superior,
+  }) {
     final letras = [
       for (final c in texto.split(''))
         TextPainter(
-          text: TextSpan(text: c, style: estilo.copyWith(color: color, fontSize: tamano, height: 1, letterSpacing: 0)),
+          text: TextSpan(
+            text: c,
+            style: estilo.copyWith(
+              color: color,
+              fontSize: tamano,
+              height: 1,
+              letterSpacing: 0,
+            ),
+          ),
           textDirection: TextDirection.ltr,
         )..layout(),
     ];
     final espacio = tamano * 0.12;
-    final total = letras.fold<double>(0, (s, l) => s + l.width + espacio) - espacio;
+    final total =
+        letras.fold<double>(0, (s, l) => s + l.width + espacio) - espacio;
     // Nunca más de ~150° de arco: si no cabe, se comprime el espaciado.
     final barrido = min(total / radio, 150 * pi / 180);
     final escala = barrido / (total / radio);
@@ -182,7 +208,9 @@ class _SelloPainter extends CustomPainter {
     var recorrido = 0.0;
     for (final l in letras) {
       final centroLetra = (recorrido + l.width / 2) * escala / radio;
-      final angulo = superior ? -barrido / 2 + centroLetra : barrido / 2 - centroLetra;
+      final angulo = superior
+          ? -barrido / 2 + centroLetra
+          : barrido / 2 - centroLetra;
       canvas
         ..save()
         ..rotate(angulo)
@@ -195,5 +223,8 @@ class _SelloPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SelloPainter old) =>
-      old.semilla != semilla || old.centro != centro || old.color != color || old.arriba != arriba;
+      old.semilla != semilla ||
+      old.centro != centro ||
+      old.color != color ||
+      old.arriba != arriba;
 }

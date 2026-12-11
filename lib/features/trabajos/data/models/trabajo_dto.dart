@@ -33,10 +33,12 @@ abstract class TrabajoDto with _$TrabajoDto {
   const TrabajoDto._();
 
   /// Deserializa una fila de PostgREST.
-  factory TrabajoDto.fromJson(Map<String, dynamic> json) => _$TrabajoDtoFromJson(json);
+  factory TrabajoDto.fromJson(Map<String, dynamic> json) =>
+      _$TrabajoDtoFromJson(json);
 
   /// Construye el DTO desde la entidad de dominio.
-  factory TrabajoDto.fromEntity(Trabajo t, {required String trabajadorId}) => TrabajoDto(
+  factory TrabajoDto.fromEntity(Trabajo t, {required String trabajadorId}) =>
+      TrabajoDto(
         id: t.id,
         trabajadorId: trabajadorId,
         titulo: t.titulo.trim(),
@@ -74,10 +76,12 @@ abstract class FotoDto with _$FotoDto {
   }) = _FotoDto;
 
   /// Deserializa una fila de PostgREST.
-  factory FotoDto.fromJson(Map<String, dynamic> json) => _$FotoDtoFromJson(json);
+  factory FotoDto.fromJson(Map<String, dynamic> json) =>
+      _$FotoDtoFromJson(json);
 
   /// Construye el DTO desde la entidad de dominio.
-  factory FotoDto.fromEntity(FotoEvidencia f, {required String trabajadorId}) => FotoDto(
+  factory FotoDto.fromEntity(FotoEvidencia f, {required String trabajadorId}) =>
+      FotoDto(
         id: f.id,
         trabajoId: f.trabajoId,
         trabajadorId: trabajadorId,
@@ -97,9 +101,9 @@ abstract class FotoDto with _$FotoDto {
 extension GeoSelloJson on GeoSello {
   /// Mapa con nombres de columna de base de datos.
   Map<String, Object?> toColumnas({String sufijo = 'capturado_en'}) => {
-        'latitud': latitud,
-        'longitud': longitud,
-        'precision_m': precisionM,
-        sufijo: capturadoEn.toUtc().toIso8601String(),
-      };
+    'latitud': latitud,
+    'longitud': longitud,
+    'precision_m': precisionM,
+    sufijo: capturadoEn.toUtc().toIso8601String(),
+  };
 }

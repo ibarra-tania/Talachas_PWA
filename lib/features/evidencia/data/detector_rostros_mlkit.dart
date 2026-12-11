@@ -17,12 +17,12 @@ DetectorRostros crearDetectorRostros() => DetectorRostrosMlKit();
 class DetectorRostrosMlKit implements DetectorRostros {
   /// Crea el detector.
   DetectorRostrosMlKit()
-      : _detector = FaceDetector(
-          options: FaceDetectorOptions(
-            performanceMode: FaceDetectorMode.accurate,
-            minFaceSize: 0.05,
-          ),
-        );
+    : _detector = FaceDetector(
+        options: FaceDetectorOptions(
+          performanceMode: FaceDetectorMode.accurate,
+          minFaceSize: 0.05,
+        ),
+      );
 
   final FaceDetector _detector;
 
@@ -30,10 +30,16 @@ class DetectorRostrosMlKit implements DetectorRostros {
   Future<Result<List<Rect>>> detectar(String ruta) async {
     try {
       // fromFilePath respeta la orientación EXIF: las cajas quedan en la foto enderezada.
-      final rostros = await _detector.processImage(InputImage.fromFilePath(ruta));
+      final rostros = await _detector.processImage(
+        InputImage.fromFilePath(ruta),
+      );
       return Ok([for (final r in rostros) r.boundingBox]);
     } on Object {
-      return const Err(CacheFailure('No pudimos revisar si hay rostros. Toma la foto de nuevo.'));
+      return const Err(
+        CacheFailure(
+          'No pudimos revisar si hay rostros. Toma la foto de nuevo.',
+        ),
+      );
     }
   }
 

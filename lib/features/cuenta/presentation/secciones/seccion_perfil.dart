@@ -21,7 +21,12 @@ import '../../data/cuenta_repository.dart';
 /// y el WhatsApp privado. Un solo botón guarda todo.
 class SeccionPerfil extends StatefulWidget {
   /// Crea la sección.
-  const SeccionPerfil({super.key, required this.perfil, this.alGuardar, this.enOnboarding = false});
+  const SeccionPerfil({
+    super.key,
+    required this.perfil,
+    this.alGuardar,
+    this.enOnboarding = false,
+  });
 
   /// Perfil cargado.
   final MiPerfil perfil;
@@ -41,7 +46,9 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
   final _perfiles = sl<MiPerfilRepository>();
   final _cuenta = sl<CuentaRepository>();
   final _form = GlobalKey<FormState>();
-  late final _nombre = TextEditingController(text: _generico ? '' : widget.perfil.nombre);
+  late final _nombre = TextEditingController(
+    text: _generico ? '' : widget.perfil.nombre,
+  );
   late final _colonia = TextEditingController(text: widget.perfil.colonia);
   late final _municipio = TextEditingController(text: widget.perfil.municipio);
   late final _bio = TextEditingController(text: widget.perfil.bio);
@@ -51,7 +58,8 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
   String? _telefonoGuardado;
   bool _guardando = false;
 
-  bool get _generico => widget.perfil.pendientes.contains('Escribe tu nombre real o de negocio');
+  bool get _generico =>
+      widget.perfil.pendientes.contains('Escribe tu nombre real o de negocio');
 
   @override
   void initState() {
@@ -89,8 +97,14 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
             'y vuelven a verse si regresas a "Soy maestro".',
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Cambiar a cliente')),
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: const Text('Cambiar a cliente'),
+            ),
           ],
         ),
       );
@@ -103,7 +117,11 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
     if (!_form.currentState!.validate()) return;
     final esMaestro = _rol == RolCuenta.trabajador;
     if (esMaestro && _oficio == null) {
-      Avisos.mostrar(context, 'Elige tu oficio para aparecer en el directorio.', tipo: TipoAviso.error);
+      Avisos.mostrar(
+        context,
+        'Elige tu oficio para aparecer en el directorio.',
+        tipo: TipoAviso.error,
+      );
       return;
     }
     setState(() => _guardando = true);
@@ -119,7 +137,9 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
         bio: esMaestro ? _bio.text : null,
       );
     }
-    final telefonoNuevo = _telefono.text.trim().isEmpty ? null : normalizarTelefono(_telefono.text);
+    final telefonoNuevo = _telefono.text.trim().isEmpty
+        ? null
+        : normalizarTelefono(_telefono.text);
     if (r.isOk && telefonoNuevo != _telefonoGuardado) {
       r = await _cuenta.guardarTelefono(_telefono.text);
       if (r case Ok(:final String? value)) _telefonoGuardado = value;
@@ -129,7 +149,8 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
     setState(() => _guardando = false);
     switch (r) {
       case Ok():
-        if (!widget.enOnboarding) Avisos.mostrar(context, 'Perfil guardado', tipo: TipoAviso.exito);
+        if (!widget.enOnboarding)
+          Avisos.mostrar(context, 'Perfil guardado', tipo: TipoAviso.exito);
         widget.alGuardar?.call();
       case Err(:final failure):
         Avisos.fallo(context, failure);
@@ -180,12 +201,16 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
               spacing: Espacio.s1,
               runSpacing: Espacio.s1,
               children: [
-                for (final MapEntry(key: llave, value: nombre) in oficios.entries)
+                for (final MapEntry(key: llave, value: nombre)
+                    in oficios.entries)
                   ChoiceChip(
                     label: Text(nombre),
                     selected: _oficio == llave,
                     showCheckmark: false,
-                    labelStyle: TextStyle(fontWeight: FontWeight.w600, color: _oficio == llave ? c.fondo : c.tinta),
+                    labelStyle: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: _oficio == llave ? c.fondo : c.tinta,
+                    ),
                     onSelected: (_) => setState(() => _oficio = llave),
                   ),
               ],
@@ -200,7 +225,10 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
                   controller: _colonia,
                   textCapitalization: TextCapitalization.words,
                   maxLength: 80,
-                  decoration: const InputDecoration(labelText: 'Colonia', counterText: ''),
+                  decoration: const InputDecoration(
+                    labelText: 'Colonia',
+                    counterText: '',
+                  ),
                 ),
               ),
               const SizedBox(width: Espacio.s2),
@@ -209,7 +237,10 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
                   controller: _municipio,
                   textCapitalization: TextCapitalization.words,
                   maxLength: 80,
-                  decoration: const InputDecoration(labelText: 'Municipio o alcaldía', counterText: ''),
+                  decoration: const InputDecoration(
+                    labelText: 'Municipio o alcaldía',
+                    counterText: '',
+                  ),
                 ),
               ),
             ],
@@ -246,7 +277,9 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
               labelText: 'Número de WhatsApp',
               hintText: '55 1234 5678',
               prefixIcon: const Icon(Icons.chat_outlined),
-              helperText: vistaPrevia == null ? 'A 10 dígitos. Si no es de México, empieza con +.' : 'Se guardará como ${formatearTelefono(vistaPrevia)}',
+              helperText: vistaPrevia == null
+                  ? 'A 10 dígitos. Si no es de México, empieza con +.'
+                  : 'Se guardará como ${formatearTelefono(vistaPrevia)}',
             ),
             validator: (v) => validarTelefono(v),
           ),
@@ -255,7 +288,7 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
             icono: Icons.lock_outline_rounded,
             texto: esMaestro
                 ? 'Tu número nunca se escribe en tu perfil. Si en Privacidad activas el botón de WhatsApp, '
-                    'el cliente lo ve solo al abrir el chat contigo.'
+                      'el cliente lo ve solo al abrir el chat contigo.'
                 : 'Solo lo usamos para que el maestro te responda cuando le pidas una cotización.',
           ),
           const SizedBox(height: Espacio.s4),
@@ -264,7 +297,13 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
             child: FilledButton(
               onPressed: _guardando ? null : _guardar,
               style: FilledButton.styleFrom(minimumSize: const Size(200, 52)),
-              child: Text(_guardando ? 'Guardando…' : (widget.enOnboarding ? 'Guardar y seguir' : 'Guardar cambios')),
+              child: Text(
+                _guardando
+                    ? 'Guardando…'
+                    : (widget.enOnboarding
+                          ? 'Guardar y seguir'
+                          : 'Guardar cambios'),
+              ),
             ),
           ),
         ],
@@ -280,9 +319,9 @@ class _Bloque extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: Espacio.s2),
-        child: Text(texto, style: Theme.of(context).textTheme.titleMedium),
-      );
+    padding: const EdgeInsets.only(bottom: Espacio.s2),
+    child: Text(texto, style: Theme.of(context).textTheme.titleMedium),
+  );
 }
 
 /// Barra de avance con lo que falta, en palabras.
@@ -301,7 +340,9 @@ class _Avance extends StatelessWidget {
         children: [
           Icon(Icons.check_circle_rounded, color: c.sello),
           const SizedBox(width: Espacio.s1),
-          Expanded(child: Text('Tu perfil está completo.', style: t.bodyMedium)),
+          Expanded(
+            child: Text('Tu perfil está completo.', style: t.bodyMedium),
+          ),
         ],
       );
     }
@@ -334,7 +375,10 @@ class _Avance extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Espacio.s1),
-          Text('Falta: ${perfil.pendientes.map((p) => p.toLowerCase()).join('; ')}.', style: t.bodySmall),
+          Text(
+            'Falta: ${perfil.pendientes.map((p) => p.toLowerCase()).join('; ')}.',
+            style: t.bodySmall,
+          ),
         ],
       ),
     );
@@ -361,7 +405,11 @@ class _AvatarEditableState extends State<AvatarEditable> {
       imagen = await sl<PuenteWeb>().elegirImagen();
     } on FormatException {
       if (mounted) {
-        Avisos.mostrar(context, 'No pudimos leer esa imagen. Usa una foto JPG o PNG.', tipo: TipoAviso.error);
+        Avisos.mostrar(
+          context,
+          'No pudimos leer esa imagen. Usa una foto JPG o PNG.',
+          tipo: TipoAviso.error,
+        );
       }
       return;
     }
@@ -422,7 +470,9 @@ class _AvatarEditableState extends State<AvatarEditable> {
                         color: c.fondo.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(lado * 0.28),
                       ),
-                      child: const Center(child: CircularProgressIndicator(strokeWidth: 2.5)),
+                      child: const Center(
+                        child: CircularProgressIndicator(strokeWidth: 2.5),
+                      ),
                     ),
                 ],
               ),
@@ -439,13 +489,22 @@ class _AvatarEditableState extends State<AvatarEditable> {
                       OutlinedButton.icon(
                         onPressed: _subiendo ? null : _cambiar,
                         icon: const Icon(Icons.photo_camera_outlined, size: 20),
-                        label: Text(url == null ? 'Subir foto' : 'Cambiar foto'),
+                        label: Text(
+                          url == null ? 'Subir foto' : 'Cambiar foto',
+                        ),
                       ),
-                      if (url != null) TextButton(onPressed: _subiendo ? null : _quitar, child: const Text('Quitar')),
+                      if (url != null)
+                        TextButton(
+                          onPressed: _subiendo ? null : _quitar,
+                          child: const Text('Quitar'),
+                        ),
                     ],
                   ),
                   const SizedBox(height: Espacio.s1),
-                  Text('Una foto de tu cara o de tu logo. Se recorta en cuadrado.', style: t.bodySmall),
+                  Text(
+                    'Una foto de tu cara o de tu logo. Se recorta en cuadrado.',
+                    style: t.bodySmall,
+                  ),
                 ],
               ),
             ),

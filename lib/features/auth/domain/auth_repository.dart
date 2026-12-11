@@ -51,13 +51,22 @@ abstract interface class AuthRepository {
   Future<Result<void>> enviarOtpSms(String telefonoE164);
 
   /// Verifica el OTP de 6 dígitos y crea la sesión.
-  Future<Result<void>> verificarOtpSms({required String telefonoE164, required String codigo});
+  Future<Result<void>> verificarOtpSms({
+    required String telefonoE164,
+    required String codigo,
+  });
 
   /// Envía un enlace mágico a [correo] que regresa a [redireccion].
-  Future<Result<void>> enviarEnlaceCorreo({required String correo, required Uri redireccion});
+  Future<Result<void>> enviarEnlaceCorreo({
+    required String correo,
+    required Uri redireccion,
+  });
 
   /// Entra con correo y contraseña.
-  Future<Result<void>> entrarConCorreo({required String correo, required String contrasena});
+  Future<Result<void>> entrarConCorreo({
+    required String correo,
+    required String contrasena,
+  });
 
   /// Crea la cuenta. [redireccion] es a donde vuelve el enlace de confirmación.
   Future<Result<ResultadoRegistro>> registrar({
@@ -69,7 +78,10 @@ abstract interface class AuthRepository {
   });
 
   /// Envía el enlace para restablecer la contraseña.
-  Future<Result<void>> enviarRecuperacion({required String correo, required Uri redireccion});
+  Future<Result<void>> enviarRecuperacion({
+    required String correo,
+    required Uri redireccion,
+  });
 
   /// Cambia la contraseña de la sesión actual (también tras abrir el enlace).
   Future<Result<void>> cambiarContrasena(String nueva);

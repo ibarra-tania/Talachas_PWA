@@ -19,10 +19,10 @@ class ServicioConectividad {
     Connectivity? connectivity,
     http.Client? httpClient,
     this.timeoutSonda = const Duration(seconds: 3),
-  })  : _sondaUrl = sondaUrl,
-        _anonKey = anonKey,
-        _connectivity = connectivity ?? Connectivity(),
-        _http = httpClient ?? http.Client();
+  }) : _sondaUrl = sondaUrl,
+       _anonKey = anonKey,
+       _connectivity = connectivity ?? Connectivity(),
+       _http = httpClient ?? http.Client();
 
   final Uri _sondaUrl;
   final String _anonKey;
@@ -57,7 +57,9 @@ class ServicioConectividad {
 
   Future<void> _evaluar(List<ConnectivityResult> resultados) async {
     final hayInterfaz = resultados.any((r) => r != ConnectivityResult.none);
-    final nuevo = hayInterfaz && await _sondear() ? EstadoRed.enLinea : EstadoRed.sinConexion;
+    final nuevo = hayInterfaz && await _sondear()
+        ? EstadoRed.enLinea
+        : EstadoRed.sinConexion;
     if (nuevo != _actual || !_evaluadoAlMenosUnaVez) {
       _evaluadoAlMenosUnaVez = true;
       _actual = nuevo;
@@ -67,7 +69,9 @@ class ServicioConectividad {
 
   Future<bool> _sondear() async {
     try {
-      final r = await _http.get(_sondaUrl, headers: {'apikey': _anonKey}).timeout(timeoutSonda);
+      final r = await _http
+          .get(_sondaUrl, headers: {'apikey': _anonKey})
+          .timeout(timeoutSonda);
       return r.statusCode < 500;
     } on Object {
       return false;

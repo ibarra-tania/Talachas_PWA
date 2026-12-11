@@ -33,7 +33,8 @@ void main() {
     when(() => red.iniciar()).thenAnswer((_) async {});
     when(() => red.actual).thenReturn(EstadoRed.sinConexion);
     when(() => cola.observarPendientes()).thenAnswer((_) => colaCtrl.stream);
-    when(() => sincronizar()).thenAnswer((_) async => const ReporteSync(enviados: 2));
+    when(() => sincronizar())
+        .thenAnswer((_) async => const ReporteSync(enviados: 2));
   });
 
   tearDown(() async {
@@ -42,12 +43,12 @@ void main() {
   });
 
   SyncBloc crear() => SyncBloc(
-        red: red,
-        cola: cola,
-        sincronizar: sincronizar,
-        intervaloReintento: const Duration(hours: 1),
-        reloj: () => DateTime.utc(2026, 11, 2),
-      );
+    red: red,
+    cola: cola,
+    sincronizar: sincronizar,
+    intervaloReintento: const Duration(hours: 1),
+    reloj: () => DateTime.utc(2026, 11, 2),
+  );
 
   group('SyncBloc', () {
     blocTest<SyncBloc, SyncState>(
@@ -86,7 +87,11 @@ void main() {
       expect: () => [
         const SyncState(pendientes: 2),
         const SyncState(red: EstadoRed.enLinea, pendientes: 2),
-        const SyncState(red: EstadoRed.enLinea, pendientes: 2, fase: FaseSync.sincronizando),
+        const SyncState(
+          red: EstadoRed.enLinea,
+          pendientes: 2,
+          fase: FaseSync.sincronizando,
+        ),
         SyncState(
           red: EstadoRed.enLinea,
           pendientes: 0,
@@ -116,7 +121,10 @@ void main() {
     blocTest<SyncBloc, SyncState>(
       'reporta fallos parciales con la fase conErrores',
       build: () {
-        when(() => sincronizar()).thenAnswer((_) async => const ReporteSync(enviados: 1, fallidos: 1, restantes: 1));
+        when(() => sincronizar()).thenAnswer(
+          (_) async =>
+              const ReporteSync(enviados: 1, fallidos: 1, restantes: 1),
+        );
         return crear();
       },
       seed: () => const SyncState(red: EstadoRed.enLinea, pendientes: 2),

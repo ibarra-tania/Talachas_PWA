@@ -16,10 +16,10 @@ enum EstadoTrabajo {
 
   /// Convierte el valor del enum de PostgreSQL.
   static EstadoTrabajo desdeDb(String v) => switch (v) {
-        'verificado' => EstadoTrabajo.verificado,
-        'en_revision' => EstadoTrabajo.enRevision,
-        _ => EstadoTrabajo.pendienteConfirmacion,
-      };
+    'verificado' => EstadoTrabajo.verificado,
+    'en_revision' => EstadoTrabajo.enRevision,
+    _ => EstadoTrabajo.pendienteConfirmacion,
+  };
 }
 
 /// Estado del trabajo respecto a la nube (solo existe en el dispositivo).
@@ -84,20 +84,34 @@ class Trabajo extends Equatable {
   final EstadoSync estadoSync;
 
   /// Copia con cambios.
-  Trabajo copyWith({EstadoTrabajo? estado, EstadoSync? estadoSync, List<FotoEvidencia>? fotos}) => Trabajo(
-        id: id,
-        titulo: titulo,
-        descripcion: descripcion,
-        oficio: oficio,
-        colonia: colonia,
-        municipio: municipio,
-        sello: sello,
-        fotos: fotos ?? this.fotos,
-        estado: estado ?? this.estado,
-        estadoSync: estadoSync ?? this.estadoSync,
-      );
+  Trabajo copyWith({
+    EstadoTrabajo? estado,
+    EstadoSync? estadoSync,
+    List<FotoEvidencia>? fotos,
+  }) => Trabajo(
+    id: id,
+    titulo: titulo,
+    descripcion: descripcion,
+    oficio: oficio,
+    colonia: colonia,
+    municipio: municipio,
+    sello: sello,
+    fotos: fotos ?? this.fotos,
+    estado: estado ?? this.estado,
+    estadoSync: estadoSync ?? this.estadoSync,
+  );
 
   @override
-  List<Object?> get props =>
-      [id, titulo, descripcion, oficio, colonia, municipio, sello, fotos, estado, estadoSync];
+  List<Object?> get props => [
+    id,
+    titulo,
+    descripcion,
+    oficio,
+    colonia,
+    municipio,
+    sello,
+    fotos,
+    estado,
+    estadoSync,
+  ];
 }

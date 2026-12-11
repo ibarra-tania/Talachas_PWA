@@ -45,7 +45,9 @@ class _LandingPageState extends State<LandingPage> {
     if (ctx == null) return;
     Scrollable.ensureVisible(
       ctx,
-      duration: context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 420),
+      duration: context.sinAnimaciones
+          ? Duration.zero
+          : const Duration(milliseconds: 420),
       curve: Curves.easeInOutCubic,
     );
   }
@@ -68,10 +70,20 @@ class _LandingPageState extends State<LandingPage> {
               ],
               acciones: [
                 if (sesion.autenticado)
-                  TextButton(onPressed: () => context.go('/cuenta'), child: const Text('Mi cuenta'))
+                  TextButton(
+                    onPressed: () => context.go('/cuenta'),
+                    child: const Text('Mi cuenta'),
+                  )
                 else
-                  TextButton(onPressed: () => context.go('/entrar'), child: const Text('Entrar')),
-                BotonDescarga(estilo: compacto ? EstiloBotonDescarga.icono : EstiloBotonDescarga.contorno),
+                  TextButton(
+                    onPressed: () => context.go('/entrar'),
+                    child: const Text('Entrar'),
+                  ),
+                BotonDescarga(
+                  estilo: compacto
+                      ? EstiloBotonDescarga.icono
+                      : EstiloBotonDescarga.contorno,
+                ),
               ],
             ),
           ),

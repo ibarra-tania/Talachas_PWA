@@ -32,7 +32,8 @@ class ConfirmarServicioPage extends StatelessWidget {
     return BlocProvider(
       create: (_) {
         final cubit = sl<ConfirmarServicioCubit>();
-        if (token != null && sl<AuthRepository>().autenticado) unawaited(cubit.conToken(token!));
+        if (token != null && sl<AuthRepository>().autenticado)
+          unawaited(cubit.conToken(token!));
         return cubit;
       },
       child: Scaffold(
@@ -72,46 +73,60 @@ class _Contenido extends StatelessWidget {
           if (s.error != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text(s.error!.mensaje, style: TextStyle(color: context.colores.peligro)),
+              child: Text(
+                s.error!.mensaje,
+                style: TextStyle(color: context.colores.peligro),
+              ),
             ),
         ];
 
         return AnimatedSwitcher(
-          duration: context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 300),
+          duration: context.sinAnimaciones
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
           child: switch (s.fase) {
             FaseConfirmar.enviando => const Padding(
-                key: ValueKey('env'),
-                padding: EdgeInsets.all(48),
-                child: Center(child: CircularProgressIndicator()),
-              ),
+              key: ValueKey('env'),
+              padding: EdgeInsets.all(48),
+              child: Center(child: CircularProgressIndicator()),
+            ),
             FaseConfirmar.resuelto || FaseConfirmar.resenado => Column(
-                key: const ValueKey('res'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ...hijos,
-                  _TarjetaResultado(respuesta: s.respuesta!),
-                  if (s.fase == FaseConfirmar.resenado)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 16),
-                      child: Text('¡Gracias! Tu reseña ya es pública.', textAlign: TextAlign.center),
-                    )
-                  else if (s.puedeResenar)
-                    _FormularioResena(onEnviar: (e, c) => cubit.resenar(estrellas: e, comentario: c)),
-                ],
-              ),
+              key: const ValueKey('res'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ...hijos,
+                _TarjetaResultado(respuesta: s.respuesta!),
+                if (s.fase == FaseConfirmar.resenado)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 16),
+                    child: Text(
+                      '¡Gracias! Tu reseña ya es pública.',
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                else if (s.puedeResenar)
+                  _FormularioResena(
+                    onEnviar: (e, c) =>
+                        cubit.resenar(estrellas: e, comentario: c),
+                  ),
+              ],
+            ),
             FaseConfirmar.inicial => Column(
-                key: const ValueKey('ini'),
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ...hijos,
-                  if (slug != null)
-                    _EntradaOtp(onEnviar: (otp) => cubit.conOtp(slug!, otp))
-                  else if (token != null)
-                    FilledButton(onPressed: () => cubit.conToken(token!), child: const Text('Confirmar trabajo'))
-                  else
-                    _Escaner(onToken: cubit.conToken),
-                ],
-              ),
+              key: const ValueKey('ini'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ...hijos,
+                if (slug != null)
+                  _EntradaOtp(onEnviar: (otp) => cubit.conOtp(slug!, otp))
+                else if (token != null)
+                  FilledButton(
+                    onPressed: () => cubit.conToken(token!),
+                    child: const Text('Confirmar trabajo'),
+                  )
+                else
+                  _Escaner(onToken: cubit.conToken),
+              ],
+            ),
           },
         );
       },
@@ -138,7 +153,11 @@ class _TarjetaResultado extends StatelessWidget {
               color: ok ? context.colores.sello : context.colores.ladrillo,
             ),
             const SizedBox(height: 12),
-            Text(respuesta.resultado.mensaje, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              respuesta.resultado.mensaje,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ],
         ),
       ),
@@ -172,7 +191,10 @@ class _FormularioResenaState extends State<_FormularioResena> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('¿Cómo quedó el trabajo?', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            '¿Cómo quedó el trabajo?',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -182,7 +204,12 @@ class _FormularioResenaState extends State<_FormularioResena> {
                   iconSize: 40,
                   tooltip: '$i de 5 estrellas',
                   onPressed: () => setState(() => _estrellas = i),
-                  icon: Icon(i <= _estrellas ? Icons.star_rounded : Icons.star_outline_rounded, color: context.colores.primario),
+                  icon: Icon(
+                    i <= _estrellas
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
+                    color: context.colores.primario,
+                  ),
                 ),
             ],
           ),
@@ -190,10 +217,14 @@ class _FormularioResenaState extends State<_FormularioResena> {
             controller: _comentario,
             maxLines: 3,
             maxLength: 1000,
-            decoration: const InputDecoration(labelText: 'Comentario (opcional)'),
+            decoration: const InputDecoration(
+              labelText: 'Comentario (opcional)',
+            ),
           ),
           FilledButton(
-            onPressed: _estrellas == 0 ? null : () => widget.onEnviar(_estrellas, _comentario.text),
+            onPressed: _estrellas == 0
+                ? null
+                : () => widget.onEnviar(_estrellas, _comentario.text),
             child: const Text('Publicar reseña'),
           ),
         ],
@@ -233,12 +264,19 @@ class _EntradaOtpState extends State<_EntradaOtp> {
           autofillHints: const [AutofillHints.oneTimeCode],
           maxLength: 6,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 32, letterSpacing: 10, fontWeight: FontWeight.w800),
+          style: const TextStyle(
+            fontSize: 32,
+            letterSpacing: 10,
+            fontWeight: FontWeight.w800,
+          ),
           decoration: const InputDecoration(counterText: ''),
           onSubmitted: widget.onEnviar,
         ),
         const SizedBox(height: 12),
-        FilledButton(onPressed: () => widget.onEnviar(_c.text), child: const Text('Confirmar')),
+        FilledButton(
+          onPressed: () => widget.onEnviar(_c.text),
+          child: const Text('Confirmar'),
+        ),
       ],
     );
   }
@@ -267,7 +305,9 @@ class _EscanerState extends State<_Escaner> {
   void _onDetect(BarcodeCapture captura) {
     if (_leido) return;
     final valor = captura.barcodes.firstOrNull?.rawValue;
-    final token = valor == null ? null : Uri.tryParse(valor)?.pathSegments.lastOrNull;
+    final token = valor == null
+        ? null
+        : Uri.tryParse(valor)?.pathSegments.lastOrNull;
     if (token != null && ConfirmacionQr.formatoToken.hasMatch(token)) {
       _leido = true;
       widget.onToken(token);
@@ -314,7 +354,10 @@ class _AccesoClienteState extends State<_AccesoCliente> {
   }
 
   Future<void> _enviar() async {
-    final r = await sl<AuthRepository>().enviarEnlaceCorreo(correo: _correo.text, redireccion: widget.regreso);
+    final r = await sl<AuthRepository>().enviarEnlaceCorreo(
+      correo: _correo.text,
+      redireccion: widget.regreso,
+    );
     setState(() {
       _enviado = r.isOk;
       _error = r.isOk ? null : 'Revisa el correo e intenta de nuevo.';
@@ -327,14 +370,19 @@ class _AccesoClienteState extends State<_AccesoCliente> {
       return const Card(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Te enviamos un enlace. Ábrelo desde este celular para confirmar el trabajo.'),
+          child: Text(
+            'Te enviamos un enlace. Ábrelo desde este celular para confirmar el trabajo.',
+          ),
         ),
       );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Antes de confirmar, dinos quién eres', style: Theme.of(context).textTheme.titleLarge),
+        Text(
+          'Antes de confirmar, dinos quién eres',
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
         const SizedBox(height: 8),
         Text(
           'Solo para evitar confirmaciones falsas. Tu correo nunca se muestra en el perfil del maestro.',
@@ -349,7 +397,10 @@ class _AccesoClienteState extends State<_AccesoCliente> {
           onSubmitted: (_) => _enviar(),
         ),
         const SizedBox(height: 12),
-        FilledButton(onPressed: _enviar, child: const Text('Enviarme el enlace')),
+        FilledButton(
+          onPressed: _enviar,
+          child: const Text('Enviarme el enlace'),
+        ),
       ],
     );
   }

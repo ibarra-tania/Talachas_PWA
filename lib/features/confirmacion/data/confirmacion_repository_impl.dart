@@ -14,7 +14,8 @@ import '../domain/repositories/confirmacion_repository.dart';
 /// Implementación con Supabase RPC + Edge Function + Realtime.
 class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
   /// Crea el repositorio.
-  ConfirmacionRepositoryImpl(this._client, this._puente, {bool? esWeb}) : _esWeb = esWeb ?? kIsWeb;
+  ConfirmacionRepositoryImpl(this._client, this._puente, {bool? esWeb})
+    : _esWeb = esWeb ?? kIsWeb;
 
   final SupabaseClient _client;
   final PuenteWeb _puente;
@@ -24,14 +25,19 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
   Future<Result<ConfirmacionQr>> generar(String trabajoId) async {
     try {
       final fila = await _client
-          .rpc<List<dynamic>>('generar_qr_confirmacion', params: {'p_trabajo_id': trabajoId})
+          .rpc<List<dynamic>>(
+            'generar_qr_confirmacion',
+            params: {'p_trabajo_id': trabajoId},
+          )
           .single();
-      return Ok(ConfirmacionQr(
-        trabajoId: trabajoId,
-        token: fila['token'] as String,
-        otp: fila['otp'] as String,
-        expiraEn: DateTime.parse(fila['expira_en'] as String),
-      ));
+      return Ok(
+        ConfirmacionQr(
+          trabajoId: trabajoId,
+          token: fila['token'] as String,
+          otp: fila['otp'] as String,
+          expiraEn: DateTime.parse(fila['expira_en'] as String),
+        ),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
@@ -49,10 +55,15 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
               event: PostgresChangeEvent.update,
               schema: 'public',
               table: 'confirmaciones_qr',
-              filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'trabajo_id', value: trabajoId),
+              filter: PostgresChangeFilter(
+                type: PostgresChangeFilterType.eq,
+                column: 'trabajo_id',
+                value: trabajoId,
+              ),
               callback: (payload) {
                 final usado = payload.newRecord['usado_en'];
-                if (usado is String && !ctrl.isClosed) ctrl.add(DateTime.parse(usado));
+                if (usado is String && !ctrl.isClosed)
+                  ctrl.add(DateTime.parse(usado));
               },
             )
             .subscribe();
@@ -64,7 +75,8 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
               .eq('trabajo_id', trabajoId)
               .maybeSingle();
           final usado = fila?['usado_en'];
-          if (usado is String && !ctrl.isClosed) ctrl.add(DateTime.parse(usado));
+          if (usado is String && !ctrl.isClosed)
+            ctrl.add(DateTime.parse(usado));
         } on Object {
           // Sin red: Realtime avisará al reconectar.
         }
@@ -77,17 +89,28 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
   }
 
   @override
-  Future<Result<RespuestaConfirmacion>> confirmarConToken(String token) => _confirmar({'token': token});
+  Future<Result<RespuestaConfirmacion>> confirmarConToken(String token) =>
+      _confirmar({'token': token});
 
   @override
-  Future<Result<RespuestaConfirmacion>> confirmarConOtp({required String slug, required String otp}) =>
-      _confirmar({'slug': slug, 'otp': otp});
+  Future<Result<RespuestaConfirmacion>> confirmarConOtp({
+    required String slug,
+    required String otp,
+  }) => _confirmar({'slug': slug, 'otp': otp});
 
-  Future<Result<RespuestaConfirmacion>> _confirmar(Map<String, String> cuerpo) async {
-    if (_client.auth.currentSession == null) return const Err(AuthFailure('Inicia sesión para confirmar.'));
+  Future<Result<RespuestaConfirmacion>> _confirmar(
+    Map<String, String> cuerpo,
+  ) async {
+    if (_client.auth.currentSession == null)
+      return const Err(AuthFailure('Inicia sesión para confirmar.'));
     try {
-      final r = await _client.functions.invoke('confirmar-servicio', body: cuerpo);
-      return Ok(RespuestaConfirmacion.desdeJson(r.data as Map<String, dynamic>));
+      final r = await _client.functions.invoke(
+        'confirmar-servicio',
+        body: cuerpo,
+      );
+      return Ok(
+        RespuestaConfirmacion.desdeJson(r.data as Map<String, dynamic>),
+      );
     } on FunctionException catch (e) {
       // 4xx de negocio: el cuerpo trae el estado.
       final detalles = e.details;
@@ -111,12 +134,17 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
   }
 
   @override
-  Future<Result<void>> publicarResena({required String trabajoId, required int calificacion, String? comentario}) async {
+  Future<Result<void>> publicarResena({
+    required String trabajoId,
+    required int calificacion,
+    String? comentario,
+  }) async {
     try {
       await _client.from('resenas').insert({
         'trabajo_id': trabajoId,
         'calificacion': calificacion,
-        if (comentario != null && comentario.isNotEmpty) 'comentario': comentario,
+        if (comentario != null && comentario.isNotEmpty)
+          'comentario': comentario,
       });
       return const Ok(null);
     } on Object catch (e) {

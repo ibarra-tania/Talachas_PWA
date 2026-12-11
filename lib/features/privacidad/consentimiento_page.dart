@@ -45,13 +45,17 @@ class _ConsentimientoPageState extends State<ConsentimientoPage> {
   void initState() {
     super.initState();
     _scroll.addListener(() {
-      if (!_leido && _scroll.position.extentAfter < 24) setState(() => _leido = true);
+      if (!_leido && _scroll.position.extentAfter < 24)
+        setState(() => _leido = true);
     });
     unawaited(_cargar());
   }
 
   Future<void> _cargar() async {
-    final (r, actual) = await (_repo.avisoVigente(), _repo.consentimientoActual()).wait;
+    final (r, actual) = await (
+      _repo.avisoVigente(),
+      _repo.consentimientoActual(),
+    ).wait;
     if (!mounted) return;
     setState(() {
       switch (r) {
@@ -82,7 +86,12 @@ class _ConsentimientoPageState extends State<ConsentimientoPage> {
   Future<void> _aceptar() async {
     if (_enviando) return; // evita registrar dos veces con un doble toque
     // Cambiar permisos ya otorgados es una acción crítica en la app nativa.
-    if (_yaDecidio && !kIsWeb && !await AccionCritica.confirmar(context, motivo: 'Confirma que eres tú para cambiar tus permisos')) {
+    if (_yaDecidio &&
+        !kIsWeb &&
+        !await AccionCritica.confirmar(
+          context,
+          motivo: 'Confirma que eres tú para cambiar tus permisos',
+        )) {
       return;
     }
     if (!mounted) return;
@@ -120,83 +129,108 @@ class _ConsentimientoPageState extends State<ConsentimientoPage> {
   Widget build(BuildContext context) {
     final aviso = _aviso;
     return Scaffold(
-      appBar: AppBar(title: Text(_yaDecidio ? 'Privacidad y permisos' : 'Aviso de privacidad')),
+      appBar: AppBar(
+        title: Text(
+          _yaDecidio ? 'Privacidad y permisos' : 'Aviso de privacidad',
+        ),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: _error != null
               ? Center(child: Text(_error!))
               : aviso == null
-                  ? const Padding(padding: EdgeInsets.all(24), child: Skeleton(height: 300))
-                  : Column(
-                      children: [
-                        Expanded(
-                          child: Scrollbar(
-                            controller: _scroll,
-                            thumbVisibility: true,
-                            child: SingleChildScrollView(
-                              controller: _scroll,
-                              padding: const EdgeInsets.all(20),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Versión ${aviso.version}', style: TextStyle(color: context.colores.tintaSuave)),
-                                  const SizedBox(height: 12),
-                                  MarkdownSimple(aviso.contenido),
-                                  const SizedBox(height: 24),
-                                  Text('Tú decides', style: Theme.of(context).textTheme.titleLarge),
-                                  SwitchListTile(
-                                    value: _fotos,
-                                    onChanged: (v) => setState(() => _fotos = v),
-                                    title: const Text('Publicar fotos de mis trabajos'),
-                                    subtitle: const Text('Si lo apagas, tus fotos dejan de verse de inmediato.'),
-                                  ),
-                                  SwitchListTile(
-                                    value: _colonia,
-                                    onChanged: (v) => setState(() => _colonia = v),
-                                    title: const Text('Mostrar mi colonia'),
-                                    subtitle: const Text('Nunca mostramos tu domicilio ni tu ubicación exacta.'),
-                                  ),
-                                  SwitchListTile(
-                                    value: _empresas,
-                                    onChanged: (v) => setState(() => _empresas = v),
-                                    title: const Text('Recibir contacto de empresas'),
-                                  ),
-                                  SwitchListTile(
-                                    value: _whatsapp,
-                                    onChanged: (v) => setState(() => _whatsapp = v),
-                                    title: const Text('Recibir mensajes de clientes por WhatsApp'),
-                                    subtitle: const Text(
-                                      'Muestra el botón "Contactar por WhatsApp" en tu perfil. Tu número no aparece en la '
-                                      'página; el cliente lo verá en WhatsApp solo al escribirte.',
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        SafeArea(
-                          top: false,
-                          child: Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: SizedBox(
-                              width: double.infinity,
-                              child: FilledButton(
-                                onPressed: _leido && !_enviando ? _aceptar : null,
-                                child: Text(
-                                  !_leido
-                                      ? 'Lee hasta el final para aceptar'
-                                      : _yaDecidio
-                                          ? 'Guardar mis permisos'
-                                          : 'Acepto el aviso',
+              ? const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Skeleton(height: 300),
+                )
+              : Column(
+                  children: [
+                    Expanded(
+                      child: Scrollbar(
+                        controller: _scroll,
+                        thumbVisibility: true,
+                        child: SingleChildScrollView(
+                          controller: _scroll,
+                          padding: const EdgeInsets.all(20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Versión ${aviso.version}',
+                                style: TextStyle(
+                                  color: context.colores.tintaSuave,
                                 ),
                               ),
+                              const SizedBox(height: 12),
+                              MarkdownSimple(aviso.contenido),
+                              const SizedBox(height: 24),
+                              Text(
+                                'Tú decides',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                              SwitchListTile(
+                                value: _fotos,
+                                onChanged: (v) => setState(() => _fotos = v),
+                                title: const Text(
+                                  'Publicar fotos de mis trabajos',
+                                ),
+                                subtitle: const Text(
+                                  'Si lo apagas, tus fotos dejan de verse de inmediato.',
+                                ),
+                              ),
+                              SwitchListTile(
+                                value: _colonia,
+                                onChanged: (v) => setState(() => _colonia = v),
+                                title: const Text('Mostrar mi colonia'),
+                                subtitle: const Text(
+                                  'Nunca mostramos tu domicilio ni tu ubicación exacta.',
+                                ),
+                              ),
+                              SwitchListTile(
+                                value: _empresas,
+                                onChanged: (v) => setState(() => _empresas = v),
+                                title: const Text(
+                                  'Recibir contacto de empresas',
+                                ),
+                              ),
+                              SwitchListTile(
+                                value: _whatsapp,
+                                onChanged: (v) => setState(() => _whatsapp = v),
+                                title: const Text(
+                                  'Recibir mensajes de clientes por WhatsApp',
+                                ),
+                                subtitle: const Text(
+                                  'Muestra el botón "Contactar por WhatsApp" en tu perfil. Tu número no aparece en la '
+                                  'página; el cliente lo verá en WhatsApp solo al escribirte.',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: _leido && !_enviando ? _aceptar : null,
+                            child: Text(
+                              !_leido
+                                  ? 'Lee hasta el final para aceptar'
+                                  : _yaDecidio
+                                  ? 'Guardar mis permisos'
+                                  : 'Acepto el aviso',
                             ),
                           ),
                         ),
-                      ],
+                      ),
                     ),
+                  ],
+                ),
         ),
       ),
     );

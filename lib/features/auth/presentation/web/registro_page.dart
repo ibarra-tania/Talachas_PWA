@@ -73,18 +73,26 @@ class _RegistroPageState extends State<RegistroPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_correoPorConfirmar != null) return _RevisaTuCorreo(correo: _correoPorConfirmar!);
+    if (_correoPorConfirmar != null)
+      return _RevisaTuCorreo(correo: _correoPorConfirmar!);
     final t = Theme.of(context).textTheme;
     final c = context.colores;
     return MarcoAcceso(
       titulo: 'Crea tu cuenta',
-      pie: const EnlaceAcceso(prefijo: '¿Ya tienes cuenta?', texto: 'Entrar', ruta: '/entrar'),
+      pie: const EnlaceAcceso(
+        prefijo: '¿Ya tienes cuenta?',
+        texto: 'Entrar',
+        ruta: '/entrar',
+      ),
       child: Form(
         key: _form,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SelectorRol(valor: _rol, alCambiar: (r) => setState(() => _rol = r)),
+            SelectorRol(
+              valor: _rol,
+              alCambiar: (r) => setState(() => _rol = r),
+            ),
             const SizedBox(height: Espacio.s3),
             TextFormField(
               controller: _nombre,
@@ -94,8 +102,12 @@ class _RegistroPageState extends State<RegistroPage> {
               autovalidateMode: AutovalidateMode.onUnfocus,
               maxLength: 80,
               decoration: InputDecoration(
-                labelText: _rol == RolCuenta.trabajador ? 'Tu nombre o el de tu negocio' : 'Tu nombre',
-                helperText: _rol == RolCuenta.trabajador ? 'Así te verán tus clientes.' : null,
+                labelText: _rol == RolCuenta.trabajador
+                    ? 'Tu nombre o el de tu negocio'
+                    : 'Tu nombre',
+                helperText: _rol == RolCuenta.trabajador
+                    ? 'Así te verán tus clientes.'
+                    : null,
                 counterText: '',
               ),
               validator: validarNombre,
@@ -103,7 +115,12 @@ class _RegistroPageState extends State<RegistroPage> {
             const SizedBox(height: Espacio.s2),
             CampoCorreo(controlador: _correo),
             const SizedBox(height: Espacio.s2),
-            CampoContrasena(controlador: _contrasena, nueva: true, etiqueta: 'Crea una contraseña', alEnviar: _crear),
+            CampoContrasena(
+              controlador: _contrasena,
+              nueva: true,
+              etiqueta: 'Crea una contraseña',
+              alEnviar: _crear,
+            ),
             const SizedBox(height: Espacio.s3),
             Text(
               'Antes de usar tu cuenta revisarás el aviso de privacidad y decidirás qué se publica.',
@@ -111,7 +128,11 @@ class _RegistroPageState extends State<RegistroPage> {
             ),
             const SizedBox(height: Espacio.s2),
             ErrorFormulario(_error),
-            BotonEnviar(texto: 'Crear cuenta', cargando: _cargando, alTocar: _crear),
+            BotonEnviar(
+              texto: 'Crear cuenta',
+              cargando: _cargando,
+              alTocar: _crear,
+            ),
           ],
         ),
       ),
@@ -136,17 +157,30 @@ class _RevisaTuCorreo extends StatelessWidget {
           Icon(Icons.mark_email_unread_outlined, size: 40, color: c.tinta),
           const SizedBox(height: Espacio.s2),
           Text.rich(
-            TextSpan(children: [
-              const TextSpan(text: 'Te enviamos un enlace a '),
-              TextSpan(text: correo, style: const TextStyle(fontWeight: FontWeight.w600)),
-              const TextSpan(text: '. Ábrelo en este dispositivo para activar tu cuenta.'),
-            ]),
+            TextSpan(
+              children: [
+                const TextSpan(text: 'Te enviamos un enlace a '),
+                TextSpan(
+                  text: correo,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const TextSpan(
+                  text: '. Ábrelo en este dispositivo para activar tu cuenta.',
+                ),
+              ],
+            ),
             style: t.bodyLarge,
           ),
           const SizedBox(height: Espacio.s2),
-          Text('Si no llega en unos minutos, busca en la carpeta de spam o de promociones.', style: t.bodyMedium?.copyWith(color: c.tintaSuave)),
+          Text(
+            'Si no llega en unos minutos, busca en la carpeta de spam o de promociones.',
+            style: t.bodyMedium?.copyWith(color: c.tintaSuave),
+          ),
           const SizedBox(height: Espacio.s4),
-          OutlinedButton(onPressed: () => context.go('/entrar'), child: const Text('Ir a entrar')),
+          OutlinedButton(
+            onPressed: () => context.go('/entrar'),
+            child: const Text('Ir a entrar'),
+          ),
         ],
       ),
     );

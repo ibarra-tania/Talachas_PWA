@@ -37,7 +37,10 @@ class SeccionAjustes extends StatelessWidget {
               _Fila(
                 titulo: 'Contraseña',
                 detalle: 'Cámbiala si crees que alguien más la conoce.',
-                accion: OutlinedButton(onPressed: () => _cambiarContrasena(context), child: const Text('Cambiar')),
+                accion: OutlinedButton(
+                  onPressed: () => _cambiarContrasena(context),
+                  child: const Text('Cambiar'),
+                ),
               ),
           ],
         ),
@@ -51,8 +54,16 @@ class SeccionAjustes extends StatelessWidget {
                 onChanged: (m) => tema.cambiar(m!),
                 child: const Column(
                   children: [
-                    RadioListTile(value: ThemeMode.system, title: Text('Como el sistema'), subtitle: Text('Cambia sola entre claro y oscuro.')),
-                    RadioListTile(value: ThemeMode.light, title: Text('Claro'), subtitle: Text('Se lee mejor a pleno sol.')),
+                    RadioListTile(
+                      value: ThemeMode.system,
+                      title: Text('Como el sistema'),
+                      subtitle: Text('Cambia sola entre claro y oscuro.'),
+                    ),
+                    RadioListTile(
+                      value: ThemeMode.light,
+                      title: Text('Claro'),
+                      subtitle: Text('Se lee mejor a pleno sol.'),
+                    ),
                     RadioListTile(value: ThemeMode.dark, title: Text('Oscuro')),
                   ],
                 ),
@@ -66,12 +77,18 @@ class SeccionAjustes extends StatelessWidget {
             _Fila(
               titulo: 'Qué se publica',
               detalle: 'Fotos de tus trabajos, tu colonia, el botón de WhatsApp y el contacto de empresas.',
-              accion: OutlinedButton(onPressed: () => context.push('/privacidad'), child: const Text('Revisar')),
+              accion: OutlinedButton(
+                onPressed: () => context.push('/privacidad'),
+                child: const Text('Revisar'),
+              ),
             ),
             _Fila(
               titulo: 'Aviso de privacidad',
               detalle: 'Qué datos guardamos, para qué y cómo ejercer tus derechos ARCO.',
-              accion: TextButton(onPressed: () => context.push('/aviso'), child: const Text('Leer')),
+              accion: TextButton(
+                onPressed: () => context.push('/aviso'),
+                child: const Text('Leer'),
+              ),
             ),
           ],
         ),
@@ -81,7 +98,10 @@ class SeccionAjustes extends StatelessWidget {
             _Fila(
               titulo: 'Cerrar sesión',
               detalle: 'Tus datos se quedan guardados en tu cuenta.',
-              accion: OutlinedButton(onPressed: () => _cerrarSesion(context), child: const Text('Cerrar sesión')),
+              accion: OutlinedButton(
+                onPressed: () => _cerrarSesion(context),
+                child: const Text('Cerrar sesión'),
+              ),
             ),
           ],
         ),
@@ -94,7 +114,10 @@ class SeccionAjustes extends StatelessWidget {
               detalle: 'Se borran tu perfil, trabajos, fotos, reseñas y direcciones. No se puede deshacer.',
               accion: OutlinedButton(
                 onPressed: () => _eliminar(context),
-                style: OutlinedButton.styleFrom(foregroundColor: c.peligro, side: BorderSide(color: c.peligro)),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: c.peligro,
+                  side: BorderSide(color: c.peligro),
+                ),
                 child: const Text('Eliminar cuenta'),
               ),
             ),
@@ -112,8 +135,12 @@ class SeccionAjustes extends StatelessWidget {
   }
 
   Future<void> _cambiarContrasena(BuildContext context) async {
-    final ok = await showDialog<bool>(context: context, builder: (_) => const _DialogoContrasena());
-    if (ok == true && context.mounted) Avisos.mostrar(context, 'Contraseña actualizada', tipo: TipoAviso.exito);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (_) => const _DialogoContrasena(),
+    );
+    if (ok == true && context.mounted)
+      Avisos.mostrar(context, 'Contraseña actualizada', tipo: TipoAviso.exito);
   }
 
   Future<void> _eliminar(BuildContext context) async {
@@ -129,19 +156,33 @@ class SeccionAjustes extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Se borran tu perfil, tus trabajos, fotos, reseñas y direcciones. No se puede deshacer.'),
+                const Text(
+                  'Se borran tu perfil, tus trabajos, fotos, reseñas y direcciones. No se puede deshacer.',
+                ),
                 const SizedBox(height: Espacio.s2),
                 const Text('Escribe ELIMINAR para confirmar.'),
                 const SizedBox(height: Espacio.s1),
-                TextField(controller: ctrl, autofocus: true, onChanged: (_) => set(() {})),
+                TextField(
+                  controller: ctrl,
+                  autofocus: true,
+                  onChanged: (_) => set(() {}),
+                ),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: const Text('Cancelar'),
+            ),
             FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: context.colores.peligro, foregroundColor: context.colores.sobrePrimario),
-              onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR' ? () => Navigator.pop(c, true) : null,
+              style: FilledButton.styleFrom(
+                backgroundColor: context.colores.peligro,
+                foregroundColor: context.colores.sobrePrimario,
+              ),
+              onPressed: ctrl.text.trim().toUpperCase() == 'ELIMINAR'
+                  ? () => Navigator.pop(c, true)
+                  : null,
               child: const Text('Eliminar cuenta'),
             ),
           ],
@@ -165,7 +206,11 @@ class SeccionAjustes extends StatelessWidget {
 }
 
 class _Grupo extends StatelessWidget {
-  const _Grupo({required this.titulo, required this.filas, this.peligro = false});
+  const _Grupo({
+    required this.titulo,
+    required this.filas,
+    this.peligro = false,
+  });
 
   final String titulo;
   final List<Widget> filas;
@@ -180,13 +225,18 @@ class _Grupo extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(titulo, style: t.titleMedium?.copyWith(color: peligro ? c.peligro : null)),
+          Text(
+            titulo,
+            style: t.titleMedium?.copyWith(color: peligro ? c.peligro : null),
+          ),
           const SizedBox(height: Espacio.s1),
           Container(
             decoration: BoxDecoration(
               color: c.superficie,
               borderRadius: BorderRadius.circular(Radios.ficha),
-              border: Border.all(color: peligro ? c.peligro.withValues(alpha: 0.5) : c.borde),
+              border: Border.all(
+                color: peligro ? c.peligro.withValues(alpha: 0.5) : c.borde,
+              ),
             ),
             child: Column(
               children: [
@@ -274,25 +324,36 @@ class _DialogoContrasenaState extends State<_DialogoContrasena> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-        title: const Text('Cambiar contraseña'),
-        content: SizedBox(
-          width: 400,
-          child: Form(
-            key: _form,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                CampoContrasena(controlador: _nueva, nueva: true, etiqueta: 'Contraseña nueva', alEnviar: _guardar),
-                const SizedBox(height: Espacio.s2),
-                ErrorFormulario(_error),
-              ],
+    title: const Text('Cambiar contraseña'),
+    content: SizedBox(
+      width: 400,
+      child: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CampoContrasena(
+              controlador: _nueva,
+              nueva: true,
+              etiqueta: 'Contraseña nueva',
+              alEnviar: _guardar,
             ),
-          ),
+            const SizedBox(height: Espacio.s2),
+            ErrorFormulario(_error),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
-          FilledButton(onPressed: _cargando ? null : _guardar, child: Text(_cargando ? 'Guardando…' : 'Guardar')),
-        ],
-      );
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context, false),
+        child: const Text('Cancelar'),
+      ),
+      FilledButton(
+        onPressed: _cargando ? null : _guardar,
+        child: Text(_cargando ? 'Guardando…' : 'Guardar'),
+      ),
+    ],
+  );
 }

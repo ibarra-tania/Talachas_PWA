@@ -11,7 +11,12 @@ import '../models/trabajo_dto.dart';
 /// Elemento reclamado de la cola `sync_queue`.
 class ElementoCola {
   /// Crea un elemento.
-  const ElementoCola({required this.id, required this.entidad, required this.entidadId, required this.intentos});
+  const ElementoCola({
+    required this.id,
+    required this.entidad,
+    required this.entidadId,
+    required this.intentos,
+  });
 
   /// Id autoincremental de la fila.
   final int id;
@@ -45,7 +50,10 @@ class LocalDatabaseService {
 
   /// Abre (o crea) la base. [factory] y [ruta] permiten usar `sqflite_common_ffi`
   /// en memoria durante las pruebas.
-  static Future<LocalDatabaseService> abrir({DatabaseFactory? factory, String? ruta}) async {
+  static Future<LocalDatabaseService> abrir({
+    DatabaseFactory? factory,
+    String? ruta,
+  }) async {
     final f = factory ?? databaseFactory;
     final destino = ruta ?? p.join(await f.getDatabasesPath(), 'talachas.db');
     final db = await f.openDatabase(
@@ -143,11 +151,12 @@ class LocalDatabaseService {
           'subida': 0,
         });
       }
-      await txn.insert(
-        'sync_queue',
-        {'entidad': 'trabajo', 'entidad_id': t.id, 'proximo_intento': ms, 'creado_en': ms},
-        conflictAlgorithm: ConflictAlgorithm.ignore,
-      );
+      await txn.insert('sync_queue', {
+        'entidad': 'trabajo',
+        'entidad_id': t.id,
+        'proximo_intento': ms,
+        'creado_en': ms,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
     });
     _cambios.add(null);
   }
@@ -160,12 +169,21 @@ class LocalDatabaseService {
 
   /// Un trabajo por id o `null`.
   Future<Trabajo?> obtenerTrabajo(String id) async {
-    final filas = await _db.query('trabajos_local', where: 'id = ?', whereArgs: [id], limit: 1);
+    final filas = await _db.query(
+      'trabajos_local',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
     return filas.isEmpty ? null : _trabajoDesdeFila(filas.first);
   }
 
   Future<Trabajo> _trabajoDesdeFila(Map<String, Object?> r) async {
-    final fotos = await _db.query('fotos_local', where: 'trabajo_id = ?', whereArgs: [r['id']]);
+    final fotos = await _db.query(
+      'fotos_local',
+      where: 'trabajo_id = ?',
+      whereArgs: [r['id']],
+    );
     return Trabajo(
       id: r['id']! as String,
       titulo: r['titulo']! as String,
@@ -194,21 +212,30 @@ class LocalDatabaseService {
   }
 
   static GeoSello _sello(Map<String, Object?> r) => GeoSello(
-        latitud: (r['latitud']! as num).toDouble(),
-        longitud: (r['longitud']! as num).toDouble(),
-        precisionM: (r['precision_m']! as num).toDouble(),
-        capturadoEn: DateTime.parse(r['capturado_en']! as String),
-      );
+    latitud: (r['latitud']! as num).toDouble(),
+    longitud: (r['longitud']! as num).toDouble(),
+    precisionM: (r['precision_m']! as num).toDouble(),
+    capturadoEn: DateTime.parse(r['capturado_en']! as String),
+  );
 
   /// Actualiza el estado de verificación reportado por el servidor.
   Future<void> actualizarEstado(String trabajoId, String estadoDb) async {
-    await _db.update('trabajos_local', {'estado': estadoDb}, where: 'id = ?', whereArgs: [trabajoId]);
+    await _db.update(
+      'trabajos_local',
+      {'estado': estadoDb},
+      where: 'id = ?',
+      whereArgs: [trabajoId],
+    );
     _cambios.add(null);
   }
 
   /// Marca que el archivo de una foto ya está en Storage (no se vuelve a subir).
-  Future<void> marcarFotoSubida(String fotoId) =>
-      _db.update('fotos_local', {'subida': 1}, where: 'id = ?', whereArgs: [fotoId]);
+  Future<void> marcarFotoSubida(String fotoId) => _db.update(
+    'fotos_local',
+    {'subida': 1},
+    where: 'id = ?',
+    whereArgs: [fotoId],
+  );
 
   // ---------------------------------------------------------------------------
   // Cola
@@ -240,14 +267,20 @@ class LocalDatabaseService {
         [ms + arriendo.inMilliseconds, c['id'], ms],
       );
       if (n == 1) {
-        reclamados.add(ElementoCola(
-          id: c['id']! as int,
-          entidad: c['entidad']! as String,
-          entidadId: c['entidad_id']! as String,
-          intentos: c['intentos']! as int,
-        ));
-        await _db.update('trabajos_local', {'estado_sync': EstadoSync.enviando.name},
-            where: 'id = ?', whereArgs: [c['entidad_id']]);
+        reclamados.add(
+          ElementoCola(
+            id: c['id']! as int,
+            entidad: c['entidad']! as String,
+            entidadId: c['entidad_id']! as String,
+            intentos: c['intentos']! as int,
+          ),
+        );
+        await _db.update(
+          'trabajos_local',
+          {'estado_sync': EstadoSync.enviando.name},
+          where: 'id = ?',
+          whereArgs: [c['entidad_id']],
+        );
       } else {
         omitidos++;
       }
@@ -260,8 +293,12 @@ class LocalDatabaseService {
   Future<void> completar(ElementoCola e) async {
     await _db.transaction((txn) async {
       await txn.delete('sync_queue', where: 'id = ?', whereArgs: [e.id]);
-      await txn.update('trabajos_local', {'estado_sync': EstadoSync.sincronizado.name},
-          where: 'id = ?', whereArgs: [e.entidadId]);
+      await txn.update(
+        'trabajos_local',
+        {'estado_sync': EstadoSync.sincronizado.name},
+        where: 'id = ?',
+        whereArgs: [e.entidadId],
+      );
     });
     _cambios.add(null);
   }
@@ -288,7 +325,10 @@ class LocalDatabaseService {
       );
       await txn.update(
         'trabajos_local',
-        {'estado_sync': (agotado ? EstadoSync.fallido : EstadoSync.pendiente).name},
+        {
+          'estado_sync':
+              (agotado ? EstadoSync.fallido : EstadoSync.pendiente).name,
+        },
         where: 'id = ?',
         whereArgs: [e.entidadId],
       );
@@ -302,9 +342,18 @@ class LocalDatabaseService {
     final batch = _db.batch();
     for (final e in elementos) {
       batch
-        ..update('sync_queue', {'arrendado_hasta': null}, where: 'id = ?', whereArgs: [e.id])
-        ..update('trabajos_local', {'estado_sync': EstadoSync.pendiente.name},
-            where: 'id = ?', whereArgs: [e.entidadId]);
+        ..update(
+          'sync_queue',
+          {'arrendado_hasta': null},
+          where: 'id = ?',
+          whereArgs: [e.id],
+        )
+        ..update(
+          'trabajos_local',
+          {'estado_sync': EstadoSync.pendiente.name},
+          where: 'id = ?',
+          whereArgs: [e.entidadId],
+        );
     }
     await batch.commit(noResult: true);
     _cambios.add(null);
@@ -313,15 +362,26 @@ class LocalDatabaseService {
   /// Reprograma de inmediato los fallidos (acción manual "Reintentar").
   Future<void> reintentarFallidos({DateTime? ahora}) async {
     final ms = (ahora ?? DateTime.now()).millisecondsSinceEpoch;
-    await _db.update('sync_queue', {'proximo_intento': ms, 'intentos': 0, 'arrendado_hasta': null});
-    await _db.update('trabajos_local', {'estado_sync': EstadoSync.pendiente.name},
-        where: 'estado_sync = ?', whereArgs: [EstadoSync.fallido.name]);
+    await _db.update('sync_queue', {
+      'proximo_intento': ms,
+      'intentos': 0,
+      'arrendado_hasta': null,
+    });
+    await _db.update(
+      'trabajos_local',
+      {'estado_sync': EstadoSync.pendiente.name},
+      where: 'estado_sync = ?',
+      whereArgs: [EstadoSync.fallido.name],
+    );
     _cambios.add(null);
   }
 
   /// Elementos en la cola.
   Future<int> contarPendientes() async =>
-      Sqflite.firstIntValue(await _db.rawQuery('SELECT COUNT(*) FROM sync_queue')) ?? 0;
+      Sqflite.firstIntValue(
+        await _db.rawQuery('SELECT COUNT(*) FROM sync_queue'),
+      ) ??
+      0;
 
   /// Cierra la conexión.
   Future<void> cerrar() async {

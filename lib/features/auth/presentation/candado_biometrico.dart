@@ -45,7 +45,8 @@ class CandadoBiometrico extends StatefulWidget {
   State<CandadoBiometrico> createState() => _CandadoBiometricoState();
 }
 
-class _CandadoBiometricoState extends State<CandadoBiometrico> with WidgetsBindingObserver {
+class _CandadoBiometricoState extends State<CandadoBiometrico>
+    with WidgetsBindingObserver {
   late bool _bloqueado = widget.boveda.requiereBiometria;
   bool _verificando = false;
   DateTime? _enFondoDesde;
@@ -82,7 +83,9 @@ class _CandadoBiometricoState extends State<CandadoBiometrico> with WidgetsBindi
     // Sin biometría ni PIN en el equipo no se puede exigir: se libera y el
     // refresh token (cifrado) sigue siendo la barrera.
     final r = await widget.servicio.disponible()
-        ? await widget.servicio.autenticar(motivo: 'Confirma que eres tú para abrir Talachas')
+        ? await widget.servicio.autenticar(
+            motivo: 'Confirma que eres tú para abrir Talachas',
+          )
         : const Ok<void>(null);
     if (!mounted) return;
 
@@ -94,7 +97,11 @@ class _CandadoBiometricoState extends State<CandadoBiometrico> with WidgetsBindi
         } on Object {
           // Refresh token revocado o caducado: se borra y va al login.
           await widget.boveda.removePersistedSession();
-          if (mounted) Avisos.mostrar(context, 'Tu sesión terminó. Vuelve a entrar con tu celular.');
+          if (mounted)
+            Avisos.mostrar(
+              context,
+              'Tu sesión terminó. Vuelve a entrar con tu celular.',
+            );
         }
         if (mounted) setState(() => _bloqueado = false);
       case Err(:final failure):
@@ -115,11 +122,21 @@ class _CandadoBiometricoState extends State<CandadoBiometrico> with WidgetsBindi
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.fingerprint_rounded, size: 112, color: context.colores.primario),
+                    Icon(
+                      Icons.fingerprint_rounded,
+                      size: 112,
+                      color: context.colores.primario,
+                    ),
                     const SizedBox(height: 16),
-                    Text('Talachas está protegido', style: Theme.of(context).textTheme.titleLarge),
+                    Text(
+                      'Talachas está protegido',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 8),
-                    Text('Usa tu huella o Face ID para continuar.', style: TextStyle(color: context.colores.tintaSuave)),
+                    Text(
+                      'Usa tu huella o Face ID para continuar.',
+                      style: TextStyle(color: context.colores.tintaSuave),
+                    ),
                     const SizedBox(height: 24),
                     FilledButton.icon(
                       onPressed: _verificando ? null : _desbloquear,

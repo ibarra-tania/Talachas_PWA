@@ -13,9 +13,9 @@ class Skeleton extends StatefulWidget {
 
   /// Esqueleto circular (avatares).
   const Skeleton.circulo({super.key, double size = 48})
-      : width = size,
-        height = size,
-        radius = 999;
+    : width = size,
+      height = size,
+      radius = 999;
 
   /// Ancho; `null` = ocupa el ancho disponible.
   final double? width;
@@ -30,9 +30,12 @@ class Skeleton extends StatefulWidget {
   State<Skeleton> createState() => _SkeletonState();
 }
 
-class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+class _SkeletonState extends State<Skeleton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ctrl = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
 
   @override
   void didChangeDependencies() {
@@ -57,7 +60,9 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
       child: AnimatedBuilder(
         animation: _ctrl,
         builder: (context, _) {
-          final t = _ctrl.value * 3 - 1; // -1 → 2: el brillo cruza de izquierda a derecha
+          final t =
+              _ctrl.value * 3 -
+              1; // -1 → 2: el brillo cruza de izquierda a derecha
           return Container(
             width: widget.width,
             height: widget.height,
@@ -66,7 +71,11 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
               gradient: LinearGradient(
                 begin: Alignment(t - 1, 0),
                 end: Alignment(t, 0),
-                colors: [context.colores.superficieAlta, context.colores.fondo, context.colores.superficieAlta],
+                colors: [
+                  context.colores.superficieAlta,
+                  context.colores.fondo,
+                  context.colores.superficieAlta,
+                ],
               ),
             ),
           );

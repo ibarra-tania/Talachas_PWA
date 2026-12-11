@@ -31,7 +31,10 @@ class _ServidorFalso extends Mock implements TrabajoRemoteDataSource {
   String? get uidActual => '11111111-1111-4111-8111-111111111111';
 
   @override
-  Future<void> subirFoto({required String ruta, required Uint8List bytes}) async => _red();
+  Future<void> subirFoto({
+    required String ruta,
+    required Uint8List bytes,
+  }) async => _red();
 
   @override
   Future<void> upsertTrabajo(TrabajoDto dto) async {
@@ -53,48 +56,60 @@ class _ServidorFalso extends Mock implements TrabajoRemoteDataSource {
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('trabajo capturado sin señal se sincroniza al volver la red sin duplicados', (tester) async {
-    final local = await LocalDatabaseService.abrir(ruta: 'talachas_it_${DateTime.now().microsecondsSinceEpoch}.db');
-    final servidor = _ServidorFalso();
-    var reloj = DateTime.now();
-    final cola = SyncQueueRepositoryImpl(
-      local: local,
-      remoto: servidor,
-      leerArchivo: (_) async => Uint8List(10),
-      borrarArchivo: (_) async {},
-      reloj: () => reloj,
-    );
-    final registrar = RegistrarTrabajoOffline(TrabajoRepositoryImpl(local));
-    final sincronizar = SincronizarPendientes(cola);
+  testWidgets(
+    'trabajo capturado sin señal se sincroniza al volver la red sin duplicados',
+    (tester) async {
+      final local = await LocalDatabaseService.abrir(
+        ruta: 'talachas_it_${DateTime.now().microsecondsSinceEpoch}.db',
+      );
+      final servidor = _ServidorFalso();
+      var reloj = DateTime.now();
+      final cola = SyncQueueRepositoryImpl(
+        local: local,
+        remoto: servidor,
+        leerArchivo: (_) async => Uint8List(10),
+        borrarArchivo: (_) async {},
+        reloj: () => reloj,
+      );
+      final registrar = RegistrarTrabajoOffline(TrabajoRepositoryImpl(local));
+      final sincronizar = SincronizarPendientes(cola);
 
-    // 1. Obra sin cobertura: el registro funciona igual.
-    final r = await registrar(trabajo());
-    expect(r, isA<Ok<Trabajo>>());
-    expect(await cola.contarPendientes(), 1);
+      // 1. Obra sin cobertura: el registro funciona igual.
+      final r = await registrar(trabajo());
+      expect(r, isA<Ok<Trabajo>>());
+      expect(await cola.contarPendientes(), 1);
 
-    // 2. Intento sin señal: falla, queda en cola con backoff.
-    final sinRed = await sincronizar();
-    expect(sinRed.fallidos, 1);
-    expect(servidor.trabajos, isEmpty);
+      // 2. Intento sin señal: falla, queda en cola con backoff.
+      final sinRed = await sincronizar();
+      expect(sinRed.fallidos, 1);
+      expect(servidor.trabajos, isEmpty);
 
-    // 3. Vuelve la señal (y pasa el backoff): una sola pasada lo resuelve.
-    servidor.conSenal = true;
-    reloj = reloj.add(const Duration(minutes: 31));
-    final cronometro = Stopwatch()..start();
-    final conRed = await sincronizar();
-    cronometro.stop();
+      // 3. Vuelve la señal (y pasa el backoff): una sola pasada lo resuelve.
+      servidor.conSenal = true;
+      reloj = reloj.add(const Duration(minutes: 31));
+      final cronometro = Stopwatch()..start();
+      final conRed = await sincronizar();
+      cronometro.stop();
 
-    expect(conRed.enviados, 1);
-    expect(await cola.contarPendientes(), 0);
-    expect(cronometro.elapsed, lessThan(const Duration(seconds: 30)), reason: 'criterio HU-04');
-    expect((await local.obtenerTrabajo(trabajoId))!.estadoSync, EstadoSync.sincronizado);
+      expect(conRed.enviados, 1);
+      expect(await cola.contarPendientes(), 0);
+      expect(
+        cronometro.elapsed,
+        lessThan(const Duration(seconds: 30)),
+        reason: 'criterio HU-04',
+      );
+      expect(
+        (await local.obtenerTrabajo(trabajoId))!.estadoSync,
+        EstadoSync.sincronizado,
+      );
 
-    // 4. Un reintento extra no duplica nada.
-    await sincronizar();
-    expect(servidor.trabajos, {trabajoId});
-    expect(servidor.escriturasTrabajo, 1);
-    expect(servidor.fotos, hasLength(2));
+      // 4. Un reintento extra no duplica nada.
+      await sincronizar();
+      expect(servidor.trabajos, {trabajoId});
+      expect(servidor.escriturasTrabajo, 1);
+      expect(servidor.fotos, hasLength(2));
 
-    await local.cerrar();
-  });
+      await local.cerrar();
+    },
+  );
 }

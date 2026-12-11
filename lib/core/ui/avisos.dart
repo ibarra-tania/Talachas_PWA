@@ -19,10 +19,10 @@ enum TipoAviso {
 
   /// Color de acento en el modo vigente.
   Color color(AppColors c) => switch (this) {
-        exito => c.sello,
-        info => c.primario,
-        error => c.peligro,
-      };
+    exito => c.sello,
+    info => c.primario,
+    error => c.peligro,
+  };
 
   /// Ícono.
   final IconData icono;
@@ -57,7 +57,9 @@ abstract final class Avisos {
           width: ancho >= 600 ? 420 : null,
           elevation: 6,
           backgroundColor: context.colores.superficieAlta,
-          duration: Duration(milliseconds: tipo == TipoAviso.error ? 5000 : 3200),
+          duration: Duration(
+            milliseconds: tipo == TipoAviso.error ? 5000 : 3200,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
             side: BorderSide(color: tipo.color(context.colores), width: 1.5),
@@ -68,18 +70,40 @@ abstract final class Avisos {
               children: [
                 Icon(tipo.icono, color: tipo.color(context.colores)),
                 const SizedBox(width: 12),
-                Expanded(child: Text(mensaje, style: TextStyle(color: context.colores.tinta, fontWeight: FontWeight.w600))),
+                Expanded(
+                  child: Text(
+                    mensaje,
+                    style: TextStyle(
+                      color: context.colores.tinta,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
           action: accion == null
               ? null
-              : SnackBarAction(label: accion, textColor: tipo.color(context.colores), onPressed: onAccion ?? () {}),
+              : SnackBarAction(
+                  label: accion,
+                  textColor: tipo.color(context.colores),
+                  onPressed: onAccion ?? () {},
+                ),
         ),
       );
   }
 
   /// Atajo para fallos de dominio.
-  static void fallo(BuildContext context, Failure f, {String? accion, VoidCallback? onAccion}) =>
-      mostrar(context, f.mensaje, tipo: TipoAviso.error, accion: accion, onAccion: onAccion);
+  static void fallo(
+    BuildContext context,
+    Failure f, {
+    String? accion,
+    VoidCallback? onAccion,
+  }) => mostrar(
+    context,
+    f.mensaje,
+    tipo: TipoAviso.error,
+    accion: accion,
+    onAccion: onAccion,
+  );
 }

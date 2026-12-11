@@ -14,7 +14,10 @@ void main() {
   setUpAll(sqfliteFfiInit);
 
   setUp(() async {
-    db = await LocalDatabaseService.abrir(factory: databaseFactoryFfi, ruta: inMemoryDatabasePath);
+    db = await LocalDatabaseService.abrir(
+      factory: databaseFactoryFfi,
+      ruta: inMemoryDatabasePath,
+    );
   });
 
   tearDown(() => db.cerrar());
@@ -30,35 +33,67 @@ void main() {
     expect(await db.contarPendientes(), 1);
   });
 
-  test('un trabajo duplicado se rechaza sin dejar basura (transacción)', () async {
-    await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
-    await expectLater(db.insertarTrabajoConFotos(trabajo(), ahora: t0), throwsA(isA<DatabaseException>()));
-    expect(await db.contarPendientes(), 1);
-  });
+  test(
+    'un trabajo duplicado se rechaza sin dejar basura (transacción)',
+    () async {
+      await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
+      await expectLater(
+        db.insertarTrabajoConFotos(trabajo(), ahora: t0),
+        throwsA(isA<DatabaseException>()),
+      );
+      expect(await db.contarPendientes(), 1);
+    },
+  );
 
-  test('el arrendamiento impide que dos procesos tomen el mismo elemento', () async {
-    await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
+  test(
+    'el arrendamiento impide que dos procesos tomen el mismo elemento',
+    () async {
+      await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
 
-    final primero = await db.reclamarListos(limite: 10, ahora: t0);
-    final segundo = await db.reclamarListos(limite: 10, ahora: t0.add(const Duration(seconds: 30)));
+      final primero = await db.reclamarListos(limite: 10, ahora: t0);
+      final segundo = await db.reclamarListos(
+        limite: 10,
+        ahora: t0.add(const Duration(seconds: 30)),
+      );
 
-    expect(primero.reclamados, hasLength(1));
-    expect(segundo.reclamados, isEmpty);
-    expect((await db.obtenerTrabajo(trabajoId))!.estadoSync, EstadoSync.enviando);
+      expect(primero.reclamados, hasLength(1));
+      expect(segundo.reclamados, isEmpty);
+      expect(
+        (await db.obtenerTrabajo(trabajoId))!.estadoSync,
+        EstadoSync.enviando,
+      );
 
-    // Si el proceso muere, el arriendo expira y otro puede retomarlo.
-    final tercero = await db.reclamarListos(limite: 10, ahora: t0.add(const Duration(minutes: 3)));
-    expect(tercero.reclamados, hasLength(1));
-  });
+      // Si el proceso muere, el arriendo expira y otro puede retomarlo.
+      final tercero = await db.reclamarListos(
+        limite: 10,
+        ahora: t0.add(const Duration(minutes: 3)),
+      );
+      expect(tercero.reclamados, hasLength(1));
+    },
+  );
 
   test('un fallo respeta el backoff y suma el intento', () async {
     await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
     final e = (await db.reclamarListos(limite: 1, ahora: t0)).reclamados.single;
 
-    await db.registrarFallo(e, error: 'NetworkFailure', proximoIntento: t0.add(const Duration(minutes: 1)), agotado: false);
+    await db.registrarFallo(
+      e,
+      error: 'NetworkFailure',
+      proximoIntento: t0.add(const Duration(minutes: 1)),
+      agotado: false,
+    );
 
-    expect((await db.reclamarListos(limite: 1, ahora: t0.add(const Duration(seconds: 30)))).reclamados, isEmpty);
-    final reintento = (await db.reclamarListos(limite: 1, ahora: t0.add(const Duration(minutes: 2)))).reclamados.single;
+    expect(
+      (await db.reclamarListos(
+        limite: 1,
+        ahora: t0.add(const Duration(seconds: 30)),
+      )).reclamados,
+      isEmpty,
+    );
+    final reintento = (await db.reclamarListos(
+      limite: 1,
+      ahora: t0.add(const Duration(minutes: 2)),
+    )).reclamados.single;
     expect(reintento.intentos, 1);
   });
 
@@ -75,16 +110,33 @@ void main() {
     expect(t.fotos.firstWhere((f) => f.id == 'f-antes').subida, isTrue);
   });
 
-  test('agotar intentos deja el trabajo fallido y "reintentar" lo reactiva', () async {
-    await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
-    final e = (await db.reclamarListos(limite: 1, ahora: t0)).reclamados.single;
-    await db.registrarFallo(e, error: 'x', proximoIntento: t0.add(const Duration(days: 1)), agotado: true);
-    expect((await db.obtenerTrabajo(trabajoId))!.estadoSync, EstadoSync.fallido);
+  test(
+    'agotar intentos deja el trabajo fallido y "reintentar" lo reactiva',
+    () async {
+      await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
+      final e = (await db.reclamarListos(
+        limite: 1,
+        ahora: t0,
+      )).reclamados.single;
+      await db.registrarFallo(
+        e,
+        error: 'x',
+        proximoIntento: t0.add(const Duration(days: 1)),
+        agotado: true,
+      );
+      expect(
+        (await db.obtenerTrabajo(trabajoId))!.estadoSync,
+        EstadoSync.fallido,
+      );
 
-    await db.reintentarFallidos(ahora: t0);
+      await db.reintentarFallidos(ahora: t0);
 
-    expect((await db.reclamarListos(limite: 1, ahora: t0)).reclamados, hasLength(1));
-  });
+      expect(
+        (await db.reclamarListos(limite: 1, ahora: t0)).reclamados,
+        hasLength(1),
+      );
+    },
+  );
 
   test('emite cambios para que la UI se actualice sola', () async {
     final eventos = <void>[];

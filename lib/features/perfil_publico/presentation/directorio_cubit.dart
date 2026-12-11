@@ -46,19 +46,26 @@ final class DirectorioState extends Equatable {
     bool? cargandoMas,
     bool? hayMas,
     bool? sinConexion,
-  }) =>
-      DirectorioState(
-        maestros: maestros ?? this.maestros,
-        oficio: oficio == null ? this.oficio : oficio(),
-        colonia: colonia ?? this.colonia,
-        cargando: cargando ?? this.cargando,
-        cargandoMas: cargandoMas ?? this.cargandoMas,
-        hayMas: hayMas ?? this.hayMas,
-        sinConexion: sinConexion ?? this.sinConexion,
-      );
+  }) => DirectorioState(
+    maestros: maestros ?? this.maestros,
+    oficio: oficio == null ? this.oficio : oficio(),
+    colonia: colonia ?? this.colonia,
+    cargando: cargando ?? this.cargando,
+    cargandoMas: cargandoMas ?? this.cargandoMas,
+    hayMas: hayMas ?? this.hayMas,
+    sinConexion: sinConexion ?? this.sinConexion,
+  );
 
   @override
-  List<Object?> get props => [maestros, oficio, colonia, cargando, cargandoMas, hayMas, sinConexion];
+  List<Object?> get props => [
+    maestros,
+    oficio,
+    colonia,
+    cargando,
+    cargandoMas,
+    hayMas,
+    sinConexion,
+  ];
 }
 
 /// Búsqueda pública paginada (20 por página, RPC `buscar_maestros`).
@@ -83,9 +90,19 @@ class DirectorioCubit extends Cubit<DirectorioState> {
     _pagina = 0;
     emit(DirectorioState(oficio: oficio, colonia: colonia.trim()));
     try {
-      final r = await _repo.buscar(oficio: oficio, colonia: colonia.trim(), pagina: 0);
+      final r = await _repo.buscar(
+        oficio: oficio,
+        colonia: colonia.trim(),
+        pagina: 0,
+      );
       if (n != _consulta || isClosed) return;
-      emit(state.copyWith(maestros: r, cargando: false, hayMas: r.length == porPagina));
+      emit(
+        state.copyWith(
+          maestros: r,
+          cargando: false,
+          hayMas: r.length == porPagina,
+        ),
+      );
     } on Object {
       if (n != _consulta || isClosed) return;
       emit(state.copyWith(cargando: false, hayMas: false, sinConexion: true));
@@ -98,10 +115,20 @@ class DirectorioCubit extends Cubit<DirectorioState> {
     final n = _consulta;
     emit(state.copyWith(cargandoMas: true));
     try {
-      final r = await _repo.buscar(oficio: state.oficio, colonia: state.colonia, pagina: _pagina + 1);
+      final r = await _repo.buscar(
+        oficio: state.oficio,
+        colonia: state.colonia,
+        pagina: _pagina + 1,
+      );
       if (n != _consulta || isClosed) return;
       _pagina++;
-      emit(state.copyWith(maestros: [...state.maestros, ...r], cargandoMas: false, hayMas: r.length == porPagina));
+      emit(
+        state.copyWith(
+          maestros: [...state.maestros, ...r],
+          cargandoMas: false,
+          hayMas: r.length == porPagina,
+        ),
+      );
     } on Object {
       if (n != _consulta || isClosed) return;
       emit(state.copyWith(cargandoMas: false, sinConexion: true));

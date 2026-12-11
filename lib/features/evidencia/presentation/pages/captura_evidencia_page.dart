@@ -44,7 +44,8 @@ class _CapturaVista extends StatefulWidget {
   State<_CapturaVista> createState() => _CapturaVistaState();
 }
 
-class _CapturaVistaState extends State<_CapturaVista> with WidgetsBindingObserver {
+class _CapturaVistaState extends State<_CapturaVista>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -85,7 +86,11 @@ class _CapturaVistaState extends State<_CapturaVista> with WidgetsBindingObserve
     if (r case Ok() when context.mounted) {
       context.read<SyncBloc>().add(const SyncSolicitado());
       unawaited(SincronizacionSegundoPlano.programarAlReconectar());
-      Avisos.mostrar(context, 'Trabajo guardado. Se enviará en cuanto haya señal.', tipo: TipoAviso.exito);
+      Avisos.mostrar(
+        context,
+        'Trabajo guardado. Se enviará en cuanto haya señal.',
+        tipo: TipoAviso.exito,
+      );
       context.pop();
     }
   }
@@ -103,13 +108,16 @@ class _CapturaVistaState extends State<_CapturaVista> with WidgetsBindingObserve
               context,
               f,
               accion: permanente ? 'Ajustes' : null,
-              onAccion: permanente ? () => sl<ServicioUbicacion>().abrirAjustes() : null,
+              onAccion: permanente
+                  ? () => sl<ServicioUbicacion>().abrirAjustes()
+                  : null,
             );
           },
         ),
         // Transparencia: el trabajador sabe que se protegió a terceros.
         BlocListener<CapturaCubit, CapturaState>(
-          listenWhen: (a, b) => b.fotos.length > a.fotos.length && b.rostrosUltimaFoto > 0,
+          listenWhen: (a, b) =>
+              b.fotos.length > a.fotos.length && b.rostrosUltimaFoto > 0,
           listener: (context, s) => Avisos.mostrar(
             context,
             s.rostrosUltimaFoto == 1
@@ -133,14 +141,19 @@ class _CapturaVistaState extends State<_CapturaVista> with WidgetsBindingObserve
                   const _SinPermiso()
                 else
                   const Center(child: CircularProgressIndicator()),
-                VisorOverlay(precisionGps: s.precisionGps, procesando: s.fase == FaseCaptura.procesando),
+                VisorOverlay(
+                  precisionGps: s.precisionGps,
+                  procesando: s.fase == FaseCaptura.procesando,
+                ),
                 SafeArea(child: _BarraSuperior(fotos: s.fotos.length)),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: SafeArea(
                     child: _PanelInferior(
                       estado: s,
-                      onContinuar: s.completo ? () => _continuar(context) : null,
+                      onContinuar: s.completo
+                          ? () => _continuar(context)
+                          : null,
                     ),
                   ),
                 ),
@@ -175,13 +188,27 @@ class _BarraSuperior extends StatelessWidget {
             label: 'Solo cámara. La galería está bloqueada para evitar fotos falsas.',
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(color: AppColors.visorPanel, borderRadius: BorderRadius.circular(100)),
+              decoration: BoxDecoration(
+                color: AppColors.visorPanel,
+                borderRadius: BorderRadius.circular(100),
+              ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.lock_rounded, size: 14, color: AppColors.visorTexto),
+                  Icon(
+                    Icons.lock_rounded,
+                    size: 14,
+                    color: AppColors.visorTexto,
+                  ),
                   SizedBox(width: 6),
-                  Text('Solo cámara', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.visorTexto)),
+                  Text(
+                    'Solo cámara',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.visorTexto,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -192,7 +219,10 @@ class _BarraSuperior extends StatelessWidget {
             isLabelVisible: fotos > 0,
             backgroundColor: context.colores.primario,
             textColor: context.colores.sobrePrimario,
-            child: const Icon(Icons.photo_library_outlined, color: AppColors.visorTextoSuave),
+            child: const Icon(
+              Icons.photo_library_outlined,
+              color: AppColors.visorTextoSuave,
+            ),
           ),
         ],
       ),
@@ -209,7 +239,9 @@ class _PanelInferior extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CapturaCubit>();
-    final ocupado = estado.fase == FaseCaptura.procesando || estado.fase == FaseCaptura.guardando;
+    final ocupado =
+        estado.fase == FaseCaptura.procesando ||
+        estado.fase == FaseCaptura.guardando;
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
       decoration: const BoxDecoration(
@@ -242,11 +274,14 @@ class _PanelInferior extends StatelessWidget {
           const SizedBox(height: 12),
           SegmentedButton<EtapaFoto>(
             segments: [
-              for (final e in EtapaFoto.values) ButtonSegment(value: e, label: Text(e.etiqueta)),
+              for (final e in EtapaFoto.values)
+                ButtonSegment(value: e, label: Text(e.etiqueta)),
             ],
             selected: {estado.etapa},
             showSelectedIcon: false,
-            onSelectionChanged: ocupado ? null : (s) => cubit.seleccionarEtapa(s.first),
+            onSelectionChanged: ocupado
+                ? null
+                : (s) => cubit.seleccionarEtapa(s.first),
           ),
           const SizedBox(height: 16),
           Row(
@@ -268,7 +303,13 @@ class _PanelInferior extends StatelessWidget {
           if (!estado.completo && estado.fotos.isNotEmpty)
             const Padding(
               padding: EdgeInsets.only(top: 8),
-              child: Text('Falta una foto de "Después"', style: TextStyle(color: AppColors.visorTexto, fontWeight: FontWeight.w700)),
+              child: Text(
+                'Falta una foto de "Después"',
+                style: TextStyle(
+                  color: AppColors.visorTexto,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
         ],
       ),
@@ -292,7 +333,9 @@ class _ObturadorState extends State<_Obturador> {
 
   @override
   Widget build(BuildContext context) {
-    final dur = context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 120);
+    final dur = context.sinAnimaciones
+        ? Duration.zero
+        : const Duration(milliseconds: 120);
     return Semantics(
       button: true,
       label: 'Tomar foto',
@@ -324,13 +367,18 @@ class _ObturadorState extends State<_Obturador> {
                   height: 64,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: widget.ocupado ? AppColors.visorTextoSuave : AppColors.visorTexto,
+                    color: widget.ocupado
+                        ? AppColors.visorTextoSuave
+                        : AppColors.visorTexto,
                   ),
                 ),
                 if (widget.ocupado)
                   SizedBox.square(
                     dimension: 84,
-                    child: CircularProgressIndicator(strokeWidth: 5, color: context.colores.alerta),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 5,
+                      color: context.colores.alerta,
+                    ),
                   ),
               ],
             ),
@@ -342,7 +390,11 @@ class _ObturadorState extends State<_Obturador> {
 }
 
 class _Miniatura extends StatelessWidget {
-  const _Miniatura({required this.foto, required this.bytes, required this.onEliminar});
+  const _Miniatura({
+    required this.foto,
+    required this.bytes,
+    required this.onEliminar,
+  });
 
   final FotoEvidencia foto;
   final Uint8List? bytes;
@@ -374,7 +426,11 @@ class _Miniatura extends StatelessWidget {
             color: context.colores.primario,
             child: Text(
               foto.etapa.etiqueta,
-              style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: context.colores.sobrePrimario),
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: context.colores.sobrePrimario,
+              ),
             ),
           ),
         ),
@@ -404,11 +460,16 @@ class _SinPermiso extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.no_photography_outlined, size: 64, color: AppColors.visorTexto),
+            const Icon(
+              Icons.no_photography_outlined,
+              size: 64,
+              color: AppColors.visorTexto,
+            ),
             const SizedBox(height: 16),
             Text(
               'Necesitamos la cámara',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppColors.visorTexto),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(color: AppColors.visorTexto),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),

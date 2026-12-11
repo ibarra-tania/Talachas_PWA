@@ -33,7 +33,10 @@ external JSString _plataforma();
 
 // Expuesta por web/js/imagen.js.
 @JS('talachas.imagen.elegir')
-external JSPromise<_ImagenJs?> _elegirImagen(JSNumber maxLado, JSNumber calidad);
+external JSPromise<_ImagenJs?> _elegirImagen(
+  JSNumber maxLado,
+  JSNumber calidad,
+);
 
 extension type _ImagenJs._(JSObject _) implements JSObject {
   external JSUint8Array? get datos;
@@ -59,13 +62,15 @@ class _PuenteJs implements PuenteWeb {
       _enqueue(jsonEncode(operacion).toJS).toDart;
 
   @override
-  Future<void> publicarSesion(String? accessToken) => _setSession(accessToken?.toJS).toDart;
+  Future<void> publicarSesion(String? accessToken) =>
+      _setSession(accessToken?.toJS).toDart;
 
   @override
   Future<Map<String, String>?> suscribirPush(String vapidPublicKey) async {
     final r = await _subscribe(vapidPublicKey.toJS).toDart;
     if (r == null) return null;
-    return (jsonDecode(r.toDart) as Map<String, dynamic>).cast<String, String>();
+    return (jsonDecode(r.toDart) as Map<String, dynamic>)
+        .cast<String, String>();
   }
 
   // Si instalar.js no cargó (caché vieja, bloqueador), no se ofrece instalar.
@@ -106,10 +111,14 @@ class _PuenteJs implements PuenteWeb {
   }
 
   @override
-  Future<ImagenElegida?> elegirImagen({int maxLado = 512, double calidad = 0.85}) async {
+  Future<ImagenElegida?> elegirImagen({
+    int maxLado = 512,
+    double calidad = 0.85,
+  }) async {
     final r = await _elegirImagen(maxLado.toJS, calidad.toJS).toDart;
     if (r == null) return null;
-    if (r.error != null) throw const FormatException('No se pudo leer la imagen');
+    if (r.error != null)
+      throw const FormatException('No se pudo leer la imagen');
     return ImagenElegida(r.datos!.toDart, r.tipo?.toDart ?? 'image/jpeg');
   }
 }

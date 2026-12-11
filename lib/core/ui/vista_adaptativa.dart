@@ -25,7 +25,8 @@ class SliverAdaptativo extends StatelessWidget {
   final int cantidad;
 
   /// Construye el elemento [indice]; recibe si se pinta en rejilla.
-  final Widget Function(BuildContext context, int indice, bool enRejilla) constructor;
+  final Widget Function(BuildContext context, int indice, bool enRejilla)
+  constructor;
 
   /// Ancho máximo de cada celda de la rejilla.
   final double anchoMaximoCelda;

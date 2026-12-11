@@ -31,10 +31,15 @@ class _HeroLandingState extends State<HeroLanding> {
 
   void _comenzar() {
     final colonia = _colonia.text.trim();
-    context.go(Uri(path: '/directorio', queryParameters: {
-      'oficio': ?_oficio,
-      if (colonia.isNotEmpty) 'colonia': colonia,
-    }).toString());
+    context.go(
+      Uri(
+        path: '/directorio',
+        queryParameters: {
+          'oficio': ?_oficio,
+          if (colonia.isNotEmpty) 'colonia': colonia,
+        },
+      ).toString(),
+    );
   }
 
   @override
@@ -49,7 +54,9 @@ class _HeroLandingState extends State<HeroLanding> {
       header: true,
       child: Text(
         'Maestros de oficio con trabajos que sus clientes confirmaron.',
-        style: (amplio ? t.displayLarge : (compacto ? t.displaySmall : t.displayMedium)),
+        style: (amplio
+            ? t.displayLarge
+            : (compacto ? t.displaySmall : t.displayMedium)),
       ),
     );
 
@@ -73,7 +80,11 @@ class _HeroLandingState extends State<HeroLanding> {
               runSpacing: Espacio.s1,
               children: [
                 Text('Busco un', style: frase),
-                HuecoOficio(valor: _oficio, estilo: frase, onCambio: (o) => setState(() => _oficio = o)),
+                HuecoOficio(
+                  valor: _oficio,
+                  estilo: frase,
+                  onCambio: (o) => setState(() => _oficio = o),
+                ),
                 Text('en', style: frase),
                 SizedBox(
                   width: compacto ? 200 : 216,
@@ -84,13 +95,23 @@ class _HeroLandingState extends State<HeroLanding> {
                     onSubmitted: (_) => _comenzar(),
                     decoration: InputDecoration(
                       hintText: 'mi colonia',
-                      hintStyle: frase.copyWith(color: c.tintaSuave.withValues(alpha: 0.55)),
+                      hintStyle: frase.copyWith(
+                        color: c.tintaSuave.withValues(alpha: 0.55),
+                      ),
                       filled: false,
                       isDense: true,
-                      contentPadding: const EdgeInsets.only(bottom: Espacio.s05),
-                      border: UnderlineInputBorder(borderSide: BorderSide(color: c.tinta, width: 2)),
-                      enabledBorder: UnderlineInputBorder(borderSide: BorderSide(color: c.tinta, width: 2)),
-                      focusedBorder: UnderlineInputBorder(borderSide: BorderSide(color: c.primario, width: 3)),
+                      contentPadding: const EdgeInsets.only(
+                        bottom: Espacio.s05,
+                      ),
+                      border: UnderlineInputBorder(
+                        borderSide: BorderSide(color: c.tinta, width: 2),
+                      ),
+                      enabledBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: c.tinta, width: 2),
+                      ),
+                      focusedBorder: UnderlineInputBorder(
+                        borderSide: BorderSide(color: c.primario, width: 3),
+                      ),
                     ),
                   ),
                 ),
@@ -102,7 +123,10 @@ class _HeroLandingState extends State<HeroLanding> {
             spacing: Espacio.s1,
             runSpacing: Espacio.s1,
             children: [
-              FilledButton(onPressed: _comenzar, child: const Text('Comenzar en la web')),
+              FilledButton(
+                onPressed: _comenzar,
+                child: const Text('Comenzar en la web'),
+              ),
               const BotonDescarga(),
             ],
           ),
@@ -124,7 +148,10 @@ class _HeroLandingState extends State<HeroLanding> {
           ),
         ),
         const SizedBox(height: Espacio.s4),
-        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600), child: SizedBox(width: double.infinity, child: buscador)),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: SizedBox(width: double.infinity, child: buscador),
+        ),
       ],
     );
 
@@ -138,7 +165,12 @@ class _HeroLandingState extends State<HeroLanding> {
                 const SizedBox(width: Espacio.s6),
                 Expanded(
                   flex: 5,
-                  child: Center(child: MaquetaDirectorio(ancho: 340, alTocar: () => context.go('/directorio?oficio=plomero'))),
+                  child: Center(
+                    child: MaquetaDirectorio(
+                      ancho: 340,
+                      alTocar: () => context.go('/directorio?oficio=plomero'),
+                    ),
+                  ),
                 ),
               ],
             )

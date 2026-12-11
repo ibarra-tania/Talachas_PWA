@@ -15,7 +15,10 @@ import 'servicio_biometrico.dart';
 /// explícita en un diálogo (no se bloquea al usuario).
 abstract final class AccionCritica {
   /// Devuelve `true` si el usuario verificó su identidad.
-  static Future<bool> confirmar(BuildContext context, {required String motivo}) async {
+  static Future<bool> confirmar(
+    BuildContext context, {
+    required String motivo,
+  }) async {
     final servicio = sl<ServicioBiometrico>();
     if (!await servicio.disponible()) {
       if (!context.mounted) return false;
@@ -25,15 +28,25 @@ abstract final class AccionCritica {
               title: const Text('Confirma la acción'),
               content: Text(motivo),
               actions: [
-                TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
-                FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Confirmar')),
+                TextButton(
+                  onPressed: () => Navigator.pop(c, false),
+                  child: const Text('Cancelar'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(c, true),
+                  child: const Text('Confirmar'),
+                ),
               ],
             ),
           ) ??
           false;
     }
-    final r = await servicio.autenticar(motivo: motivo, transaccionSensible: true);
-    if (r case Err(:final failure) when context.mounted) Avisos.fallo(context, failure);
+    final r = await servicio.autenticar(
+      motivo: motivo,
+      transaccionSensible: true,
+    );
+    if (r case Err(:final failure) when context.mounted)
+      Avisos.fallo(context, failure);
     return r.isOk;
   }
 }

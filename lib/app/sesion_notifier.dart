@@ -15,7 +15,9 @@ class SesionNotifier extends ChangeNotifier {
   /// Crea el notificador.
   SesionNotifier(this._auth, this._privacidad, this._puente) {
     _sub = _auth.cambiosDeToken.listen((token) async {
-      await _puente.publicarSesion(token); // el Service Worker usa el JWT vigente
+      await _puente.publicarSesion(
+        token,
+      ); // el Service Worker usa el JWT vigente
       await refrescarConsentimiento();
     });
   }

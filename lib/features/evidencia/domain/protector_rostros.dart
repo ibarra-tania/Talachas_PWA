@@ -47,5 +47,6 @@ abstract final class ZonasPrivadas {
 
   /// Intensidad del desenfoque: proporcional al rostro para que uno grande no
   /// quede reconocible, con mínimo de 8 px.
-  static double sigmaPara(Rect zona) => max(8, max(zona.width, zona.height) * 0.12);
+  static double sigmaPara(Rect zona) =>
+      max(8, max(zona.width, zona.height) * 0.12);
 }

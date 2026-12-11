@@ -25,7 +25,10 @@ Future<bool> editarDireccion(
       : await showDialog<bool>(
           context: context,
           builder: (_) => Dialog(
-            child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600, maxHeight: 760), child: formulario),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600, maxHeight: 760),
+              child: formulario,
+            ),
           ),
         );
   return r ?? false;
@@ -46,15 +49,21 @@ class _FormularioDireccion extends StatefulWidget {
 
 class _FormularioDireccionState extends State<_FormularioDireccion> {
   final _form = GlobalKey<FormState>();
-  late final _etiqueta = TextEditingController(text: widget.inicial?.etiqueta ?? 'Casa');
+  late final _etiqueta = TextEditingController(
+    text: widget.inicial?.etiqueta ?? 'Casa',
+  );
   late final _calle = TextEditingController(text: widget.inicial?.calle);
   late final _ext = TextEditingController(text: widget.inicial?.numeroExterior);
   late final _int = TextEditingController(text: widget.inicial?.numeroInterior);
   late final _colonia = TextEditingController(text: widget.inicial?.colonia);
   late final _cp = TextEditingController(text: widget.inicial?.codigoPostal);
-  late final _municipio = TextEditingController(text: widget.inicial?.municipio);
+  late final _municipio = TextEditingController(
+    text: widget.inicial?.municipio,
+  );
   late final _estado = TextEditingController(text: widget.inicial?.estado);
-  late final _referencias = TextEditingController(text: widget.inicial?.referencias);
+  late final _referencias = TextEditingController(
+    text: widget.inicial?.referencias,
+  );
   bool _guardando = false;
   String? _error;
 
@@ -62,7 +71,17 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
 
   @override
   void dispose() {
-    for (final c in [_etiqueta, _calle, _ext, _int, _colonia, _cp, _municipio, _estado, _referencias]) {
+    for (final c in [
+      _etiqueta,
+      _calle,
+      _ext,
+      _int,
+      _colonia,
+      _cp,
+      _municipio,
+      _estado,
+      _referencias,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -91,7 +110,9 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
       latitud: i?.latitud,
       longitud: i?.longitud,
       precisionM: i?.precisionM,
-      fuente: i == null || i.fuente == FuenteDireccion.manual ? FuenteDireccion.manual : FuenteDireccion.gpsEditada,
+      fuente: i == null || i.fuente == FuenteDireccion.manual
+          ? FuenteDireccion.manual
+          : FuenteDireccion.gpsEditada,
     );
     final r = await widget.guardar(d);
     if (!mounted) return;
@@ -111,10 +132,20 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
     final compacto = context.claseTamano == ClaseTamano.compacta;
 
     Widget par(Widget a, Widget b) => compacto
-        ? Column(children: [a, const SizedBox(height: Espacio.s2), b])
+        ? Column(
+            children: [
+              a,
+              const SizedBox(height: Espacio.s2),
+              b,
+            ],
+          )
         : Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: a), const SizedBox(width: Espacio.s2), Expanded(child: b)],
+            children: [
+              Expanded(child: a),
+              const SizedBox(width: Espacio.s2),
+              Expanded(child: b),
+            ],
           );
 
     return Form(
@@ -124,11 +155,27 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(Espacio.s3, Espacio.s3, Espacio.s1, 0),
+            padding: const EdgeInsets.fromLTRB(
+              Espacio.s3,
+              Espacio.s3,
+              Espacio.s1,
+              0,
+            ),
             child: Row(
               children: [
-                Expanded(child: Text(widget.inicial == null ? 'Agregar dirección' : 'Editar dirección', style: t.headlineSmall)),
-                IconButton(tooltip: 'Cerrar', onPressed: () => Navigator.pop(context, false), icon: const Icon(Icons.close_rounded)),
+                Expanded(
+                  child: Text(
+                    widget.inicial == null
+                        ? 'Agregar dirección'
+                        : 'Editar dirección',
+                    style: t.headlineSmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Cerrar',
+                  onPressed: () => Navigator.pop(context, false),
+                  icon: const Icon(Icons.close_rounded),
+                ),
               ],
             ),
           ),
@@ -143,8 +190,12 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                       controller: _etiqueta,
                       maxLength: 40,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(labelText: 'Nombre de la dirección', counterText: ''),
-                      validator: (v) => _requerido(v, 'un nombre corto', min: 1),
+                      decoration: const InputDecoration(
+                        labelText: 'Nombre de la dirección',
+                        counterText: '',
+                      ),
+                      validator: (v) =>
+                          _requerido(v, 'un nombre corto', min: 1),
                     ),
                     const SizedBox(height: Espacio.s1),
                     Wrap(
@@ -155,8 +206,12 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                             label: Text(s),
                             selected: _etiqueta.text == s,
                             showCheckmark: false,
-                            labelStyle: TextStyle(color: _etiqueta.text == s ? c.fondo : c.tinta, fontWeight: FontWeight.w600),
-                            onSelected: (_) => setState(() => _etiqueta.text = s),
+                            labelStyle: TextStyle(
+                              color: _etiqueta.text == s ? c.fondo : c.tinta,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            onSelected: (_) =>
+                                setState(() => _etiqueta.text = s),
                           ),
                       ],
                     ),
@@ -166,7 +221,10 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                       textCapitalization: TextCapitalization.words,
                       autofillHints: const [AutofillHints.streetAddressLine1],
                       maxLength: 120,
-                      decoration: const InputDecoration(labelText: 'Calle', counterText: ''),
+                      decoration: const InputDecoration(
+                        labelText: 'Calle',
+                        counterText: '',
+                      ),
                       validator: (v) => _requerido(v, 'la calle'),
                     ),
                     const SizedBox(height: Espacio.s2),
@@ -178,8 +236,13 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                           child: TextFormField(
                             controller: _ext,
                             maxLength: 20,
-                            decoration: const InputDecoration(labelText: 'Número', hintText: '45 o S/N', counterText: ''),
-                            validator: (v) => _requerido(v, 'el número', min: 1),
+                            decoration: const InputDecoration(
+                              labelText: 'Número',
+                              hintText: '45 o S/N',
+                              counterText: '',
+                            ),
+                            validator: (v) =>
+                                _requerido(v, 'el número', min: 1),
                           ),
                         ),
                         const SizedBox(width: Espacio.s2),
@@ -187,7 +250,11 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                           child: TextFormField(
                             controller: _int,
                             maxLength: 20,
-                            decoration: const InputDecoration(labelText: 'Interior', helperText: 'Opcional', counterText: ''),
+                            decoration: const InputDecoration(
+                              labelText: 'Interior',
+                              helperText: 'Opcional',
+                              counterText: '',
+                            ),
                           ),
                         ),
                         const SizedBox(width: Espacio.s2),
@@ -196,9 +263,17 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                             controller: _cp,
                             keyboardType: TextInputType.number,
                             autofillHints: const [AutofillHints.postalCode],
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5)],
-                            decoration: const InputDecoration(labelText: 'C. P.'),
-                            validator: (v) => RegExp(r'^\d{5}$').hasMatch(v ?? '') ? null : 'Son 5 dígitos.',
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(5),
+                            ],
+                            decoration: const InputDecoration(
+                              labelText: 'C. P.',
+                            ),
+                            validator: (v) =>
+                                RegExp(r'^\d{5}$').hasMatch(v ?? '')
+                                ? null
+                                : 'Son 5 dígitos.',
                           ),
                         ),
                       ],
@@ -209,7 +284,10 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                         controller: _colonia,
                         textCapitalization: TextCapitalization.words,
                         maxLength: 80,
-                        decoration: const InputDecoration(labelText: 'Colonia o barrio', counterText: ''),
+                        decoration: const InputDecoration(
+                          labelText: 'Colonia o barrio',
+                          counterText: '',
+                        ),
                         validator: (v) => _requerido(v, 'la colonia'),
                       ),
                       TextFormField(
@@ -217,7 +295,10 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                         textCapitalization: TextCapitalization.words,
                         autofillHints: const [AutofillHints.addressCity],
                         maxLength: 80,
-                        decoration: const InputDecoration(labelText: 'Municipio o alcaldía', counterText: ''),
+                        decoration: const InputDecoration(
+                          labelText: 'Municipio o alcaldía',
+                          counterText: '',
+                        ),
                         validator: (v) => _requerido(v, 'el municipio'),
                       ),
                     ),
@@ -227,7 +308,11 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                       textCapitalization: TextCapitalization.words,
                       autofillHints: const [AutofillHints.addressState],
                       maxLength: 60,
-                      decoration: const InputDecoration(labelText: 'Estado', helperText: 'Opcional', counterText: ''),
+                      decoration: const InputDecoration(
+                        labelText: 'Estado',
+                        helperText: 'Opcional',
+                        counterText: '',
+                      ),
                     ),
                     const SizedBox(height: Espacio.s2),
                     TextFormField(
@@ -238,21 +323,37 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                       textCapitalization: TextCapitalization.sentences,
                       decoration: const InputDecoration(
                         labelText: 'Referencias',
-                        hintText: 'Portón verde, junto a la tienda de la esquina',
+                        hintText:
+                            'Portón verde, junto a la tienda de la esquina',
                         alignLabelWithHint: true,
                       ),
                     ),
                     const SizedBox(height: Espacio.s1),
                     Row(
                       children: [
-                        Icon(Icons.lock_outline_rounded, size: 16, color: c.tintaSuave),
+                        Icon(
+                          Icons.lock_outline_rounded,
+                          size: 16,
+                          color: c.tintaSuave,
+                        ),
                         const SizedBox(width: Espacio.s1),
-                        Expanded(child: Text('Solo tú ves tus direcciones.', style: t.bodySmall)),
+                        Expanded(
+                          child: Text(
+                            'Solo tú ves tus direcciones.',
+                            style: t.bodySmall,
+                          ),
+                        ),
                       ],
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: Espacio.s2),
-                      Semantics(liveRegion: true, child: Text(_error!, style: TextStyle(color: c.peligro))),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          _error!,
+                          style: TextStyle(color: c.peligro),
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -260,17 +361,24 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
             ),
           ),
           DecoratedBox(
-            decoration: BoxDecoration(border: Border(top: BorderSide(color: c.borde))),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: c.borde)),
+            ),
             child: Padding(
               padding: const EdgeInsets.all(Espacio.s2),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Cancelar'),
+                  ),
                   const SizedBox(width: Espacio.s1),
                   FilledButton(
                     onPressed: _guardando ? null : _guardar,
-                    child: Text(_guardando ? 'Guardando…' : 'Guardar dirección'),
+                    child: Text(
+                      _guardando ? 'Guardando…' : 'Guardar dirección',
+                    ),
                   ),
                 ],
               ),

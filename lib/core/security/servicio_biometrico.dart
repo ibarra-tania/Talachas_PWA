@@ -12,7 +12,8 @@ import '../error/result.dart';
 /// Si el dispositivo no tiene biometría, se acepta el PIN/patrón del sistema.
 class ServicioBiometrico {
   /// Crea el servicio. [auth] es inyectable para pruebas.
-  ServicioBiometrico({LocalAuthentication? auth}) : _auth = auth ?? LocalAuthentication();
+  ServicioBiometrico({LocalAuthentication? auth})
+    : _auth = auth ?? LocalAuthentication();
 
   final LocalAuthentication _auth;
 
@@ -39,17 +40,25 @@ class ServicioBiometrico {
         localizedReason: motivo,
         options: AuthenticationOptions(
           stickyAuth: true,
-          biometricOnly: false, // accesibilidad: se acepta PIN/patrón del sistema
+          biometricOnly:
+              false, // accesibilidad: se acepta PIN/patrón del sistema
           sensitiveTransaction: transaccionSensible,
         ),
       );
-      return ok ? const Ok(null) : const Err(AuthFailure('No se pudo verificar tu identidad.'));
+      return ok
+          ? const Ok(null)
+          : const Err(AuthFailure('No se pudo verificar tu identidad.'));
     } on PlatformException catch (e) {
-      final bloqueado = e.code == 'LockedOut' || e.code == 'PermanentlyLockedOut';
-      return Err(PermissionFailure(
-        bloqueado ? 'Demasiados intentos. Usa el PIN del teléfono.' : 'Biometría no disponible.',
-        permanente: e.code == 'PermanentlyLockedOut',
-      ));
+      final bloqueado =
+          e.code == 'LockedOut' || e.code == 'PermanentlyLockedOut';
+      return Err(
+        PermissionFailure(
+          bloqueado
+              ? 'Demasiados intentos. Usa el PIN del teléfono.'
+              : 'Biometría no disponible.',
+          permanente: e.code == 'PermanentlyLockedOut',
+        ),
+      );
     }
   }
 }

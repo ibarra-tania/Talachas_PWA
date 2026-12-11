@@ -36,12 +36,12 @@ class SyncQueueRepositoryImpl implements SyncQueueRepository {
     DateTime Function()? reloj,
     Random? azar,
     this.maxIntentos = 10,
-  })  : _local = local,
-        _remoto = remoto,
-        _leer = leerArchivo,
-        _borrar = borrarArchivo,
-        _reloj = reloj ?? DateTime.now,
-        _azar = azar ?? Random();
+  }) : _local = local,
+       _remoto = remoto,
+       _leer = leerArchivo,
+       _borrar = borrarArchivo,
+       _reloj = reloj ?? DateTime.now,
+       _azar = azar ?? Random();
 
   final LocalDatabaseService _local;
   final TrabajoRemoteDataSource _remoto;
@@ -69,7 +69,8 @@ class SyncQueueRepositoryImpl implements SyncQueueRepository {
 
   @override
   Future<ReporteSync> procesarCola({int maxElementos = 20}) {
-    return _enCurso ??= _procesar(maxElementos).whenComplete(() => _enCurso = null);
+    return _enCurso ??= _procesar(maxElementos)
+        .whenComplete(() => _enCurso = null);
   }
 
   Future<ReporteSync> _procesar(int maxElementos) async {
@@ -79,7 +80,10 @@ class SyncQueueRepositoryImpl implements SyncQueueRepository {
       return ReporteSync(restantes: await _local.contarPendientes());
     }
 
-    final (:reclamados, :omitidos) = await _local.reclamarListos(limite: maxElementos, ahora: _reloj());
+    final (:reclamados, :omitidos) = await _local.reclamarListos(
+      limite: maxElementos,
+      ahora: _reloj(),
+    );
     var enviados = 0, fallidos = 0;
 
     for (var i = 0; i < reclamados.length; i++) {
@@ -128,8 +132,12 @@ class SyncQueueRepositoryImpl implements SyncQueueRepository {
       await _local.marcarFotoSubida(foto.id);
     }
 
-    await _remoto.upsertTrabajo(TrabajoDto.fromEntity(trabajo, trabajadorId: uid));
-    await _remoto.upsertFotos([for (final f in trabajo.fotos) FotoDto.fromEntity(f, trabajadorId: uid)]);
+    await _remoto.upsertTrabajo(
+      TrabajoDto.fromEntity(trabajo, trabajadorId: uid),
+    );
+    await _remoto.upsertFotos([
+      for (final f in trabajo.fotos) FotoDto.fromEntity(f, trabajadorId: uid),
+    ]);
     await _local.completar(elemento);
 
     for (final f in trabajo.fotos) {
