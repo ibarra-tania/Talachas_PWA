@@ -107,7 +107,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: "pwa-${{ env.VERSION }}", path: deploy/public }
       - name: Desplegar
-        run: npx --yes vercel@39 --cwd deploy deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@39 --cwd deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
 
   # 4 ─────────────────────────────────────────────────────────────────────────
   verificacion:
@@ -148,7 +148,7 @@ jobs:
           gh release download "$ANTERIOR" --pattern "talachas-pwa-*.zip" --dir .
           mkdir -p deploy/public && unzip -q talachas-pwa-*.zip -d deploy/public
       - name: Volver a desplegarlo
-        run: npx --yes vercel@39 --cwd deploy deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: npx --yes vercel@39 --cwd deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
       - name: Confirmar que el servicio volvió
         run: node tool/verificar_despliegue.mjs
         env:
