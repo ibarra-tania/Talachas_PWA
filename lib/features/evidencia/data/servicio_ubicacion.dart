@@ -14,8 +14,8 @@ import '../../trabajos/domain/entities/geo_sello.dart';
 class ServicioUbicacion {
   /// Crea el servicio. [plataforma] es inyectable para pruebas.
   ServicioUbicacion({GeolocatorPlatform? plataforma, DateTime Function()? reloj})
-      : _geo = plataforma ?? GeolocatorPlatform.instance,
-        _reloj = reloj ?? DateTime.now;
+    : _geo = plataforma ?? GeolocatorPlatform.instance,
+      _reloj = reloj ?? DateTime.now;
 
   final GeolocatorPlatform _geo;
   final DateTime Function() _reloj;
@@ -31,10 +31,12 @@ class ServicioUbicacion {
     var permiso = await _geo.checkPermission();
     if (permiso == LocationPermission.denied) permiso = await _geo.requestPermission();
     return switch (permiso) {
-      LocationPermission.deniedForever => const Err(PermissionFailure(
+      LocationPermission.deniedForever => const Err(
+        PermissionFailure(
           'La ubicación está bloqueada. Habilítala en Ajustes para registrar evidencia.',
           permanente: true,
-        )),
+        ),
+      ),
       LocationPermission.denied => const Err(PermissionFailure('Sin ubicación no podemos sellar la evidencia.')),
       _ => const Ok(null),
     };
@@ -56,17 +58,21 @@ class ServicioUbicacion {
         return const Err(ValidationFailure('La ubicación está desactualizada. Intenta de nuevo.', codigo: 'GPS_VIEJO'));
       }
       if (pos.accuracy > precisionMaximaM) {
-        return Err(ValidationFailure(
-          'Señal GPS débil (±${pos.accuracy.round()} m). Sal a cielo abierto un momento.',
-          codigo: 'GPS_IMPRECISO',
-        ));
+        return Err(
+          ValidationFailure(
+            'Señal GPS débil (±${pos.accuracy.round()} m). Sal a cielo abierto un momento.',
+            codigo: 'GPS_IMPRECISO',
+          ),
+        );
       }
-      return Ok(GeoSello(
-        latitud: pos.latitude,
-        longitud: pos.longitude,
-        precisionM: pos.accuracy,
-        capturadoEn: _reloj().toUtc(),
-      ));
+      return Ok(
+        GeoSello(
+          latitud: pos.latitude,
+          longitud: pos.longitude,
+          precisionM: pos.accuracy,
+          capturadoEn: _reloj().toUtc(),
+        ),
+      );
     } on TimeoutException {
       return const Err(ValidationFailure('No hubo señal GPS en 15 s.', codigo: 'GPS_TIMEOUT'));
     } on LocationServiceDisabledException {

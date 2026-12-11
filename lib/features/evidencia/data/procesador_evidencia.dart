@@ -93,13 +93,13 @@ class ImagenPreparada {
 
   /// Vista como `img.Image` (sin copiar el búfer).
   img.Image aImagen() => img.Image.fromBytes(
-        width: ancho,
-        height: alto,
-        bytes: rgba.buffer,
-        bytesOffset: rgba.offsetInBytes,
-        numChannels: 4,
-        order: img.ChannelOrder.rgba,
-      );
+    width: ancho,
+    height: alto,
+    bytes: rgba.buffer,
+    bytesOffset: rgba.offsetInBytes,
+    numChannels: 4,
+    order: img.ChannelOrder.rgba,
+  );
 }
 
 /// Pipeline de evidencia: orientación → redimensión → difuminado de rostros → borrado de EXIF →
@@ -124,8 +124,7 @@ class ProcesadorEvidencia {
   /// Fase 1 en segundo plano: decodifica, endereza, redimensiona y entrega RGBA.
   ///
   /// Entre esta fase y [finalizar] se aplica el difuminado de rostros.
-  Future<ImagenPreparada> preparar(Uint8List original) =>
-      compute(_prepararEnIsolate, (original, ladoMaximo));
+  Future<ImagenPreparada> preparar(Uint8List original) => compute(_prepararEnIsolate, (original, ladoMaximo));
 
   /// Fase 2 en segundo plano: dHash, marca de agua y compresión ≤ 500 KB.
   Future<EvidenciaProcesada> finalizar(ImagenPreparada preparada, MarcaAgua marca) =>
@@ -134,8 +133,7 @@ class ProcesadorEvidencia {
   static EvidenciaProcesada _procesarEnIsolate((Uint8List, MarcaAgua, int, int) args) =>
       procesarSincrono(args.$1, args.$2, ladoMaximo: args.$3, tamanoMaximo: args.$4);
 
-  static ImagenPreparada _prepararEnIsolate((Uint8List, int) args) =>
-      prepararSincrono(args.$1, ladoMaximo: args.$2);
+  static ImagenPreparada _prepararEnIsolate((Uint8List, int) args) => prepararSincrono(args.$1, ladoMaximo: args.$2);
 
   static EvidenciaProcesada _finalizarEnIsolate((ImagenPreparada, MarcaAgua, int) args) =>
       finalizarSincrono(args.$1, args.$2, tamanoMaximo: args.$3);
@@ -148,8 +146,7 @@ class ProcesadorEvidencia {
     MarcaAgua marca, {
     int ladoMaximo = 1600,
     int tamanoMaximo = FotoEvidencia.tamanoMaximoBytes,
-  }) =>
-      finalizarSincrono(prepararSincrono(original, ladoMaximo: ladoMaximo), marca, tamanoMaximo: tamanoMaximo);
+  }) => finalizarSincrono(prepararSincrono(original, ladoMaximo: ladoMaximo), marca, tamanoMaximo: tamanoMaximo);
 
   /// Decodifica, aplica la orientación EXIF y limita el lado mayor.
   ///

@@ -19,10 +19,10 @@ enum TipoAviso {
 
   /// Color de acento en el modo vigente.
   Color color(AppColors c) => switch (this) {
-        exito => c.sello,
-        info => c.primario,
-        error => c.peligro,
-      };
+    exito => c.sello,
+    info => c.primario,
+    error => c.peligro,
+  };
 
   /// Ícono.
   final IconData icono;
@@ -68,7 +68,12 @@ abstract final class Avisos {
               children: [
                 Icon(tipo.icono, color: tipo.color(context.colores)),
                 const SizedBox(width: 12),
-                Expanded(child: Text(mensaje, style: TextStyle(color: context.colores.tinta, fontWeight: FontWeight.w600))),
+                Expanded(
+                  child: Text(
+                    mensaje,
+                    style: TextStyle(color: context.colores.tinta, fontWeight: FontWeight.w600),
+                  ),
+                ),
               ],
             ),
           ),

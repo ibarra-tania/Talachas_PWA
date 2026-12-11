@@ -111,10 +111,20 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
     final compacto = context.claseTamano == ClaseTamano.compacta;
 
     Widget par(Widget a, Widget b) => compacto
-        ? Column(children: [a, const SizedBox(height: Espacio.s2), b])
+        ? Column(
+            children: [
+              a,
+              const SizedBox(height: Espacio.s2),
+              b,
+            ],
+          )
         : Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Expanded(child: a), const SizedBox(width: Espacio.s2), Expanded(child: b)],
+            children: [
+              Expanded(child: a),
+              const SizedBox(width: Espacio.s2),
+              Expanded(child: b),
+            ],
           );
 
     return Form(
@@ -127,8 +137,17 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
             padding: const EdgeInsets.fromLTRB(Espacio.s3, Espacio.s3, Espacio.s1, 0),
             child: Row(
               children: [
-                Expanded(child: Text(widget.inicial == null ? 'Agregar dirección' : 'Editar dirección', style: t.headlineSmall)),
-                IconButton(tooltip: 'Cerrar', onPressed: () => Navigator.pop(context, false), icon: const Icon(Icons.close_rounded)),
+                Expanded(
+                  child: Text(
+                    widget.inicial == null ? 'Agregar dirección' : 'Editar dirección',
+                    style: t.headlineSmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Cerrar',
+                  onPressed: () => Navigator.pop(context, false),
+                  icon: const Icon(Icons.close_rounded),
+                ),
               ],
             ),
           ),
@@ -155,7 +174,10 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                             label: Text(s),
                             selected: _etiqueta.text == s,
                             showCheckmark: false,
-                            labelStyle: TextStyle(color: _etiqueta.text == s ? c.fondo : c.tinta, fontWeight: FontWeight.w600),
+                            labelStyle: TextStyle(
+                              color: _etiqueta.text == s ? c.fondo : c.tinta,
+                              fontWeight: FontWeight.w600,
+                            ),
                             onSelected: (_) => setState(() => _etiqueta.text = s),
                           ),
                       ],
@@ -178,7 +200,11 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                           child: TextFormField(
                             controller: _ext,
                             maxLength: 20,
-                            decoration: const InputDecoration(labelText: 'Número', hintText: '45 o S/N', counterText: ''),
+                            decoration: const InputDecoration(
+                              labelText: 'Número',
+                              hintText: '45 o S/N',
+                              counterText: '',
+                            ),
                             validator: (v) => _requerido(v, 'el número', min: 1),
                           ),
                         ),
@@ -187,7 +213,11 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                           child: TextFormField(
                             controller: _int,
                             maxLength: 20,
-                            decoration: const InputDecoration(labelText: 'Interior', helperText: 'Opcional', counterText: ''),
+                            decoration: const InputDecoration(
+                              labelText: 'Interior',
+                              helperText: 'Opcional',
+                              counterText: '',
+                            ),
                           ),
                         ),
                         const SizedBox(width: Espacio.s2),
@@ -196,7 +226,10 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                             controller: _cp,
                             keyboardType: TextInputType.number,
                             autofillHints: const [AutofillHints.postalCode],
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(5)],
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(5),
+                            ],
                             decoration: const InputDecoration(labelText: 'C. P.'),
                             validator: (v) => RegExp(r'^\d{5}$').hasMatch(v ?? '') ? null : 'Son 5 dígitos.',
                           ),
@@ -252,7 +285,10 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: Espacio.s2),
-                      Semantics(liveRegion: true, child: Text(_error!, style: TextStyle(color: c.peligro))),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(_error!, style: TextStyle(color: c.peligro)),
+                      ),
                     ],
                   ],
                 ),
@@ -260,7 +296,9 @@ class _FormularioDireccionState extends State<_FormularioDireccion> {
             ),
           ),
           DecoratedBox(
-            decoration: BoxDecoration(border: Border(top: BorderSide(color: c.borde))),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: c.borde)),
+            ),
             child: Padding(
               padding: const EdgeInsets.all(Espacio.s2),
               child: Row(

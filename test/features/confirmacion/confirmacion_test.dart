@@ -57,8 +57,9 @@ void main() {
     });
 
     test('normaliza el token (espacios y mayúsculas) antes de enviarlo', () async {
-      when(() => repo.confirmarConToken(qr.token))
-          .thenAnswer((_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.confirmado, trabajoId: trabajoId)));
+      when(() => repo.confirmarConToken(qr.token)).thenAnswer(
+        (_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.confirmado, trabajoId: trabajoId)),
+      );
       final r = await ConfirmarServicio(repo).conToken('  ${qr.token.toUpperCase()} ');
       expect(r.isOk, isTrue);
       verify(() => repo.confirmarConToken(qr.token)).called(1);
@@ -70,8 +71,9 @@ void main() {
     });
 
     test('acepta OTP con espacio visual ("482 913")', () async {
-      when(() => repo.confirmarConOtp(slug: 'm-ana', otp: '482913'))
-          .thenAnswer((_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.confirmado)));
+      when(
+        () => repo.confirmarConOtp(slug: 'm-ana', otp: '482913'),
+      ).thenAnswer((_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.confirmado)));
       await ConfirmarServicio(repo).conOtp(slug: 'm-ana', otp: '482 913');
       verify(() => repo.confirmarConOtp(slug: 'm-ana', otp: '482913')).called(1);
     });
@@ -120,8 +122,9 @@ void main() {
     blocTest<QrConfirmacionCubit, QrState>(
       'si el trabajo aún no está en la nube muestra el error',
       build: () {
-        when(() => repo.generar(trabajoId))
-            .thenAnswer((_) async => const Err(ServerFailure('No tienes permiso para esta acción.', codigo: '42501')));
+        when(
+          () => repo.generar(trabajoId),
+        ).thenAnswer((_) async => const Err(ServerFailure('No tienes permiso para esta acción.', codigo: '42501')));
         return QrConfirmacionCubit(generar: GenerarQrConfirmacion(repo), repo: repo, reloj: () => ahora);
       },
       act: (c) => c.iniciar(trabajoId),
@@ -134,9 +137,11 @@ void main() {
       'confirma y luego permite reseñar el mismo trabajo',
       build: () {
         when(() => repo.confirmarConToken(qr.token)).thenAnswer(
-            (_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.confirmado, trabajoId: trabajoId)));
-        when(() => repo.publicarResena(trabajoId: trabajoId, calificacion: 5, comentario: 'Excelente'))
-            .thenAnswer((_) async => const Ok(null));
+          (_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.confirmado, trabajoId: trabajoId)),
+        );
+        when(
+          () => repo.publicarResena(trabajoId: trabajoId, calificacion: 5, comentario: 'Excelente'),
+        ).thenAnswer((_) async => const Ok(null));
         return ConfirmarServicioCubit(confirmar: ConfirmarServicio(repo), resenar: PublicarResena(repo));
       },
       act: (c) async {
@@ -159,8 +164,9 @@ void main() {
     blocTest<ConfirmarServicioCubit, ConfirmarState>(
       'un QR ya usado por otro no habilita la reseña',
       build: () {
-        when(() => repo.confirmarConToken(qr.token)).thenAnswer(
-            (_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.usado, trabajoId: trabajoId)));
+        when(
+          () => repo.confirmarConToken(qr.token),
+        ).thenAnswer((_) async => const Ok(RespuestaConfirmacion(ResultadoConfirmacion.usado, trabajoId: trabajoId)));
         return ConfirmarServicioCubit(confirmar: ConfirmarServicio(repo), resenar: PublicarResena(repo));
       },
       act: (c) async {
@@ -169,8 +175,13 @@ void main() {
       },
       verify: (c) {
         expect(c.state.puedeResenar, isFalse);
-        verifyNever(() => repo.publicarResena(
-            trabajoId: any(named: 'trabajoId'), calificacion: any(named: 'calificacion'), comentario: any(named: 'comentario')));
+        verifyNever(
+          () => repo.publicarResena(
+            trabajoId: any(named: 'trabajoId'),
+            calificacion: any(named: 'calificacion'),
+            comentario: any(named: 'comentario'),
+          ),
+        );
       },
     );
   });

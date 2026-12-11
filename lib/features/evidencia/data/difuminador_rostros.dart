@@ -62,8 +62,7 @@ class DifuminadorDartPuro implements Difuminador {
   const DifuminadorDartPuro();
 
   @override
-  Future<Uint8List> difuminar(ImagenPreparada imagen, List<ui.Rect> zonas) async =>
-      difuminarSincrono(imagen, zonas);
+  Future<Uint8List> difuminar(ImagenPreparada imagen, List<ui.Rect> zonas) async => difuminarSincrono(imagen, zonas);
 
   /// Versión síncrona.
   static Uint8List difuminarSincrono(ImagenPreparada imagen, List<ui.Rect> zonas) {
@@ -73,7 +72,11 @@ class DifuminadorDartPuro implements Difuminador {
       final w = z.width.ceil(), h = z.height.ceil();
       // Pixelado + desenfoque: doblemente irreversible.
       final recorte = img.copyCrop(destino, x: x, y: y, width: w, height: h);
-      final bloques = img.copyResize(recorte, width: (w / 12).ceil().clamp(1, w), interpolation: img.Interpolation.average);
+      final bloques = img.copyResize(
+        recorte,
+        width: (w / 12).ceil().clamp(1, w),
+        interpolation: img.Interpolation.average,
+      );
       final borroso = img.gaussianBlur(
         img.copyResize(bloques, width: w, height: h, interpolation: img.Interpolation.linear),
         radius: (ZonasPrivadas.sigmaPara(z) / 2).round(),
@@ -88,7 +91,10 @@ class DifuminadorDartPuro implements Difuminador {
 /// sin difuminar por un error del motor gráfico.
 class DifuminadorConRespaldo implements Difuminador {
   /// Crea el difuminador.
-  const DifuminadorConRespaldo({this.principal = const DifuminadorImageFilter(), this.respaldo = const DifuminadorDartPuro()});
+  const DifuminadorConRespaldo({
+    this.principal = const DifuminadorImageFilter(),
+    this.respaldo = const DifuminadorDartPuro(),
+  });
 
   /// Implementación preferida.
   final Difuminador principal;

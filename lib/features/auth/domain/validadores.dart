@@ -30,10 +30,10 @@ enum RequisitoContrasena {
 
   /// `true` si [contrasena] lo cumple.
   bool cumple(String contrasena) => switch (this) {
-        largo => contrasena.length >= 8,
-        letra => RegExp(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]').hasMatch(contrasena),
-        numero => RegExp(r'\d').hasMatch(contrasena),
-      };
+    largo => contrasena.length >= 8,
+    letra => RegExp(r'[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]').hasMatch(contrasena),
+    numero => RegExp(r'\d').hasMatch(contrasena),
+  };
 }
 
 /// Error de una contraseña NUEVA, o `null` si cumple todos los requisitos.

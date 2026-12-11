@@ -71,7 +71,10 @@ class TarjetaTrabajo extends StatelessWidget {
                             const Spacer(),
                             Icon(Icons.photo_library_outlined, size: 15, color: context.colores.tintaSuave),
                             const SizedBox(width: 4),
-                            Text('${t.fotos.length}', style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
+                            Text(
+                              '${t.fotos.length}',
+                              style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
+                            ),
                           ],
                         ),
                       ],

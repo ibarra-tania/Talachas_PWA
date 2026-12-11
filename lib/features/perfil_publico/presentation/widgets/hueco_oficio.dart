@@ -28,7 +28,8 @@ class HuecoOficio extends StatelessWidget {
       onSelected: (v) => onCambio(v == _cualquiera ? null : v),
       itemBuilder: (_) => [
         const PopupMenuItem(value: _cualquiera, child: Text('Cualquier oficio')),
-        for (final e in oficios.entries.where((e) => e.key != 'otro')) PopupMenuItem(value: e.key, child: Text(e.value)),
+        for (final e in oficios.entries.where((e) => e.key != 'otro'))
+          PopupMenuItem(value: e.key, child: Text(e.value)),
       ],
       child: Semantics(
         button: true,
@@ -36,12 +37,18 @@ class HuecoOficio extends StatelessWidget {
         child: ExcludeSemantics(
           child: Container(
             padding: const EdgeInsets.only(bottom: 4),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: estilo.color ?? context.colores.tinta, width: 2))),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: estilo.color ?? context.colores.tinta, width: 2)),
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(palabra, style: estilo),
-                Icon(Icons.expand_more_rounded, color: estilo.color ?? context.colores.tinta, size: (estilo.fontSize ?? 32) * 0.8),
+                Icon(
+                  Icons.expand_more_rounded,
+                  color: estilo.color ?? context.colores.tinta,
+                  size: (estilo.fontSize ?? 32) * 0.8,
+                ),
               ],
             ),
           ),

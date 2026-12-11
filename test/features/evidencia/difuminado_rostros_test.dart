@@ -17,7 +17,12 @@ ImagenPreparada _tablero(int w, int h) {
       ..g = v
       ..b = v;
   }
-  return ImagenPreparada(rgba: im.getBytes(order: img.ChannelOrder.rgba), ancho: w, alto: h, escala: 1);
+  return ImagenPreparada(
+    rgba: im.getBytes(order: img.ChannelOrder.rgba),
+    ancho: w,
+    alto: h,
+    escala: 1,
+  );
 }
 
 /// Varianza de luminancia dentro de una zona (alta = nítido, baja = difuminado).
@@ -71,17 +76,27 @@ void main() {
 
       final salida = DifuminadorDartPuro.difuminarSincrono(base, [zona]);
 
-      expect(_varianza(salida, 320, zona), lessThan(_varianza(base.rgba, 320, zona) * 0.1),
-          reason: 'el rostro deja de ser reconocible');
+      expect(
+        _varianza(salida, 320, zona),
+        lessThan(_varianza(base.rgba, 320, zona) * 0.1),
+        reason: 'el rostro deja de ser reconocible',
+      );
       expect(_varianza(salida, 320, fuera), _varianza(base.rgba, 320, fuera), reason: 'el resto de la obra intacto');
     });
 
     test('el pipeline completo acepta la imagen difuminada', () {
       final base = _tablero(640, 480);
-      final privada = base.conPixeles(DifuminadorDartPuro.difuminarSincrono(base, [const Rect.fromLTWH(100, 100, 200, 200)]));
+      final privada = base.conPixeles(
+        DifuminadorDartPuro.difuminarSincrono(base, [const Rect.fromLTWH(100, 100, 200, 200)]),
+      );
       final r = ProcesadorEvidencia.finalizarSincrono(
         privada,
-        MarcaAgua(fechaLocal: DateTime(2026, 11, 11), ubicacionAproximada: '19.43, -99.13', precisionM: 8, idCorto: 'abc123'),
+        MarcaAgua(
+          fechaLocal: DateTime(2026, 11, 11),
+          ubicacionAproximada: '19.43, -99.13',
+          precisionM: 8,
+          idCorto: 'abc123',
+        ),
       );
       expect(img.decodeJpg(r.bytes), isNotNull);
       expect(r.ancho, 640);
@@ -90,7 +105,9 @@ void main() {
 
   test('DifuminadorConRespaldo usa el respaldo si la GPU falla', () async {
     final base = _tablero(64, 64);
-    final r = await const DifuminadorConRespaldo(principal: _Falla()).difuminar(base, [const Rect.fromLTWH(0, 0, 32, 32)]);
+    final r = await const DifuminadorConRespaldo(
+      principal: _Falla(),
+    ).difuminar(base, [const Rect.fromLTWH(0, 0, 32, 32)]);
     expect(r, isNot(equals(base.rgba)));
   });
 

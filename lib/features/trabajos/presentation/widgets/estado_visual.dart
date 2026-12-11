@@ -35,52 +35,54 @@ class EstadoVisual {
 
   /// Calcula el estado visual de [t].
   factory EstadoVisual.de(Trabajo t, AppColors c) => switch ((t.estadoSync, t.estado)) {
-        (EstadoSync.fallido, _) => EstadoVisual._(
-            etiqueta: 'Error al enviar',
-            color: c.peligro,
-            icono: Icons.error_rounded,
-            siguiente: 'No se pudo subir después de varios intentos. Toca "Enviar ahora" para reintentar.',
-            completadas: 1,
-            error: true,
-          ),
-        (EstadoSync.pendiente, _) => EstadoVisual._(
-            etiqueta: 'En el teléfono',
-            color: c.ladrillo,
-            icono: Icons.phone_android_rounded,
-            siguiente: 'Está guardado en tu celular. Se sube solo en cuanto haya señal.',
-            completadas: 1,
-          ),
-        (EstadoSync.enviando, _) => EstadoVisual._(
-            etiqueta: 'Subiendo…',
-            color: c.primario,
-            icono: Icons.cloud_upload_rounded,
-            siguiente: 'Se está subiendo a la nube.',
-            completadas: 1,
-          ),
-        (EstadoSync.sincronizado, EstadoTrabajo.pendienteConfirmacion) => EstadoVisual._(
-            etiqueta: 'Falta confirmación',
-            color: c.alerta,
-            icono: Icons.qr_code_2_rounded,
-            siguiente: 'Ya está en la nube. Muéstrale el QR a tu cliente para que confirme el trabajo; '
-                'hasta entonces no aparece en tu perfil público.',
-            completadas: 2,
-          ),
-        (EstadoSync.sincronizado, EstadoTrabajo.enRevision) => EstadoVisual._(
-            etiqueta: 'En revisión',
-            color: c.primario,
-            icono: Icons.policy_rounded,
-            siguiente: 'El sistema antifraude detectó algo inusual (p. ej. una foto repetida). '
-                'Se revisa antes de publicarlo.',
-            completadas: 2,
-          ),
-        (EstadoSync.sincronizado, EstadoTrabajo.verificado) => EstadoVisual._(
-            etiqueta: 'Verificado',
-            color: c.sello,
-            icono: Icons.verified_rounded,
-            siguiente: 'Tu cliente lo confirmó. Ya cuenta en tu reputación y se ve en tu perfil público.',
-            completadas: 4,
-          ),
-      };
+    (EstadoSync.fallido, _) => EstadoVisual._(
+      etiqueta: 'Error al enviar',
+      color: c.peligro,
+      icono: Icons.error_rounded,
+      siguiente: 'No se pudo subir después de varios intentos. Toca "Enviar ahora" para reintentar.',
+      completadas: 1,
+      error: true,
+    ),
+    (EstadoSync.pendiente, _) => EstadoVisual._(
+      etiqueta: 'En el teléfono',
+      color: c.ladrillo,
+      icono: Icons.phone_android_rounded,
+      siguiente: 'Está guardado en tu celular. Se sube solo en cuanto haya señal.',
+      completadas: 1,
+    ),
+    (EstadoSync.enviando, _) => EstadoVisual._(
+      etiqueta: 'Subiendo…',
+      color: c.primario,
+      icono: Icons.cloud_upload_rounded,
+      siguiente: 'Se está subiendo a la nube.',
+      completadas: 1,
+    ),
+    (EstadoSync.sincronizado, EstadoTrabajo.pendienteConfirmacion) => EstadoVisual._(
+      etiqueta: 'Falta confirmación',
+      color: c.alerta,
+      icono: Icons.qr_code_2_rounded,
+      siguiente:
+          'Ya está en la nube. Muéstrale el QR a tu cliente para que confirme el trabajo; '
+          'hasta entonces no aparece en tu perfil público.',
+      completadas: 2,
+    ),
+    (EstadoSync.sincronizado, EstadoTrabajo.enRevision) => EstadoVisual._(
+      etiqueta: 'En revisión',
+      color: c.primario,
+      icono: Icons.policy_rounded,
+      siguiente:
+          'El sistema antifraude detectó algo inusual (p. ej. una foto repetida). '
+          'Se revisa antes de publicarlo.',
+      completadas: 2,
+    ),
+    (EstadoSync.sincronizado, EstadoTrabajo.verificado) => EstadoVisual._(
+      etiqueta: 'Verificado',
+      color: c.sello,
+      icono: Icons.verified_rounded,
+      siguiente: 'Tu cliente lo confirmó. Ya cuenta en tu reputación y se ve en tu perfil público.',
+      completadas: 4,
+    ),
+  };
 
   /// Texto corto.
   final String etiqueta;

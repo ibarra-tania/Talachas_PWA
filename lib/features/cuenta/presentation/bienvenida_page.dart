@@ -55,7 +55,8 @@ class _BienvenidaPageState extends State<BienvenidaPage> {
         children: [
           EncabezadoWeb(
             acciones: [
-              if (_paso < _total) TextButton(onPressed: () => context.go('/cuenta'), child: const Text('Terminar después')),
+              if (_paso < _total)
+                TextButton(onPressed: () => context.go('/cuenta'), child: const Text('Terminar después')),
             ],
           ),
           Expanded(
@@ -66,66 +67,74 @@ class _BienvenidaPageState extends State<BienvenidaPage> {
                 final maestro = perfil.esMaestro;
                 final (titulo, bajada, cuerpo) = switch (_paso) {
                   0 => (
-                      'Ponle cara a tu cuenta',
-                      maestro
-                          ? 'Los clientes confían más en un perfil con foto. Puede ser tu cara o el logo de tu negocio.'
-                          : 'Así el maestro sabe con quién habla cuando le pides una cotización.',
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const AvatarEditable(),
-                          const SizedBox(height: Espacio.s4),
-                          Row(
-                            children: [
-                              FilledButton(onPressed: _siguiente, child: const Text('Continuar')),
-                              const SizedBox(width: Espacio.s1),
-                              TextButton(onPressed: _siguiente, child: const Text('Saltar este paso')),
-                            ],
-                          ),
-                        ],
-                      ),
+                    'Ponle cara a tu cuenta',
+                    maestro
+                        ? 'Los clientes confían más en un perfil con foto. Puede ser tu cara o el logo de tu negocio.'
+                        : 'Así el maestro sabe con quién habla cuando le pides una cotización.',
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const AvatarEditable(),
+                        const SizedBox(height: Espacio.s4),
+                        Row(
+                          children: [
+                            FilledButton(onPressed: _siguiente, child: const Text('Continuar')),
+                            const SizedBox(width: Espacio.s1),
+                            TextButton(onPressed: _siguiente, child: const Text('Saltar este paso')),
+                          ],
+                        ),
+                      ],
                     ),
+                  ),
                   1 => (
-                      maestro ? 'Tu oficio y tu zona' : 'Tus datos de contacto',
-                      maestro
-                          ? 'Con esto apareces en las búsquedas de tu colonia.'
-                          : 'Tu nombre y tu WhatsApp para que el maestro te responda.',
-                      SeccionPerfil(key: ValueKey('ob-${perfil.id}'), perfil: perfil, enOnboarding: true, alGuardar: _siguiente),
+                    maestro ? 'Tu oficio y tu zona' : 'Tus datos de contacto',
+                    maestro
+                        ? 'Con esto apareces en las búsquedas de tu colonia.'
+                        : 'Tu nombre y tu WhatsApp para que el maestro te responda.',
+                    SeccionPerfil(
+                      key: ValueKey('ob-${perfil.id}'),
+                      perfil: perfil,
+                      enOnboarding: true,
+                      alGuardar: _siguiente,
                     ),
+                  ),
                   2 => (
-                      maestro ? '¿Dónde está tu taller?' : '¿A dónde irá el maestro?',
-                      maestro
-                          ? 'Es opcional y privada: nunca se publica. La puedes cambiar cuando quieras.'
-                          : 'Guarda tu dirección para no escribirla en cada cotización. Solo tú la ves.',
-                      Row(
-                        children: [
-                          FilledButton.icon(
-                            onPressed: _agregarDireccion,
-                            icon: const Icon(Icons.add_location_alt_outlined, size: 20),
-                            label: const Text('Agregar dirección'),
-                          ),
-                          const SizedBox(width: Espacio.s1),
-                          TextButton(onPressed: _siguiente, child: const Text('Lo hago después')),
-                        ],
-                      ),
+                    maestro ? '¿Dónde está tu taller?' : '¿A dónde irá el maestro?',
+                    maestro
+                        ? 'Es opcional y privada: nunca se publica. La puedes cambiar cuando quieras.'
+                        : 'Guarda tu dirección para no escribirla en cada cotización. Solo tú la ves.',
+                    Row(
+                      children: [
+                        FilledButton.icon(
+                          onPressed: _agregarDireccion,
+                          icon: const Icon(Icons.add_location_alt_outlined, size: 20),
+                          label: const Text('Agregar dirección'),
+                        ),
+                        const SizedBox(width: Espacio.s1),
+                        TextButton(onPressed: _siguiente, child: const Text('Lo hago después')),
+                      ],
                     ),
+                  ),
                   _ => (
-                      'Tu cuenta está lista',
-                      maestro
-                          ? 'Para registrar trabajos con fotos selladas necesitas la app en tu teléfono.'
-                          : 'Ya puedes buscar maestros y pedir cotizaciones con tus datos guardados.',
-                      Wrap(
-                        spacing: Espacio.s1,
-                        runSpacing: Espacio.s1,
-                        children: [
-                          if (maestro)
-                            const BotonDescarga(estilo: EstiloBotonDescarga.principal)
-                          else
-                            FilledButton(onPressed: () => context.go('/directorio'), child: const Text('Buscar maestros')),
-                          OutlinedButton(onPressed: () => context.go('/cuenta'), child: const Text('Ir a mi cuenta')),
-                        ],
-                      ),
+                    'Tu cuenta está lista',
+                    maestro
+                        ? 'Para registrar trabajos con fotos selladas necesitas la app en tu teléfono.'
+                        : 'Ya puedes buscar maestros y pedir cotizaciones con tus datos guardados.',
+                    Wrap(
+                      spacing: Espacio.s1,
+                      runSpacing: Espacio.s1,
+                      children: [
+                        if (maestro)
+                          const BotonDescarga(estilo: EstiloBotonDescarga.principal)
+                        else
+                          FilledButton(
+                            onPressed: () => context.go('/directorio'),
+                            child: const Text('Buscar maestros'),
+                          ),
+                        OutlinedButton(onPressed: () => context.go('/cuenta'), child: const Text('Ir a mi cuenta')),
+                      ],
                     ),
+                  ),
                 };
 
                 return SingleChildScrollView(

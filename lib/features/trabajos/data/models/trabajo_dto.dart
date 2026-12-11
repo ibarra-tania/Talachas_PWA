@@ -37,18 +37,18 @@ abstract class TrabajoDto with _$TrabajoDto {
 
   /// Construye el DTO desde la entidad de dominio.
   factory TrabajoDto.fromEntity(Trabajo t, {required String trabajadorId}) => TrabajoDto(
-        id: t.id,
-        trabajadorId: trabajadorId,
-        titulo: t.titulo.trim(),
-        descripcion: t.descripcion?.trim(),
-        oficio: t.oficio,
-        colonia: t.colonia,
-        municipio: t.municipio,
-        latitud: t.sello.latitud,
-        longitud: t.sello.longitud,
-        precisionM: t.sello.precisionM,
-        capturadoEn: t.sello.capturadoEn.toUtc(),
-      );
+    id: t.id,
+    trabajadorId: trabajadorId,
+    titulo: t.titulo.trim(),
+    descripcion: t.descripcion?.trim(),
+    oficio: t.oficio,
+    colonia: t.colonia,
+    municipio: t.municipio,
+    latitud: t.sello.latitud,
+    longitud: t.sello.longitud,
+    precisionM: t.sello.precisionM,
+    capturadoEn: t.sello.capturadoEn.toUtc(),
+  );
 
   /// Estado de verificación tipado.
   EstadoTrabajo get estadoDominio => EstadoTrabajo.desdeDb(estado ?? '');
@@ -78,28 +78,28 @@ abstract class FotoDto with _$FotoDto {
 
   /// Construye el DTO desde la entidad de dominio.
   factory FotoDto.fromEntity(FotoEvidencia f, {required String trabajadorId}) => FotoDto(
-        id: f.id,
-        trabajoId: f.trabajoId,
-        trabajadorId: trabajadorId,
-        etapa: f.etapa.name,
-        storagePath: f.rutaRemota(trabajadorId),
-        sha256: f.sha256,
-        phashHex: f.phashHex,
-        tamanoBytes: f.tamanoBytes,
-        latitud: f.sello.latitud,
-        longitud: f.sello.longitud,
-        precisionM: f.sello.precisionM,
-        capturadaEn: f.sello.capturadoEn.toUtc(),
-      );
+    id: f.id,
+    trabajoId: f.trabajoId,
+    trabajadorId: trabajadorId,
+    etapa: f.etapa.name,
+    storagePath: f.rutaRemota(trabajadorId),
+    sha256: f.sha256,
+    phashHex: f.phashHex,
+    tamanoBytes: f.tamanoBytes,
+    latitud: f.sello.latitud,
+    longitud: f.sello.longitud,
+    precisionM: f.sello.precisionM,
+    capturadaEn: f.sello.capturadoEn.toUtc(),
+  );
 }
 
 /// Conversión del sello para reutilizar en mapeos locales.
 extension GeoSelloJson on GeoSello {
   /// Mapa con nombres de columna de base de datos.
   Map<String, Object?> toColumnas({String sufijo = 'capturado_en'}) => {
-        'latitud': latitud,
-        'longitud': longitud,
-        'precision_m': precisionM,
-        sufijo: capturadoEn.toUtc().toIso8601String(),
-      };
+    'latitud': latitud,
+    'longitud': longitud,
+    'precision_m': precisionM,
+    sufijo: capturadoEn.toUtc().toIso8601String(),
+  };
 }

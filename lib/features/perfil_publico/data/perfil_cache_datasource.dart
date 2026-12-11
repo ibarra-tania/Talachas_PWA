@@ -22,8 +22,7 @@ class PerfilCacheDataSource {
   final Duration vigencia;
 
   /// Abre la caja (llamar tras `Hive.initFlutter()`).
-  static Future<PerfilCacheDataSource> abrir() async =>
-      PerfilCacheDataSource(await Hive.openBox<String>(nombreCaja));
+  static Future<PerfilCacheDataSource> abrir() async => PerfilCacheDataSource(await Hive.openBox<String>(nombreCaja));
 
   /// Lee el perfil si existe y no expiró.
   PerfilPublico? leer(String slug, {DateTime? ahora}) {
@@ -41,9 +40,9 @@ class PerfilCacheDataSource {
 
   /// Guarda el perfil.
   Future<void> guardar(PerfilPublico perfil, {DateTime? ahora}) => _caja.put(
-        perfil.slug,
-        jsonEncode({'guardado_en': (ahora ?? DateTime.now()).toIso8601String(), 'perfil': perfil.toJson()}),
-      );
+    perfil.slug,
+    jsonEncode({'guardado_en': (ahora ?? DateTime.now()).toIso8601String(), 'perfil': perfil.toJson()}),
+  );
 
   /// Borra un perfil (p. ej. si el maestro eliminó su cuenta).
   Future<void> borrar(String slug) => _caja.delete(slug);

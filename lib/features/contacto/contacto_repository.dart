@@ -49,7 +49,9 @@ class SolicitudCotizacion extends Equatable {
     if (!_telefono.hasMatch(c) && !_correo.hasMatch(c)) {
       return const ValidationFailure('Escribe un teléfono de 10 dígitos o un correo.', codigo: 'CONTACTO');
     }
-    if (d.length < 10) return const ValidationFailure('Cuéntale al maestro un poco más (mínimo 10 letras).', codigo: 'DESCRIPCION');
+    if (d.length < 10) {
+      return const ValidationFailure('Cuéntale al maestro un poco más (mínimo 10 letras).', codigo: 'DESCRIPCION');
+    }
     if (d.length > 1000) return const ValidationFailure('Máximo 1000 caracteres.', codigo: 'DESCRIPCION');
     if (!aceptaAviso) return const ValidationFailure('Acepta el aviso de privacidad para enviar.', codigo: 'AVISO');
     return null;
@@ -57,14 +59,14 @@ class SolicitudCotizacion extends Equatable {
 
   /// Cuerpo para la Edge Function.
   Map<String, Object?> toJson() => {
-        'slug': slug,
-        'nombre': nombre.trim(),
-        'contacto': contacto.trim(),
-        'descripcion': descripcion.trim(),
-        'colonia': (colonia?.trim().isEmpty ?? true) ? null : colonia!.trim(),
-        'acepta_aviso': aceptaAviso,
-        'sitio_web': trampa,
-      };
+    'slug': slug,
+    'nombre': nombre.trim(),
+    'contacto': contacto.trim(),
+    'descripcion': descripcion.trim(),
+    'colonia': (colonia?.trim().isEmpty ?? true) ? null : colonia!.trim(),
+    'acepta_aviso': aceptaAviso,
+    'sitio_web': trampa,
+  };
 
   @override
   List<Object?> get props => [slug, nombre, contacto, descripcion, colonia, aceptaAviso];
@@ -111,9 +113,9 @@ class ContactoRepository {
   }
 
   Failure _traducir(FunctionException e) => switch (e.status) {
-        404 => const ServerFailure('Este maestro no recibe mensajes por este medio.', codigo: '404'),
-        429 => const ServerFailure('Hiciste muchas solicitudes. Intenta de nuevo en una hora.', codigo: '429'),
-        400 => const ValidationFailure('Revisa los datos del formulario.'),
-        _ => mapearError(e),
-      };
+    404 => const ServerFailure('Este maestro no recibe mensajes por este medio.', codigo: '404'),
+    429 => const ServerFailure('Hiciste muchas solicitudes. Intenta de nuevo en una hora.', codigo: '429'),
+    400 => const ValidationFailure('Revisa los datos del formulario.'),
+    _ => mapearError(e),
+  };
 }

@@ -143,11 +143,12 @@ class LocalDatabaseService {
           'subida': 0,
         });
       }
-      await txn.insert(
-        'sync_queue',
-        {'entidad': 'trabajo', 'entidad_id': t.id, 'proximo_intento': ms, 'creado_en': ms},
-        conflictAlgorithm: ConflictAlgorithm.ignore,
-      );
+      await txn.insert('sync_queue', {
+        'entidad': 'trabajo',
+        'entidad_id': t.id,
+        'proximo_intento': ms,
+        'creado_en': ms,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
     });
     _cambios.add(null);
   }
@@ -194,11 +195,11 @@ class LocalDatabaseService {
   }
 
   static GeoSello _sello(Map<String, Object?> r) => GeoSello(
-        latitud: (r['latitud']! as num).toDouble(),
-        longitud: (r['longitud']! as num).toDouble(),
-        precisionM: (r['precision_m']! as num).toDouble(),
-        capturadoEn: DateTime.parse(r['capturado_en']! as String),
-      );
+    latitud: (r['latitud']! as num).toDouble(),
+    longitud: (r['longitud']! as num).toDouble(),
+    precisionM: (r['precision_m']! as num).toDouble(),
+    capturadoEn: DateTime.parse(r['capturado_en']! as String),
+  );
 
   /// Actualiza el estado de verificación reportado por el servidor.
   Future<void> actualizarEstado(String trabajoId, String estadoDb) async {
@@ -240,14 +241,20 @@ class LocalDatabaseService {
         [ms + arriendo.inMilliseconds, c['id'], ms],
       );
       if (n == 1) {
-        reclamados.add(ElementoCola(
-          id: c['id']! as int,
-          entidad: c['entidad']! as String,
-          entidadId: c['entidad_id']! as String,
-          intentos: c['intentos']! as int,
-        ));
-        await _db.update('trabajos_local', {'estado_sync': EstadoSync.enviando.name},
-            where: 'id = ?', whereArgs: [c['entidad_id']]);
+        reclamados.add(
+          ElementoCola(
+            id: c['id']! as int,
+            entidad: c['entidad']! as String,
+            entidadId: c['entidad_id']! as String,
+            intentos: c['intentos']! as int,
+          ),
+        );
+        await _db.update(
+          'trabajos_local',
+          {'estado_sync': EstadoSync.enviando.name},
+          where: 'id = ?',
+          whereArgs: [c['entidad_id']],
+        );
       } else {
         omitidos++;
       }
@@ -260,8 +267,12 @@ class LocalDatabaseService {
   Future<void> completar(ElementoCola e) async {
     await _db.transaction((txn) async {
       await txn.delete('sync_queue', where: 'id = ?', whereArgs: [e.id]);
-      await txn.update('trabajos_local', {'estado_sync': EstadoSync.sincronizado.name},
-          where: 'id = ?', whereArgs: [e.entidadId]);
+      await txn.update(
+        'trabajos_local',
+        {'estado_sync': EstadoSync.sincronizado.name},
+        where: 'id = ?',
+        whereArgs: [e.entidadId],
+      );
     });
     _cambios.add(null);
   }
@@ -303,8 +314,12 @@ class LocalDatabaseService {
     for (final e in elementos) {
       batch
         ..update('sync_queue', {'arrendado_hasta': null}, where: 'id = ?', whereArgs: [e.id])
-        ..update('trabajos_local', {'estado_sync': EstadoSync.pendiente.name},
-            where: 'id = ?', whereArgs: [e.entidadId]);
+        ..update(
+          'trabajos_local',
+          {'estado_sync': EstadoSync.pendiente.name},
+          where: 'id = ?',
+          whereArgs: [e.entidadId],
+        );
     }
     await batch.commit(noResult: true);
     _cambios.add(null);
@@ -314,8 +329,12 @@ class LocalDatabaseService {
   Future<void> reintentarFallidos({DateTime? ahora}) async {
     final ms = (ahora ?? DateTime.now()).millisecondsSinceEpoch;
     await _db.update('sync_queue', {'proximo_intento': ms, 'intentos': 0, 'arrendado_hasta': null});
-    await _db.update('trabajos_local', {'estado_sync': EstadoSync.pendiente.name},
-        where: 'estado_sync = ?', whereArgs: [EstadoSync.fallido.name]);
+    await _db.update(
+      'trabajos_local',
+      {'estado_sync': EstadoSync.pendiente.name},
+      where: 'estado_sync = ?',
+      whereArgs: [EstadoSync.fallido.name],
+    );
     _cambios.add(null);
   }
 

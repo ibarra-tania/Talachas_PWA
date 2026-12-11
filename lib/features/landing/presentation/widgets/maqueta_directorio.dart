@@ -117,15 +117,32 @@ class _MaquetaDirectorioState extends State<MaquetaDirectorio> with SingleTicker
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Talachas', style: AppTheme.rotulo(TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.tinta))),
+              Text(
+                'Talachas',
+                style: AppTheme.rotulo(TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.tinta)),
+              ),
               const SizedBox(height: Espacio.s3),
               Text.rich(
                 TextSpan(
                   children: [
                     const TextSpan(text: 'Busco un '),
-                    TextSpan(text: 'plomero', style: TextStyle(decoration: TextDecoration.underline, decorationColor: c.tinta, decorationThickness: 2)),
+                    TextSpan(
+                      text: 'plomero',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        decorationColor: c.tinta,
+                        decorationThickness: 2,
+                      ),
+                    ),
                     const TextSpan(text: ' en '),
-                    TextSpan(text: 'Narvarte', style: TextStyle(decoration: TextDecoration.underline, decorationColor: c.tinta, decorationThickness: 2)),
+                    TextSpan(
+                      text: 'Narvarte',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        decorationColor: c.tinta,
+                        decorationThickness: 2,
+                      ),
+                    ),
                   ],
                 ),
                 style: t.headlineMedium,
@@ -181,7 +198,10 @@ class _SelloQueCae extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final escala = Tween(begin: 1.9, end: 1.0).chain(CurveTween(curve: Curves.easeOutBack)).animate(animacion);
-    final opacidad = CurvedAnimation(parent: animacion, curve: const Interval(0, 0.35, curve: Curves.easeOut));
+    final opacidad = CurvedAnimation(
+      parent: animacion,
+      curve: const Interval(0, 0.35, curve: Curves.easeOut),
+    );
     return FadeTransition(
       opacity: opacidad,
       child: ScaleTransition(

@@ -57,9 +57,11 @@ class _DetalleTrabajoPageState extends State<DetalleTrabajoPage> {
     final firma = t.fotos.map((f) => '${f.id}:${f.subida}').join(',');
     if (firma == _firmaFotos) return;
     _firmaFotos = firma;
-    unawaited(_repo.fuentesFotos(t.fotos).then((f) {
-      if (mounted) setState(() => _fuentes = f);
-    }));
+    unawaited(
+      _repo.fuentesFotos(t.fotos).then((f) {
+        if (mounted) setState(() => _fuentes = f);
+      }),
+    );
   }
 
   @override
@@ -177,35 +179,40 @@ class _TarjetaEstado extends StatelessWidget {
     final slug = sl<MiPerfilRepository>().actual.value?.slug;
     final accion = switch ((t.estadoSync, t.estado)) {
       (EstadoSync.pendiente || EstadoSync.fallido, _) => FilledButton.icon(
-          onPressed: () {
-            context.read<SyncBloc>().add(const SyncSolicitado());
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Intentando subir… si no hay señal, se reintenta solo.')),
-            );
-          },
-          icon: const Icon(Icons.cloud_upload_rounded),
-          label: const Text('Enviar ahora'),
-        ),
+        onPressed: () {
+          context.read<SyncBloc>().add(const SyncSolicitado());
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Intentando subir… si no hay señal, se reintenta solo.')));
+        },
+        icon: const Icon(Icons.cloud_upload_rounded),
+        label: const Text('Enviar ahora'),
+      ),
       (EstadoSync.sincronizado, EstadoTrabajo.pendienteConfirmacion) => FilledButton.icon(
-          // Acción crítica: quien genera el QR podría autoconfirmar el trabajo.
-          onPressed: () async {
-            final ok = await AccionCritica.confirmar(context, motivo: 'Confirma que eres tú para generar el código del cliente');
-            if (ok && context.mounted) unawaited(context.push('/trabajo/${t.id}/qr'));
-          },
-          icon: const Icon(Icons.qr_code_2_rounded),
-          label: const Text('Pedir confirmación al cliente'),
-        ),
+        // Acción crítica: quien genera el QR podría autoconfirmar el trabajo.
+        onPressed: () async {
+          final ok = await AccionCritica.confirmar(
+            context,
+            motivo: 'Confirma que eres tú para generar el código del cliente',
+          );
+          if (ok && context.mounted) unawaited(context.push('/trabajo/${t.id}/qr'));
+        },
+        icon: const Icon(Icons.qr_code_2_rounded),
+        label: const Text('Pedir confirmación al cliente'),
+      ),
       (EstadoSync.sincronizado, EstadoTrabajo.verificado) when slug != null => OutlinedButton.icon(
-          onPressed: () => context.push('/m/$slug'),
-          icon: const Icon(Icons.public_rounded),
-          label: const Text('Ver en mi perfil público'),
-        ),
+        onPressed: () => context.push('/m/$slug'),
+        icon: const Icon(Icons.public_rounded),
+        label: const Text('Ver en mi perfil público'),
+      ),
       _ => null,
     };
 
     return Card(
       child: Container(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: estado.color, width: 3))),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: estado.color, width: 3)),
+        ),
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -274,7 +281,8 @@ class _Galeria extends StatelessWidget {
         if (pendientesDeFirmar)
           const AvisoInfo(
             icono: Icons.cloud_off_rounded,
-            texto: 'Estas fotos ya se subieron y se borraron del teléfono para ahorrar espacio. '
+            texto:
+                'Estas fotos ya se subieron y se borraron del teléfono para ahorrar espacio. '
                 'Se ven en cuanto haya señal.',
           ),
       ],
@@ -332,8 +340,11 @@ class _Fila extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-        leading: Icon(icono, color: context.colores.primario),
-        title: Text(etiqueta, style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
-        subtitle: Text(valor, style: TextStyle(color: context.colores.tinta, fontSize: 15, fontWeight: FontWeight.w600)),
-      );
+    leading: Icon(icono, color: context.colores.primario),
+    title: Text(etiqueta, style: TextStyle(color: context.colores.tintaSuave, fontSize: 13)),
+    subtitle: Text(
+      valor,
+      style: TextStyle(color: context.colores.tinta, fontSize: 15, fontWeight: FontWeight.w600),
+    ),
+  );
 }

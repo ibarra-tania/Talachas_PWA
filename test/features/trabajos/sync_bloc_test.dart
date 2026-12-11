@@ -42,12 +42,12 @@ void main() {
   });
 
   SyncBloc crear() => SyncBloc(
-        red: red,
-        cola: cola,
-        sincronizar: sincronizar,
-        intervaloReintento: const Duration(hours: 1),
-        reloj: () => DateTime.utc(2026, 11, 2),
-      );
+    red: red,
+    cola: cola,
+    sincronizar: sincronizar,
+    intervaloReintento: const Duration(hours: 1),
+    reloj: () => DateTime.utc(2026, 11, 2),
+  );
 
   group('SyncBloc', () {
     blocTest<SyncBloc, SyncState>(

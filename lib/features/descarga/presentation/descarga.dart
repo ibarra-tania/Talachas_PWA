@@ -71,12 +71,21 @@ class BotonDescarga extends StatelessWidget {
     if (!descargaDisponible) return const SizedBox.shrink();
     void tocar() => mostrarOpcionesDescarga(context);
     return switch (estilo) {
-      EstiloBotonDescarga.principal =>
-        FilledButton.icon(onPressed: tocar, icon: const Icon(Icons.download_rounded, size: 20), label: Text(texto)),
-      EstiloBotonDescarga.contorno =>
-        OutlinedButton.icon(onPressed: tocar, icon: const Icon(Icons.download_rounded, size: 20), label: Text(texto)),
-      EstiloBotonDescarga.icono =>
-        IconButton(onPressed: tocar, tooltip: texto, icon: const Icon(Icons.download_rounded)),
+      EstiloBotonDescarga.principal => FilledButton.icon(
+        onPressed: tocar,
+        icon: const Icon(Icons.download_rounded, size: 20),
+        label: Text(texto),
+      ),
+      EstiloBotonDescarga.contorno => OutlinedButton.icon(
+        onPressed: tocar,
+        icon: const Icon(Icons.download_rounded, size: 20),
+        label: Text(texto),
+      ),
+      EstiloBotonDescarga.icono => IconButton(
+        onPressed: tocar,
+        tooltip: texto,
+        icon: const Icon(Icons.download_rounded),
+      ),
     };
   }
 }
@@ -155,7 +164,9 @@ class _HojaMovilState extends State<_HojaMovil> {
       final aceptada = await _puente.instalarApp();
       if (!mounted) return;
       Navigator.pop(context);
-      if (aceptada) Avisos.mostrar(context, 'Talachas se está instalando en tu pantalla de inicio.', tipo: TipoAviso.exito);
+      if (aceptada) {
+        Avisos.mostrar(context, 'Talachas se está instalando en tu pantalla de inicio.', tipo: TipoAviso.exito);
+      }
     } else {
       setState(() => _verPasos = true);
     }
@@ -163,7 +174,9 @@ class _HojaMovilState extends State<_HojaMovil> {
 
   Future<void> _bajarApk() async {
     final ok = await launchUrl(Uri.parse(Env.apkUrl), mode: LaunchMode.externalApplication);
-    if (!ok && mounted) Avisos.mostrar(context, 'No se pudo abrir la descarga. Intenta desde Chrome.', tipo: TipoAviso.error);
+    if (!ok && mounted) {
+      Avisos.mostrar(context, 'No se pudo abrir la descarga. Intenta desde Chrome.', tipo: TipoAviso.error);
+    }
   }
 
   @override
@@ -186,8 +199,8 @@ class _HojaMovilState extends State<_HojaMovil> {
                 _ios
                     ? 'En iPhone se instala desde Safari y queda en tu pantalla de inicio, sin pasar por la App Store.'
                     : (_apk
-                        ? 'Elige cómo instalarla.'
-                        : 'Queda en tu pantalla de inicio y abre como cualquier otra app.'),
+                          ? 'Elige cómo instalarla.'
+                          : 'Queda en tu pantalla de inicio y abre como cualquier otra app.'),
                 style: t.bodyMedium?.copyWith(color: c.tintaSuave),
               ),
               const SizedBox(height: Espacio.s3),
@@ -207,7 +220,8 @@ class _HojaMovilState extends State<_HojaMovil> {
                   _Opcion(
                     icono: Icons.android_rounded,
                     titulo: 'Descargar el instalador (APK)',
-                    detalle: 'Para maestros: incluye cámara con sello de ubicación y trabajo sin señal. '
+                    detalle:
+                        'Para maestros: incluye cámara con sello de ubicación y trabajo sin señal. '
                         'Android te pedirá permitir instalar desde Chrome.',
                     accion: 'Descargar APK',
                     alTocar: _bajarApk,
@@ -301,12 +315,17 @@ class _Pasos extends StatelessWidget {
         for (final (i, (icono, texto)) in pasos.indexed)
           Container(
             padding: const EdgeInsets.symmetric(vertical: Espacio.s2),
-            decoration: BoxDecoration(border: i == 0 ? null : Border(top: BorderSide(color: c.borde))),
+            decoration: BoxDecoration(
+              border: i == 0 ? null : Border(top: BorderSide(color: c.borde)),
+            ),
             child: Row(
               children: [
                 SizedBox(
                   width: Espacio.s4,
-                  child: Text('${i + 1}', style: t.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                  child: Text(
+                    '${i + 1}',
+                    style: t.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                  ),
                 ),
                 Expanded(child: Text(texto, style: t.bodyLarge)),
                 const SizedBox(width: Espacio.s2),
@@ -316,7 +335,10 @@ class _Pasos extends StatelessWidget {
           ),
         if (ios) ...[
           const SizedBox(height: Espacio.s1),
-          Text('¿Usas Chrome en el iPhone? Abre esta página en Safari: solo Safari puede instalarla.', style: t.bodySmall),
+          Text(
+            '¿Usas Chrome en el iPhone? Abre esta página en Safari: solo Safari puede instalarla.',
+            style: t.bodySmall,
+          ),
         ],
         const SizedBox(height: Espacio.s3),
         FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Listo')),
@@ -371,7 +393,11 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: Text('Llévala en tu teléfono', style: t.headlineSmall)),
-                  IconButton(tooltip: 'Cerrar', onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded)),
+                  IconButton(
+                    tooltip: 'Cerrar',
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
                 ],
               ),
               const SizedBox(height: Espacio.s3),
@@ -394,7 +420,10 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
                         size: 168,
                         padding: EdgeInsets.zero,
                         eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: Color(0xFF0F172A)),
-                        dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: Color(0xFF0F172A)),
+                        dataModuleStyle: const QrDataModuleStyle(
+                          dataModuleShape: QrDataModuleShape.square,
+                          color: Color(0xFF0F172A),
+                        ),
                       ),
                     ),
                   ),

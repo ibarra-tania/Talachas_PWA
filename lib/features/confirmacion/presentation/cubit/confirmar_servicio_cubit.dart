@@ -49,9 +49,9 @@ final class ConfirmarState extends Equatable {
 class ConfirmarServicioCubit extends Cubit<ConfirmarState> {
   /// Crea el cubit.
   ConfirmarServicioCubit({required ConfirmarServicio confirmar, required PublicarResena resenar})
-      : _confirmar = confirmar,
-        _resenar = resenar,
-        super(const ConfirmarState());
+    : _confirmar = confirmar,
+      _resenar = resenar,
+      super(const ConfirmarState());
 
   final ConfirmarServicio _confirmar;
   final PublicarResena _resenar;

@@ -216,10 +216,7 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
           ),
           if (esMaestro) ...[
             const SizedBox(height: Espacio.s1),
-            Text(
-              'La colonia solo aparece en tu perfil público si lo permites en Privacidad.',
-              style: t.bodySmall,
-            ),
+            Text('La colonia solo aparece en tu perfil público si lo permites en Privacidad.', style: t.bodySmall),
             const SizedBox(height: Espacio.s3),
             TextFormField(
               controller: _bio,
@@ -246,7 +243,9 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
               labelText: 'Número de WhatsApp',
               hintText: '55 1234 5678',
               prefixIcon: const Icon(Icons.chat_outlined),
-              helperText: vistaPrevia == null ? 'A 10 dígitos. Si no es de México, empieza con +.' : 'Se guardará como ${formatearTelefono(vistaPrevia)}',
+              helperText: vistaPrevia == null
+                  ? 'A 10 dígitos. Si no es de México, empieza con +.'
+                  : 'Se guardará como ${formatearTelefono(vistaPrevia)}',
             ),
             validator: (v) => validarTelefono(v),
           ),
@@ -255,7 +254,7 @@ class _SeccionPerfilState extends State<SeccionPerfil> {
             icono: Icons.lock_outline_rounded,
             texto: esMaestro
                 ? 'Tu número nunca se escribe en tu perfil. Si en Privacidad activas el botón de WhatsApp, '
-                    'el cliente lo ve solo al abrir el chat contigo.'
+                      'el cliente lo ve solo al abrir el chat contigo.'
                 : 'Solo lo usamos para que el maestro te responda cuando le pidas una cotización.',
           ),
           const SizedBox(height: Espacio.s4),
@@ -280,9 +279,9 @@ class _Bloque extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: Espacio.s2),
-        child: Text(texto, style: Theme.of(context).textTheme.titleMedium),
-      );
+    padding: const EdgeInsets.only(bottom: Espacio.s2),
+    child: Text(texto, style: Theme.of(context).textTheme.titleMedium),
+  );
 }
 
 /// Barra de avance con lo que falta, en palabras.

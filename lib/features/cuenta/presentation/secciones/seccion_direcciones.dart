@@ -63,10 +63,7 @@ class SeccionDirecciones extends StatelessWidget {
               ],
             ),
             const SizedBox(height: Espacio.s2),
-            for (final d in s.direcciones) ...[
-              _FichaDireccion(d),
-              const SizedBox(height: Espacio.s2),
-            ],
+            for (final d in s.direcciones) ...[_FichaDireccion(d), const SizedBox(height: Espacio.s2)],
           ],
         );
       },
@@ -96,7 +93,10 @@ class _Vacio extends StatelessWidget {
         children: [
           Icon(error == null ? Icons.add_location_alt_outlined : Icons.cloud_off_rounded, size: 32, color: c.tinta),
           const SizedBox(height: Espacio.s2),
-          Text(error == null ? 'Guarda la dirección de tu casa o de una obra' : 'No se cargaron tus direcciones', style: t.titleLarge),
+          Text(
+            error == null ? 'Guarda la dirección de tu casa o de una obra' : 'No se cargaron tus direcciones',
+            style: t.titleLarge,
+          ),
           const SizedBox(height: Espacio.s1),
           Text(
             error ?? 'Así no la escribes cada vez que pidas una cotización, y el maestro llega directo.',
@@ -104,7 +104,11 @@ class _Vacio extends StatelessWidget {
           ),
           const SizedBox(height: Espacio.s3),
           if (error == null)
-            FilledButton.icon(onPressed: alAgregar, icon: const Icon(Icons.add_rounded), label: const Text('Agregar dirección'))
+            FilledButton.icon(
+              onPressed: alAgregar,
+              icon: const Icon(Icons.add_rounded),
+              label: const Text('Agregar dirección'),
+            )
           else
             OutlinedButton(onPressed: alReintentar, child: const Text('Reintentar')),
         ],
@@ -143,7 +147,10 @@ class _FichaDireccion extends StatelessWidget {
             actions: [
               TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
               FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: context.colores.peligro, foregroundColor: context.colores.sobrePrimario),
+                style: FilledButton.styleFrom(
+                  backgroundColor: context.colores.peligro,
+                  foregroundColor: context.colores.sobrePrimario,
+                ),
                 onPressed: () => Navigator.pop(c, true),
                 child: const Text('Borrar'),
               ),
@@ -177,15 +184,12 @@ class _FichaDireccion extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: Espacio.s05),
-            child: Icon(
-              switch (d.etiqueta.toLowerCase()) {
-                'casa' => Icons.home_outlined,
-                'trabajo' || 'oficina' => Icons.work_outline_rounded,
-                'taller' => Icons.handyman_outlined,
-                _ => Icons.place_outlined,
-              },
-              color: c.tinta,
-            ),
+            child: Icon(switch (d.etiqueta.toLowerCase()) {
+              'casa' => Icons.home_outlined,
+              'trabajo' || 'oficina' => Icons.work_outline_rounded,
+              'taller' => Icons.handyman_outlined,
+              _ => Icons.place_outlined,
+            }, color: c.tinta),
           ),
           const SizedBox(width: Espacio.s2),
           Expanded(
@@ -220,8 +224,12 @@ class _FichaDireccion extends StatelessWidget {
             onSelected: (a) => _accion(context, a),
             itemBuilder: (_) => [
               const PopupMenuItem(value: _Accion.editar, child: Text('Editar')),
-              if (!d.predeterminada) const PopupMenuItem(value: _Accion.predeterminar, child: Text('Usar como principal')),
-              PopupMenuItem(value: _Accion.borrar, child: Text('Borrar', style: TextStyle(color: c.peligro))),
+              if (!d.predeterminada)
+                const PopupMenuItem(value: _Accion.predeterminar, child: Text('Usar como principal')),
+              PopupMenuItem(
+                value: _Accion.borrar,
+                child: Text('Borrar', style: TextStyle(color: c.peligro)),
+              ),
             ],
           ),
         ],

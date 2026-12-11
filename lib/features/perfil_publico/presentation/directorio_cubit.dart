@@ -46,16 +46,15 @@ final class DirectorioState extends Equatable {
     bool? cargandoMas,
     bool? hayMas,
     bool? sinConexion,
-  }) =>
-      DirectorioState(
-        maestros: maestros ?? this.maestros,
-        oficio: oficio == null ? this.oficio : oficio(),
-        colonia: colonia ?? this.colonia,
-        cargando: cargando ?? this.cargando,
-        cargandoMas: cargandoMas ?? this.cargandoMas,
-        hayMas: hayMas ?? this.hayMas,
-        sinConexion: sinConexion ?? this.sinConexion,
-      );
+  }) => DirectorioState(
+    maestros: maestros ?? this.maestros,
+    oficio: oficio == null ? this.oficio : oficio(),
+    colonia: colonia ?? this.colonia,
+    cargando: cargando ?? this.cargando,
+    cargandoMas: cargandoMas ?? this.cargandoMas,
+    hayMas: hayMas ?? this.hayMas,
+    sinConexion: sinConexion ?? this.sinConexion,
+  );
 
   @override
   List<Object?> get props => [maestros, oficio, colonia, cargando, cargandoMas, hayMas, sinConexion];

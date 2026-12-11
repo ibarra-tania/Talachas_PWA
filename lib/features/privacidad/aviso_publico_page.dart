@@ -29,13 +29,13 @@ class AvisoPublicoPage extends StatelessWidget {
                 switch (snap.data) {
                   null => const Skeleton(height: 320),
                   Ok(:final value) => Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Versión ${value.version}', style: TextStyle(color: context.colores.tintaSuave)),
-                        const SizedBox(height: 12),
-                        MarkdownSimple(value.contenido),
-                      ],
-                    ),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Versión ${value.version}', style: TextStyle(color: context.colores.tintaSuave)),
+                      const SizedBox(height: 12),
+                      MarkdownSimple(value.contenido),
+                    ],
+                  ),
                   Err(:final failure) => Text(failure.mensaje),
                 },
               ],

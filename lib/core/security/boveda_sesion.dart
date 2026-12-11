@@ -18,8 +18,8 @@ import 'almacen_sesion_seguro.dart';
 class BovedaSesion extends LocalStorage {
   /// Crea la bóveda. [storage] y [reloj] son inyectables para pruebas.
   BovedaSesion({FlutterSecureStorage? storage, DateTime Function()? reloj})
-      : _storage = storage ?? AlmacenSesionSeguro.almacenSeguroPorDefecto,
-        _reloj = reloj ?? DateTime.now;
+    : _storage = storage ?? AlmacenSesionSeguro.almacenSeguroPorDefecto,
+      _reloj = reloj ?? DateTime.now;
 
   final FlutterSecureStorage _storage;
   final DateTime Function() _reloj;

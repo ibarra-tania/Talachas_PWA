@@ -17,15 +17,14 @@ class VisorFotos extends StatefulWidget {
     required List<FotoEvidencia> fotos,
     required Map<String, FuenteFoto> fuentes,
     int inicial = 0,
-  }) =>
-      Navigator.of(context, rootNavigator: true).push(
-        PageRouteBuilder<void>(
-          opaque: false,
-          barrierColor: Colors.black,
-          pageBuilder: (_, _, _) => VisorFotos(fotos: fotos, fuentes: fuentes, inicial: inicial),
-          transitionsBuilder: (_, anim, _, child) => FadeTransition(opacity: anim, child: child),
-        ),
-      );
+  }) => Navigator.of(context, rootNavigator: true).push(
+    PageRouteBuilder<void>(
+      opaque: false,
+      barrierColor: Colors.black,
+      pageBuilder: (_, _, _) => VisorFotos(fotos: fotos, fuentes: fuentes, inicial: inicial),
+      transitionsBuilder: (_, anim, _, child) => FadeTransition(opacity: anim, child: child),
+    ),
+  );
 
   /// Fotos a mostrar.
   final List<FotoEvidencia> fotos;

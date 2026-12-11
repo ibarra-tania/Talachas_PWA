@@ -72,9 +72,9 @@ abstract final class SincronizacionSegundoPlano {
 
   /// Agenda un envío "en cuanto haya red" (se llama al guardar sin conexión).
   static Future<void> programarAlReconectar() => Workmanager().registerOneOffTask(
-        tareaAlReconectar,
-        tareaAlReconectar,
-        constraints: _conRed,
-        existingWorkPolicy: ExistingWorkPolicy.replace,
-      );
+    tareaAlReconectar,
+    tareaAlReconectar,
+    constraints: _conRed,
+    existingWorkPolicy: ExistingWorkPolicy.replace,
+  );
 }

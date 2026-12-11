@@ -136,15 +136,23 @@ class _RevisaTuCorreo extends StatelessWidget {
           Icon(Icons.mark_email_unread_outlined, size: 40, color: c.tinta),
           const SizedBox(height: Espacio.s2),
           Text.rich(
-            TextSpan(children: [
-              const TextSpan(text: 'Te enviamos un enlace a '),
-              TextSpan(text: correo, style: const TextStyle(fontWeight: FontWeight.w600)),
-              const TextSpan(text: '. Ábrelo en este dispositivo para activar tu cuenta.'),
-            ]),
+            TextSpan(
+              children: [
+                const TextSpan(text: 'Te enviamos un enlace a '),
+                TextSpan(
+                  text: correo,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const TextSpan(text: '. Ábrelo en este dispositivo para activar tu cuenta.'),
+              ],
+            ),
             style: t.bodyLarge,
           ),
           const SizedBox(height: Espacio.s2),
-          Text('Si no llega en unos minutos, busca en la carpeta de spam o de promociones.', style: t.bodyMedium?.copyWith(color: c.tintaSuave)),
+          Text(
+            'Si no llega en unos minutos, busca en la carpeta de spam o de promociones.',
+            style: t.bodyMedium?.copyWith(color: c.tintaSuave),
+          ),
           const SizedBox(height: Espacio.s4),
           OutlinedButton(onPressed: () => context.go('/entrar'), child: const Text('Ir a entrar')),
         ],

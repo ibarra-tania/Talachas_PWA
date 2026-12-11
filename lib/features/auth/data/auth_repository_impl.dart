@@ -116,8 +116,9 @@ class AuthRepositoryImpl implements AuthRepository {
   /// Los errores de acceso necesitan mensajes propios: "tu sesión expiró"
   /// (el genérico de [mapearError]) confunde a quien solo se equivocó de contraseña.
   static Failure _mapear(Object e) {
-    if (e is AuthRetryableFetchException)
+    if (e is AuthRetryableFetchException) {
       return const NetworkFailure('Sin conexión. Revisa tu internet e intenta de nuevo.');
+    }
     if (e is! AuthException) return mapearError(e);
     final mensaje = switch (e.code) {
       'invalid_credentials' => 'El correo o la contraseña no coinciden.',

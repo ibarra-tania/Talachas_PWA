@@ -39,9 +39,7 @@ String? normalizarTelefono(String entrada) {
 String? validarTelefono(String? entrada, {bool obligatorio = false}) {
   final v = (entrada ?? '').trim();
   if (v.isEmpty) return obligatorio ? 'Escribe tu número de WhatsApp.' : null;
-  return normalizarTelefono(v) == null
-      ? 'Escribe 10 dígitos, o el código de país con + si no es de México.'
-      : null;
+  return normalizarTelefono(v) == null ? 'Escribe 10 dígitos, o el código de país con + si no es de México.' : null;
 }
 
 /// Formato legible: `+52 55 1234 5678` (México) o `+<código> <resto>`.

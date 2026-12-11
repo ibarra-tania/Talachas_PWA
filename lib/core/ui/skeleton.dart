@@ -12,10 +12,7 @@ class Skeleton extends StatefulWidget {
   const Skeleton({super.key, this.width, this.height = 16, this.radius = 6});
 
   /// Esqueleto circular (avatares).
-  const Skeleton.circulo({super.key, double size = 48})
-      : width = size,
-        height = size,
-        radius = 999;
+  const Skeleton.circulo({super.key, double size = 48}) : width = size, height = size, radius = 999;
 
   /// Ancho; `null` = ocupa el ancho disponible.
   final double? width;
@@ -31,8 +28,7 @@ class Skeleton extends StatefulWidget {
 }
 
 class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  late final AnimationController _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
 
   @override
   void didChangeDependencies() {

@@ -55,7 +55,12 @@ void main() {
     await db.insertarTrabajoConFotos(trabajo(), ahora: t0);
     final e = (await db.reclamarListos(limite: 1, ahora: t0)).reclamados.single;
 
-    await db.registrarFallo(e, error: 'NetworkFailure', proximoIntento: t0.add(const Duration(minutes: 1)), agotado: false);
+    await db.registrarFallo(
+      e,
+      error: 'NetworkFailure',
+      proximoIntento: t0.add(const Duration(minutes: 1)),
+      agotado: false,
+    );
 
     expect((await db.reclamarListos(limite: 1, ahora: t0.add(const Duration(seconds: 30)))).reclamados, isEmpty);
     final reintento = (await db.reclamarListos(limite: 1, ahora: t0.add(const Duration(minutes: 2)))).reclamados.single;

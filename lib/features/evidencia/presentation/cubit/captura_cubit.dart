@@ -92,21 +92,28 @@ final class CapturaState extends Equatable {
     Failure? aviso,
     bool limpiarAviso = false,
     int? rostrosUltimaFoto,
-  }) =>
-      CapturaState(
-        trabajoId: trabajoId,
-        rostrosUltimaFoto: rostrosUltimaFoto ?? this.rostrosUltimaFoto,
-        fase: fase ?? this.fase,
-        etapa: etapa ?? this.etapa,
-        fotos: fotos ?? this.fotos,
-        miniaturas: miniaturas ?? this.miniaturas,
-        precisionGps: precisionGps ?? this.precisionGps,
-        aviso: limpiarAviso ? null : (aviso ?? this.aviso),
-      );
+  }) => CapturaState(
+    trabajoId: trabajoId,
+    rostrosUltimaFoto: rostrosUltimaFoto ?? this.rostrosUltimaFoto,
+    fase: fase ?? this.fase,
+    etapa: etapa ?? this.etapa,
+    fotos: fotos ?? this.fotos,
+    miniaturas: miniaturas ?? this.miniaturas,
+    precisionGps: precisionGps ?? this.precisionGps,
+    aviso: limpiarAviso ? null : (aviso ?? this.aviso),
+  );
 
   @override
-  List<Object?> get props =>
-      [trabajoId, fase, etapa, fotos, miniaturas.keys.toList(), precisionGps, aviso, rostrosUltimaFoto];
+  List<Object?> get props => [
+    trabajoId,
+    fase,
+    etapa,
+    fotos,
+    miniaturas.keys.toList(),
+    precisionGps,
+    aviso,
+    rostrosUltimaFoto,
+  ];
 }
 
 /// Controla cámara, GPS y procesamiento de evidencia (HU-03).
@@ -125,15 +132,15 @@ class CapturaCubit extends Cubit<CapturaState> {
     required Difuminador difuminador,
     Future<List<CameraDescription>> Function()? camaras,
     Future<String> Function(String nombre, Uint8List bytes)? guardarArchivo,
-  })  : _ubicacion = ubicacion,
-        _procesador = procesador,
-        _registrar = registrar,
-        _precisionMaximaM = precisionMaximaM,
-        _detector = detector,
-        _difuminador = difuminador,
-        _camaras = camaras ?? availableCameras,
-        _guardar = guardarArchivo ?? archivos.guardarEvidencia,
-        super(CapturaState(trabajoId: const Uuid().v4()));
+  }) : _ubicacion = ubicacion,
+       _procesador = procesador,
+       _registrar = registrar,
+       _precisionMaximaM = precisionMaximaM,
+       _detector = detector,
+       _difuminador = difuminador,
+       _camaras = camaras ?? availableCameras,
+       _guardar = guardarArchivo ?? archivos.guardarEvidencia,
+       super(CapturaState(trabajoId: const Uuid().v4()));
 
   final ServicioUbicacion _ubicacion;
   final DetectorRostros _detector;
@@ -159,10 +166,7 @@ class CapturaCubit extends Cubit<CapturaState> {
 
     try {
       final lista = await _camaras();
-      final trasera = lista.firstWhere(
-        (c) => c.lensDirection == CameraLensDirection.back,
-        orElse: () => lista.first,
-      );
+      final trasera = lista.firstWhere((c) => c.lensDirection == CameraLensDirection.back, orElse: () => lista.first);
       final ctrl = CameraController(
         trasera,
         ResolutionPreset.high,
@@ -178,20 +182,19 @@ class CapturaCubit extends Cubit<CapturaState> {
         return;
       }
       _camara = ctrl;
-      _subGps ??= _ubicacion.precisionEnVivo().listen(
-            (p) => emit(state.copyWith(precisionGps: p)),
-            onError: (_) {},
-          );
+      _subGps ??= _ubicacion.precisionEnVivo().listen((p) => emit(state.copyWith(precisionGps: p)), onError: (_) {});
       emit(state.copyWith(fase: FaseCaptura.lista));
     } on CameraException catch (e) {
       final denegado = e.code.contains('AccessDenied') || e.code.contains('Restricted');
-      emit(state.copyWith(
-        fase: denegado ? FaseCaptura.sinPermisoCamara : FaseCaptura.lista,
-        aviso: PermissionFailure(
-          denegado ? 'Necesitamos la cámara para tomar la evidencia.' : 'No se pudo abrir la cámara.',
-          permanente: e.code.contains('Restricted'),
+      emit(
+        state.copyWith(
+          fase: denegado ? FaseCaptura.sinPermisoCamara : FaseCaptura.lista,
+          aviso: PermissionFailure(
+            denegado ? 'Necesitamos la cámara para tomar la evidencia.' : 'No se pudo abrir la cámara.',
+            permanente: e.code.contains('Restricted'),
+          ),
         ),
-      ));
+      );
     } on StateError {
       emit(state.copyWith(aviso: const PermissionFailure('Este dispositivo no tiene cámara.')));
     }
@@ -218,10 +221,7 @@ class CapturaCubit extends Cubit<CapturaState> {
     // Foto y GPS en paralelo: el sello corresponde al mismo instante.
     final (XFile, Result<GeoSello>) disparo;
     try {
-      disparo = await (
-        ctrl.takePicture(),
-        _ubicacion.obtenerSello(precisionMaximaM: _precisionMaximaM),
-      ).wait;
+      disparo = await (ctrl.takePicture(), _ubicacion.obtenerSello(precisionMaximaM: _precisionMaximaM)).wait;
     } on Object {
       emit(state.copyWith(fase: FaseCaptura.lista, aviso: const CacheFailure('No se pudo tomar la foto.')));
       return;
@@ -262,7 +262,9 @@ class CapturaCubit extends Cubit<CapturaState> {
             ancho: preparada.ancho,
             alto: preparada.alto,
           );
-          final privada = zonas.isEmpty ? preparada : preparada.conPixeles(await _difuminador.difuminar(preparada, zonas));
+          final privada = zonas.isEmpty
+              ? preparada
+              : preparada.conPixeles(await _difuminador.difuminar(preparada, zonas));
 
           // 4. Marca de agua + compresión ≤ 500 KB (isolate).
           final procesada = await _procesador.finalizar(
@@ -285,14 +287,16 @@ class CapturaCubit extends Cubit<CapturaState> {
             tamanoBytes: procesada.bytes.length,
             sello: geo,
           );
-          emit(state.copyWith(
-            fase: FaseCaptura.lista,
-            fotos: [...state.fotos, foto],
-            miniaturas: {...state.miniaturas, fotoId: procesada.bytes},
-            rostrosUltimaFoto: zonas.length,
-            // Avanza sola: antes → durante → después.
-            etapa: state.etapa == EtapaFoto.antes ? EtapaFoto.durante : state.etapa,
-          ));
+          emit(
+            state.copyWith(
+              fase: FaseCaptura.lista,
+              fotos: [...state.fotos, foto],
+              miniaturas: {...state.miniaturas, fotoId: procesada.bytes},
+              rostrosUltimaFoto: zonas.length,
+              // Avanza sola: antes → durante → después.
+              etapa: state.etapa == EtapaFoto.antes ? EtapaFoto.durante : state.etapa,
+            ),
+          );
         } on Object {
           emit(state.copyWith(fase: FaseCaptura.lista, aviso: const CacheFailure('No pudimos procesar la foto.')));
         }
@@ -304,10 +308,12 @@ class CapturaCubit extends Cubit<CapturaState> {
     final foto = state.fotos.where((f) => f.id == fotoId).firstOrNull;
     if (foto == null) return;
     await archivos.borrarArchivo(foto.rutaLocal);
-    emit(state.copyWith(
-      fotos: state.fotos.where((f) => f.id != fotoId).toList(),
-      miniaturas: Map.of(state.miniaturas)..remove(fotoId),
-    ));
+    emit(
+      state.copyWith(
+        fotos: state.fotos.where((f) => f.id != fotoId).toList(),
+        miniaturas: Map.of(state.miniaturas)..remove(fotoId),
+      ),
+    );
   }
 
   /// Guarda el trabajo offline-first y lo deja en la cola de sincronización.
@@ -320,16 +326,18 @@ class CapturaCubit extends Cubit<CapturaState> {
   }) async {
     if (state.fotos.isEmpty) return const Err(ValidationFailure('Toma al menos una foto.'));
     emit(state.copyWith(fase: FaseCaptura.guardando, limpiarAviso: true));
-    final resultado = await _registrar(Trabajo(
-      id: state.trabajoId,
-      titulo: titulo,
-      descripcion: descripcion,
-      oficio: oficio,
-      colonia: colonia,
-      municipio: municipio,
-      sello: state.fotos.first.sello,
-      fotos: state.fotos,
-    ));
+    final resultado = await _registrar(
+      Trabajo(
+        id: state.trabajoId,
+        titulo: titulo,
+        descripcion: descripcion,
+        oficio: oficio,
+        colonia: colonia,
+        municipio: municipio,
+        sello: state.fotos.first.sello,
+        fotos: state.fotos,
+      ),
+    );
     switch (resultado) {
       case Ok():
         unawaited(Haptics.exito());

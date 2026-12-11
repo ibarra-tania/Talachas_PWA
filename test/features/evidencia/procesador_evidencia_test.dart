@@ -69,10 +69,7 @@ void main() {
     });
 
     test('rechaza bytes que no son imagen', () {
-      expect(
-        () => ProcesadorEvidencia.procesarSincrono(Uint8List.fromList([1, 2, 3]), marca),
-        throwsFormatException,
-      );
+      expect(() => ProcesadorEvidencia.procesarSincrono(Uint8List.fromList([1, 2, 3]), marca), throwsFormatException);
     });
 
     test('la marca de agua es ASCII y no contiene la coordenada exacta', () {

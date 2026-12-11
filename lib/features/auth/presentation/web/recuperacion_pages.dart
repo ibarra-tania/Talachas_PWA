@@ -59,11 +59,18 @@ class _RecuperarPageState extends State<RecuperarPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text.rich(
-              TextSpan(children: [
-                const TextSpan(text: 'Si '),
-                TextSpan(text: _correo.text.trim(), style: const TextStyle(fontWeight: FontWeight.w600)),
-                const TextSpan(text: ' tiene cuenta, le llegará un enlace para crear una contraseña nueva. Vence en una hora.'),
-              ]),
+              TextSpan(
+                children: [
+                  const TextSpan(text: 'Si '),
+                  TextSpan(
+                    text: _correo.text.trim(),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const TextSpan(
+                    text: ' tiene cuenta, le llegará un enlace para crear una contraseña nueva. Vence en una hora.',
+                  ),
+                ],
+              ),
               style: t.bodyLarge,
             ),
             const SizedBox(height: Espacio.s4),

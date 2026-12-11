@@ -26,12 +26,14 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
       final fila = await _client
           .rpc<List<dynamic>>('generar_qr_confirmacion', params: {'p_trabajo_id': trabajoId})
           .single();
-      return Ok(ConfirmacionQr(
-        trabajoId: trabajoId,
-        token: fila['token'] as String,
-        otp: fila['otp'] as String,
-        expiraEn: DateTime.parse(fila['expira_en'] as String),
-      ));
+      return Ok(
+        ConfirmacionQr(
+          trabajoId: trabajoId,
+          token: fila['token'] as String,
+          otp: fila['otp'] as String,
+          expiraEn: DateTime.parse(fila['expira_en'] as String),
+        ),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
@@ -111,7 +113,11 @@ class ConfirmacionRepositoryImpl implements ConfirmacionRepository {
   }
 
   @override
-  Future<Result<void>> publicarResena({required String trabajoId, required int calificacion, String? comentario}) async {
+  Future<Result<void>> publicarResena({
+    required String trabajoId,
+    required int calificacion,
+    String? comentario,
+  }) async {
     try {
       await _client.from('resenas').insert({
         'trabajo_id': trabajoId,

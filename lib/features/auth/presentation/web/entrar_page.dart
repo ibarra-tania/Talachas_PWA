@@ -44,7 +44,10 @@ class _EntrarPageState extends State<EntrarPage> with SingleTickerProviderStateM
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             labelPadding: const EdgeInsets.only(right: Espacio.s3),
-            tabs: const [Tab(text: 'Con correo'), Tab(text: 'Con celular')],
+            tabs: const [
+              Tab(text: 'Con correo'),
+              Tab(text: 'Con celular'),
+            ],
           ),
           const SizedBox(height: Espacio.s3),
           AnimatedBuilder(
@@ -103,23 +106,23 @@ class _FormCorreoState extends State<_FormCorreo> {
 
   @override
   Widget build(BuildContext context) => Form(
-        key: _form,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            CampoCorreo(controlador: _correo),
-            const SizedBox(height: Espacio.s2),
-            CampoContrasena(controlador: _contrasena, alEnviar: _entrar),
-            const Align(
-              alignment: Alignment.centerRight,
-              child: EnlaceAcceso(texto: '¿Olvidaste tu contraseña?', ruta: '/recuperar'),
-            ),
-            const SizedBox(height: Espacio.s1),
-            ErrorFormulario(_error),
-            BotonEnviar(texto: 'Entrar', cargando: _cargando, alTocar: _entrar),
-          ],
+    key: _form,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CampoCorreo(controlador: _correo),
+        const SizedBox(height: Espacio.s2),
+        CampoContrasena(controlador: _contrasena, alEnviar: _entrar),
+        const Align(
+          alignment: Alignment.centerRight,
+          child: EnlaceAcceso(texto: '¿Olvidaste tu contraseña?', ruta: '/recuperar'),
         ),
-      );
+        const SizedBox(height: Espacio.s1),
+        ErrorFormulario(_error),
+        BotonEnviar(texto: 'Entrar', cargando: _cargando, alTocar: _entrar),
+      ],
+    ),
+  );
 }
 
 class _FormCelular extends StatefulWidget {

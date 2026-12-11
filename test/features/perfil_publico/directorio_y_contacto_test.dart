@@ -10,16 +10,16 @@ import 'package:talachas/features/perfil_publico/presentation/directorio_cubit.d
 class _MockRepo extends Mock implements PerfilRepository {}
 
 PerfilPublico _p(String slug) => PerfilPublico(
-      slug: slug,
-      nombre: 'Maestro $slug',
-      reputacion: 4,
-      numResenas: 0,
-      trabajosVerificados: 1,
-      numAvales: 0,
-      insigniaAvalado: false,
-      verificado: true,
-      miembroDesde: DateTime.utc(2026, 10, 20),
-    );
+  slug: slug,
+  nombre: 'Maestro $slug',
+  reputacion: 4,
+  numResenas: 0,
+  trabajosVerificados: 1,
+  numAvales: 0,
+  insigniaAvalado: false,
+  verificado: true,
+  miembroDesde: DateTime.utc(2026, 10, 20),
+);
 
 void main() {
   late _MockRepo repo;
@@ -110,7 +110,10 @@ void main() {
 
     test('el JSON coincide con el contrato de la Edge Function', () {
       final j = s().toJson();
-      expect(j.keys, containsAll(['slug', 'nombre', 'contacto', 'descripcion', 'colonia', 'acepta_aviso', 'sitio_web']));
+      expect(
+        j.keys,
+        containsAll(['slug', 'nombre', 'contacto', 'descripcion', 'colonia', 'acepta_aviso', 'sitio_web']),
+      );
       expect(j['colonia'], isNull);
       expect(j['sitio_web'], '');
     });

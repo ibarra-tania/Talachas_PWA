@@ -25,9 +25,9 @@ class TrabajoRepositoryImpl implements TrabajoRepository {
     TrabajoRemoteDataSource? remoto,
     bool Function(String ruta)? existeArchivo,
     DateTime Function()? reloj,
-  })  : _remoto = remoto,
-        _existe = existeArchivo ?? archivos.existeArchivo,
-        _reloj = reloj ?? DateTime.now;
+  }) : _remoto = remoto,
+       _existe = existeArchivo ?? archivos.existeArchivo,
+       _reloj = reloj ?? DateTime.now;
 
   final LocalDatabaseService _local;
   final TrabajoRemoteDataSource? _remoto;

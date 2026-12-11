@@ -46,10 +46,12 @@ class ServicioBiometrico {
       return ok ? const Ok(null) : const Err(AuthFailure('No se pudo verificar tu identidad.'));
     } on PlatformException catch (e) {
       final bloqueado = e.code == 'LockedOut' || e.code == 'PermanentlyLockedOut';
-      return Err(PermissionFailure(
-        bloqueado ? 'Demasiados intentos. Usa el PIN del teléfono.' : 'Biometría no disponible.',
-        permanente: e.code == 'PermanentlyLockedOut',
-      ));
+      return Err(
+        PermissionFailure(
+          bloqueado ? 'Demasiados intentos. Usa el PIN del teléfono.' : 'Biometría no disponible.',
+          permanente: e.code == 'PermanentlyLockedOut',
+        ),
+      );
     }
   }
 }

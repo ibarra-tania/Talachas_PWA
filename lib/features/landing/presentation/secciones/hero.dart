@@ -31,10 +31,12 @@ class _HeroLandingState extends State<HeroLanding> {
 
   void _comenzar() {
     final colonia = _colonia.text.trim();
-    context.go(Uri(path: '/directorio', queryParameters: {
-      'oficio': ?_oficio,
-      if (colonia.isNotEmpty) 'colonia': colonia,
-    }).toString());
+    context.go(
+      Uri(
+        path: '/directorio',
+        queryParameters: {'oficio': ?_oficio, if (colonia.isNotEmpty) 'colonia': colonia},
+      ).toString(),
+    );
   }
 
   @override
@@ -124,7 +126,10 @@ class _HeroLandingState extends State<HeroLanding> {
           ),
         ),
         const SizedBox(height: Espacio.s4),
-        ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600), child: SizedBox(width: double.infinity, child: buscador)),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: SizedBox(width: double.infinity, child: buscador),
+        ),
       ],
     );
 
@@ -138,7 +143,9 @@ class _HeroLandingState extends State<HeroLanding> {
                 const SizedBox(width: Espacio.s6),
                 Expanded(
                   flex: 5,
-                  child: Center(child: MaquetaDirectorio(ancho: 340, alTocar: () => context.go('/directorio?oficio=plomero'))),
+                  child: Center(
+                    child: MaquetaDirectorio(ancho: 340, alTocar: () => context.go('/directorio?oficio=plomero')),
+                  ),
                 ),
               ],
             )

@@ -3,12 +3,7 @@ import 'package:equatable/equatable.dart';
 /// Resumen de una pasada del motor de sincronización.
 class ReporteSync extends Equatable {
   /// Crea un reporte.
-  const ReporteSync({
-    this.enviados = 0,
-    this.fallidos = 0,
-    this.restantes = 0,
-    this.omitidos = 0,
-  });
+  const ReporteSync({this.enviados = 0, this.fallidos = 0, this.restantes = 0, this.omitidos = 0});
 
   /// Trabajos que llegaron completos a la nube.
   final int enviados;

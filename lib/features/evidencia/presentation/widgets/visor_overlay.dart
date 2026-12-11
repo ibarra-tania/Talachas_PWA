@@ -52,7 +52,10 @@ class VisorOverlay extends StatelessWidget {
                     children: [
                       Icon(Icons.gps_fixed_rounded, size: 14, color: context.colores.sobrePrimario),
                       const SizedBox(width: 6),
-                      Text(texto, style: TextStyle(color: context.colores.sobrePrimario, fontWeight: FontWeight.w800)),
+                      Text(
+                        texto,
+                        style: TextStyle(color: context.colores.sobrePrimario, fontWeight: FontWeight.w800),
+                      ),
                     ],
                   ),
                 ),

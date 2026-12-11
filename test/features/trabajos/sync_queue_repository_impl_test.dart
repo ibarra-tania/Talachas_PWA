@@ -49,21 +49,38 @@ void main() {
     );
 
     when(() => remoto.uidActual).thenReturn(uid);
-    when(() => local.reclamarListos(limite: any(named: 'limite'), ahora: any(named: 'ahora')))
-        .thenAnswer((_) async => (reclamados: [elemento], omitidos: 0));
-    when(() => local.obtenerTrabajo(trabajoId)).thenAnswer((_) async => trabajo(fotos: [
+    when(
+      () => local.reclamarListos(
+        limite: any(named: 'limite'),
+        ahora: any(named: 'ahora'),
+      ),
+    ).thenAnswer((_) async => (reclamados: [elemento], omitidos: 0));
+    when(() => local.obtenerTrabajo(trabajoId)).thenAnswer(
+      (_) async => trabajo(
+        fotos: [
           foto(id: 'f-antes', subida: true), // ya subida en un intento previo
           foto(id: 'f-despues'),
-        ]));
+        ],
+      ),
+    );
     when(() => local.contarPendientes()).thenAnswer((_) async => 0);
     when(() => local.marcarFotoSubida(any())).thenAnswer((_) async {});
     when(() => local.completar(any())).thenAnswer((_) async {});
     when(() => local.liberar(any())).thenAnswer((_) async {});
-    when(() => local.registrarFallo(any(),
+    when(
+      () => local.registrarFallo(
+        any(),
         error: any(named: 'error'),
         proximoIntento: any(named: 'proximoIntento'),
-        agotado: any(named: 'agotado'))).thenAnswer((_) async {});
-    when(() => remoto.subirFoto(ruta: any(named: 'ruta'), bytes: any(named: 'bytes'))).thenAnswer((_) async {});
+        agotado: any(named: 'agotado'),
+      ),
+    ).thenAnswer((_) async {});
+    when(
+      () => remoto.subirFoto(
+        ruta: any(named: 'ruta'),
+        bytes: any(named: 'bytes'),
+      ),
+    ).thenAnswer((_) async {});
     when(() => remoto.upsertTrabajo(any())).thenAnswer((_) async {});
     when(() => remoto.upsertFotos(any())).thenAnswer((_) async {});
   });
@@ -76,7 +93,12 @@ void main() {
       final r = await repo.procesarCola();
 
       expect(r.restantes, 3);
-      verifyNever(() => local.reclamarListos(limite: any(named: 'limite'), ahora: any(named: 'ahora')));
+      verifyNever(
+        () => local.reclamarListos(
+          limite: any(named: 'limite'),
+          ahora: any(named: 'ahora'),
+        ),
+      );
     });
 
     test('envía en orden idempotente: fotos pendientes → trabajo → filas de fotos → completar', () async {
@@ -85,8 +107,18 @@ void main() {
       expect(r.enviados, 1);
       expect(r.fallidos, 0);
       // Solo la foto no subida viaja a Storage, con ruta determinista.
-      verify(() => remoto.subirFoto(ruta: '$uid/$trabajoId/f-despues.jpg', bytes: any(named: 'bytes'))).called(1);
-      verifyNever(() => remoto.subirFoto(ruta: '$uid/$trabajoId/f-antes.jpg', bytes: any(named: 'bytes')));
+      verify(
+        () => remoto.subirFoto(
+          ruta: '$uid/$trabajoId/f-despues.jpg',
+          bytes: any(named: 'bytes'),
+        ),
+      ).called(1);
+      verifyNever(
+        () => remoto.subirFoto(
+          ruta: '$uid/$trabajoId/f-antes.jpg',
+          bytes: any(named: 'bytes'),
+        ),
+      );
       verifyInOrder([
         () => local.marcarFotoSubida('f-despues'),
         () => remoto.upsertTrabajo(any(that: isA<TrabajoDto>().having((d) => d.trabajadorId, 'uid', uid))),
@@ -98,8 +130,12 @@ void main() {
 
     test('error de red: programa reintento con backoff y libera el resto sin contar intento', () async {
       const otro = ElementoCola(id: 8, entidad: 'trabajo', entidadId: 'otro', intentos: 0);
-      when(() => local.reclamarListos(limite: any(named: 'limite'), ahora: any(named: 'ahora')))
-          .thenAnswer((_) async => (reclamados: [elemento, otro], omitidos: 0));
+      when(
+        () => local.reclamarListos(
+          limite: any(named: 'limite'),
+          ahora: any(named: 'ahora'),
+        ),
+      ).thenAnswer((_) async => (reclamados: [elemento, otro], omitidos: 0));
       when(() => remoto.upsertTrabajo(any())).thenThrow(Exception('SocketException: Failed host lookup'));
       when(() => local.contarPendientes()).thenAnswer((_) async => 2);
 
@@ -107,10 +143,16 @@ void main() {
 
       expect(r.fallidos, 1);
       expect(r.restantes, 2);
-      final proximo = verify(() => local.registrarFallo(elemento,
-          error: any(named: 'error'),
-          proximoIntento: captureAny(named: 'proximoIntento'),
-          agotado: false)).captured.single as DateTime;
+      final proximo =
+          verify(
+                () => local.registrarFallo(
+                  elemento,
+                  error: any(named: 'error'),
+                  proximoIntento: captureAny(named: 'proximoIntento'),
+                  agotado: false,
+                ),
+              ).captured.single
+              as DateTime;
       expect(proximo.isAfter(ahora), isTrue);
       verify(() => local.liberar([otro])).called(1);
       verifyNever(() => local.completar(any()));
@@ -118,14 +160,24 @@ void main() {
 
     test('al agotar los intentos el trabajo queda como fallido', () async {
       const viejo = ElementoCola(id: 7, entidad: 'trabajo', entidadId: trabajoId, intentos: 9);
-      when(() => local.reclamarListos(limite: any(named: 'limite'), ahora: any(named: 'ahora')))
-          .thenAnswer((_) async => (reclamados: [viejo], omitidos: 0));
+      when(
+        () => local.reclamarListos(
+          limite: any(named: 'limite'),
+          ahora: any(named: 'ahora'),
+        ),
+      ).thenAnswer((_) async => (reclamados: [viejo], omitidos: 0));
       when(() => remoto.upsertTrabajo(any())).thenThrow(const PostgrestException(message: 'boom', code: '500'));
 
       await repo.procesarCola();
 
-      verify(() => local.registrarFallo(viejo,
-          error: any(named: 'error'), proximoIntento: any(named: 'proximoIntento'), agotado: true)).called(1);
+      verify(
+        () => local.registrarFallo(
+          viejo,
+          error: any(named: 'error'),
+          proximoIntento: any(named: 'proximoIntento'),
+          agotado: true,
+        ),
+      ).called(1);
     });
 
     test('un rechazo de RLS (42501) es permanente: no se reintenta en bucle', () async {
@@ -133,8 +185,14 @@ void main() {
 
       await repo.procesarCola();
 
-      verify(() => local.registrarFallo(elemento,
-          error: any(named: 'error'), proximoIntento: any(named: 'proximoIntento'), agotado: true)).called(1);
+      verify(
+        () => local.registrarFallo(
+          elemento,
+          error: any(named: 'error'),
+          proximoIntento: any(named: 'proximoIntento'),
+          agotado: true,
+        ),
+      ).called(1);
     });
 
     test('un elemento huérfano (sin trabajo local) se retira de la cola', () async {
@@ -156,7 +214,12 @@ void main() {
       bloqueo.complete();
       await Future.wait([a, b]);
 
-      verify(() => local.reclamarListos(limite: any(named: 'limite'), ahora: any(named: 'ahora'))).called(1);
+      verify(
+        () => local.reclamarListos(
+          limite: any(named: 'limite'),
+          ahora: any(named: 'ahora'),
+        ),
+      ).called(1);
     });
   });
 

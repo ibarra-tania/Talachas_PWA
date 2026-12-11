@@ -62,21 +62,21 @@ class _ConfiguracionFaltante extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Directionality(
-        textDirection: TextDirection.ltr,
-        child: ColoredBox(
-          color: const Color(0xFFFAFAFA),
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(
-                'Esta compilación no trae la configuración de Supabase.\n\n'
-                '$motivo\n\n'
-                'Ejecútala con:\nflutter run --dart-define-from-file=.env',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Color(0xFF0F172A), fontSize: 16, height: 1.5),
-              ),
-            ),
+    textDirection: TextDirection.ltr,
+    child: ColoredBox(
+      color: const Color(0xFFFAFAFA),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            'Esta compilación no trae la configuración de Supabase.\n\n'
+            '$motivo\n\n'
+            'Ejecútala con:\nflutter run --dart-define-from-file=.env',
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Color(0xFF0F172A), fontSize: 16, height: 1.5),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }

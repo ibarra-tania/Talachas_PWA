@@ -70,10 +70,8 @@ Future<void> configurarDependencias() async {
     ..registerSingleton<PuenteWeb>(crearPuenteWeb())
     ..registerSingleton(await PreferenciaTema.abrir())
     ..registerLazySingleton(
-      () => ServicioConectividad(
-        sondaUrl: Uri.parse('${Env.supabaseUrl}/auth/v1/health'),
-        anonKey: Env.supabaseAnonKey,
-      ),
+      () =>
+          ServicioConectividad(sondaUrl: Uri.parse('${Env.supabaseUrl}/auth/v1/health'), anonKey: Env.supabaseAnonKey),
     )
     ..registerLazySingleton(ServicioBiometrico.new)
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(client))

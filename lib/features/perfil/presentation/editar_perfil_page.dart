@@ -97,7 +97,10 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
               validator: (v) => (v ?? '').trim().length < 2 ? 'Escribe al menos 2 letras' : null,
             ),
             const SizedBox(height: 8),
-            Text('Oficio principal', style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700)),
+            Text(
+              'Oficio principal',
+              style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -133,7 +136,8 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
             ),
             const AvisoInfo(
               icono: Icons.lock_outline_rounded,
-              texto: 'Tu colonia solo se publica si lo permites en Privacidad. Tu domicilio y teléfono nunca se muestran.',
+              texto:
+                  'Tu colonia solo se publica si lo permites en Privacidad. Tu domicilio y teléfono nunca se muestran.',
             ),
             const SizedBox(height: 20),
             const TituloSeccion('Presentación'),

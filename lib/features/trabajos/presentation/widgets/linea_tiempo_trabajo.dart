@@ -65,12 +65,17 @@ class _Paso extends StatelessWidget {
     final (Color c, IconData icono) = hecho
         ? (context.colores.sello, Icons.check_rounded)
         : error
-            ? (context.colores.peligro, Icons.priority_high_rounded)
-            : actual
-                ? (color, Icons.more_horiz_rounded)
-                : (context.colores.borde, Icons.circle_outlined);
+        ? (context.colores.peligro, Icons.priority_high_rounded)
+        : actual
+        ? (color, Icons.more_horiz_rounded)
+        : (context.colores.borde, Icons.circle_outlined);
     return Semantics(
-      label: '$titulo: ${hecho ? 'listo' : actual ? 'en curso' : 'pendiente'}',
+      label:
+          '$titulo: ${hecho
+              ? 'listo'
+              : actual
+              ? 'en curso'
+              : 'pendiente'}',
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,

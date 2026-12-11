@@ -74,12 +74,14 @@ class PrivacidadRepository {
           .order('vigente_desde', ascending: false)
           .limit(1)
           .single();
-      return Ok(AvisoPrivacidad(
-        id: f['id'] as String,
-        version: f['version'] as String,
-        titulo: f['titulo'] as String,
-        contenido: f['contenido_md'] as String,
-      ));
+      return Ok(
+        AvisoPrivacidad(
+          id: f['id'] as String,
+          version: f['version'] as String,
+          titulo: f['titulo'] as String,
+          contenido: f['contenido_md'] as String,
+        ),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
@@ -109,12 +111,14 @@ class PrivacidadRepository {
           .limit(1)
           .maybeSingle();
       if (f == null) return const Ok(null);
-      return Ok(Consentimiento(
-        publicarFotos: f['publicar_fotos'] as bool,
-        mostrarColonia: f['mostrar_colonia'] as bool,
-        contactoEmpresas: f['contacto_empresas'] as bool,
-        contactoWhatsapp: f['contacto_whatsapp'] as bool? ?? false,
-      ));
+      return Ok(
+        Consentimiento(
+          publicarFotos: f['publicar_fotos'] as bool,
+          mostrarColonia: f['mostrar_colonia'] as bool,
+          contactoEmpresas: f['contacto_empresas'] as bool,
+          contactoWhatsapp: f['contacto_whatsapp'] as bool? ?? false,
+        ),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
@@ -129,7 +133,11 @@ class PrivacidadRepository {
         'mostrar_colonia': c.mostrarColonia,
         'contacto_empresas': c.contactoEmpresas,
         'contacto_whatsapp': c.contactoWhatsapp,
-        'plataforma': kIsWeb ? 'web' : defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+        'plataforma': kIsWeb
+            ? 'web'
+            : defaultTargetPlatform == TargetPlatform.iOS
+            ? 'ios'
+            : 'android',
       });
       return const Ok(null);
     } on Object catch (e) {

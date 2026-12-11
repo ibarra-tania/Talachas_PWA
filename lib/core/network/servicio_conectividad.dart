@@ -19,10 +19,10 @@ class ServicioConectividad {
     Connectivity? connectivity,
     http.Client? httpClient,
     this.timeoutSonda = const Duration(seconds: 3),
-  })  : _sondaUrl = sondaUrl,
-        _anonKey = anonKey,
-        _connectivity = connectivity ?? Connectivity(),
-        _http = httpClient ?? http.Client();
+  }) : _sondaUrl = sondaUrl,
+       _anonKey = anonKey,
+       _connectivity = connectivity ?? Connectivity(),
+       _http = httpClient ?? http.Client();
 
   final Uri _sondaUrl;
   final String _anonKey;

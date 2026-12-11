@@ -21,12 +21,8 @@ void main() {
   late Set<String> archivosEnTelefono;
   final ahora = DateTime.utc(2026, 11, 5, 12);
 
-  TrabajoRepositoryImpl crear() => TrabajoRepositoryImpl(
-        local,
-        remoto: remoto,
-        existeArchivo: archivosEnTelefono.contains,
-        reloj: () => ahora,
-      );
+  TrabajoRepositoryImpl crear() =>
+      TrabajoRepositoryImpl(local, remoto: remoto, existeArchivo: archivosEnTelefono.contains, reloj: () => ahora);
 
   /// Simula que la cola ya subió el trabajo.
   Future<void> sincronizar() async {
@@ -60,9 +56,9 @@ void main() {
 
     test('si el JPEG ya se borró tras sincronizar, firma la ruta del bucket', () async {
       final t = trabajo();
-      when(() => remoto.firmarFotos(any())).thenAnswer(
-        (i) async => {for (final r in i.positionalArguments.first as List<String>) r: 'https://firmada/$r'},
-      );
+      when(
+        () => remoto.firmarFotos(any()),
+      ).thenAnswer((i) async => {for (final r in i.positionalArguments.first as List<String>) r: 'https://firmada/$r'});
 
       final fuentes = await crear().fuentesFotos(t.fotos);
 
@@ -72,9 +68,9 @@ void main() {
 
     test('reutiliza las URL firmadas (una sola petición para dos lecturas)', () async {
       final t = trabajo();
-      when(() => remoto.firmarFotos(any())).thenAnswer(
-        (i) async => {for (final r in i.positionalArguments.first as List<String>) r: 'https://firmada/$r'},
-      );
+      when(
+        () => remoto.firmarFotos(any()),
+      ).thenAnswer((i) async => {for (final r in i.positionalArguments.first as List<String>) r: 'https://firmada/$r'});
       final repo = crear();
 
       await repo.fuentesFotos(t.fotos);

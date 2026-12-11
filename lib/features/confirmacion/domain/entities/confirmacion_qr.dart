@@ -6,12 +6,7 @@ import 'package:equatable/equatable.dart';
 /// `token` son 32 caracteres hexadecimales (128 bits de entropía).
 class ConfirmacionQr extends Equatable {
   /// Crea la confirmación.
-  const ConfirmacionQr({
-    required this.trabajoId,
-    required this.token,
-    required this.otp,
-    required this.expiraEn,
-  });
+  const ConfirmacionQr({required this.trabajoId, required this.token, required this.otp, required this.expiraEn});
 
   /// Expresión regular del token.
   static final formatoToken = RegExp(r'^[0-9a-f]{32}$');
@@ -60,9 +55,9 @@ class RespuestaConfirmacion extends Equatable {
 
   /// Construye desde el JSON `{estado, trabajo_id}`.
   factory RespuestaConfirmacion.desdeJson(Map<String, dynamic> json) => RespuestaConfirmacion(
-        ResultadoConfirmacion.desdeApi(json['estado'] as String? ?? ''),
-        trabajoId: json['trabajo_id'] as String?,
-      );
+    ResultadoConfirmacion.desdeApi(json['estado'] as String? ?? ''),
+    trabajoId: json['trabajo_id'] as String?,
+  );
 
   @override
   List<Object?> get props => [resultado, trabajoId];
@@ -104,12 +99,12 @@ enum ResultadoConfirmacion {
 
   /// Convierte el `estado` del backend.
   static ResultadoConfirmacion desdeApi(String estado) => switch (estado) {
-        'confirmado' => confirmado,
-        'ya_confirmado' => yaConfirmado,
-        'propio' => propio,
-        'usado' => usado,
-        'expirado' => expirado,
-        'bloqueado' => bloqueado,
-        _ => invalido,
-      };
+    'confirmado' => confirmado,
+    'ya_confirmado' => yaConfirmado,
+    'propio' => propio,
+    'usado' => usado,
+    'expirado' => expirado,
+    'bloqueado' => bloqueado,
+    _ => invalido,
+  };
 }

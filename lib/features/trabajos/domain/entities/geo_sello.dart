@@ -5,12 +5,7 @@ import 'package:equatable/equatable.dart';
 /// Es un objeto de valor inmutable: dos sellos con los mismos datos son iguales.
 class GeoSello extends Equatable {
   /// Crea un sello.
-  const GeoSello({
-    required this.latitud,
-    required this.longitud,
-    required this.precisionM,
-    required this.capturadoEn,
-  });
+  const GeoSello({required this.latitud, required this.longitud, required this.precisionM, required this.capturadoEn});
 
   /// Latitud WGS84. **Privada**: nunca se publica.
   final double latitud;

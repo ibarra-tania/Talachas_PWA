@@ -22,17 +22,17 @@ class MiPerfil extends Equatable {
 
   /// Lee una fila de `perfiles`.
   factory MiPerfil.fromJson(Map<String, dynamic> j) => MiPerfil(
-        id: j['id'] as String,
-        slug: j['slug'] as String,
-        nombre: j['nombre_publico'] as String,
-        // Copias viejas de la caché no traen `rol`: eran de maestros.
-        rol: j.containsKey('rol') ? RolCuenta.desde(j['rol'] as String?) : RolCuenta.trabajador,
-        oficio: j['oficio'] as String?,
-        colonia: j['colonia'] as String?,
-        municipio: j['municipio'] as String?,
-        bio: j['bio'] as String?,
-        fotoPath: j['foto_path'] as String?,
-      );
+    id: j['id'] as String,
+    slug: j['slug'] as String,
+    nombre: j['nombre_publico'] as String,
+    // Copias viejas de la caché no traen `rol`: eran de maestros.
+    rol: j.containsKey('rol') ? RolCuenta.desde(j['rol'] as String?) : RolCuenta.trabajador,
+    oficio: j['oficio'] as String?,
+    colonia: j['colonia'] as String?,
+    municipio: j['municipio'] as String?,
+    bio: j['bio'] as String?,
+    fotoPath: j['foto_path'] as String?,
+  );
 
   /// Columnas que se leen de `perfiles`.
   static const columnas = 'id, slug, nombre_publico, rol, oficio, colonia, municipio, bio, foto_path';
@@ -69,27 +69,27 @@ class MiPerfil extends Equatable {
 
   /// Serializa (misma forma que la fila de la BD).
   Map<String, Object?> toJson() => {
-        'id': id,
-        'slug': slug,
-        'nombre_publico': nombre,
-        'rol': rol.valor,
-        'oficio': oficio,
-        'colonia': colonia,
-        'municipio': municipio,
-        'bio': bio,
-        'foto_path': fotoPath,
-      };
+    'id': id,
+    'slug': slug,
+    'nombre_publico': nombre,
+    'rol': rol.valor,
+    'oficio': oficio,
+    'colonia': colonia,
+    'municipio': municipio,
+    'bio': bio,
+    'foto_path': fotoPath,
+  };
 
   /// Pasos que faltan para que el perfil inspire confianza.
   ///
   /// Para clientes solo importan nombre y colonia (los maestros ven a quién
   /// le cotizan); para maestros, además oficio y presentación.
   List<String> get pendientes => [
-        if (_generico) 'Escribe tu nombre real o de negocio',
-        if (esMaestro && oficio == null) 'Elige tu oficio',
-        if ((colonia ?? '').trim().isEmpty) 'Agrega tu colonia',
-        if (esMaestro && (bio ?? '').trim().isEmpty) 'Cuenta en una línea qué haces',
-      ];
+    if (_generico) 'Escribe tu nombre real o de negocio',
+    if (esMaestro && oficio == null) 'Elige tu oficio',
+    if ((colonia ?? '').trim().isEmpty) 'Agrega tu colonia',
+    if (esMaestro && (bio ?? '').trim().isEmpty) 'Cuenta en una línea qué haces',
+  ];
 
   /// Avance de 0 a 1 del perfil.
   double get completitud => 1 - pendientes.length / (esMaestro ? 4 : 2);

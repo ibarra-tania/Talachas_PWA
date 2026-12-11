@@ -47,8 +47,7 @@ class MiPerfilRepository {
   ValueListenable<MiPerfil?> get actual => _actual;
 
   /// URL pública de la foto (bucket `avatares`), o `null` si no tiene.
-  String? urlFoto(MiPerfil? p) =>
-      p?.fotoPath == null ? null : _client.storage.from(_bucket).getPublicUrl(p!.fotoPath!);
+  String? urlFoto(MiPerfil? p) => p?.fotoPath == null ? null : _client.storage.from(_bucket).getPublicUrl(p!.fotoPath!);
 
   /// Descarga el perfil del servidor y actualiza [actual].
   Future<Result<MiPerfil>> refrescar() async {
@@ -109,17 +108,27 @@ class MiPerfilRepository {
     final uid = _client.auth.currentUser?.id;
     if (uid == null) return Err(mapearError(const AuthException('Sin sesión')));
     if (datos.lengthInBytes > 512000) return const Err(ValidationFailure('La foto supera 500 KB.'));
-    final extension = switch (tipo) { 'image/webp' => 'webp', 'image/png' => 'png', _ => 'jpg' };
+    final extension = switch (tipo) {
+      'image/webp' => 'webp',
+      'image/png' => 'png',
+      _ => 'jpg',
+    };
     final ruta = '$uid/foto-${DateTime.now().millisecondsSinceEpoch}.$extension';
     final anterior = _actual.value?.fotoPath;
     try {
-      await _client.storage.from(_bucket).uploadBinary(
+      await _client.storage
+          .from(_bucket)
+          .uploadBinary(
             ruta,
             datos,
             fileOptions: FileOptions(contentType: tipo, cacheControl: '31536000', upsert: false),
           );
-      final fila =
-          await _client.from('perfiles').update({'foto_path': ruta}).eq('id', uid).select(MiPerfil.columnas).single();
+      final fila = await _client
+          .from('perfiles')
+          .update({'foto_path': ruta})
+          .eq('id', uid)
+          .select(MiPerfil.columnas)
+          .single();
       if (anterior != null && anterior != ruta) {
         // Si falla, solo queda un archivo huérfano en su carpeta: no bloquea.
         try {
@@ -140,8 +149,12 @@ class MiPerfilRepository {
     final anterior = _actual.value?.fotoPath;
     if (uid == null) return Err(mapearError(const AuthException('Sin sesión')));
     try {
-      final fila =
-          await _client.from('perfiles').update({'foto_path': null}).eq('id', uid).select(MiPerfil.columnas).single();
+      final fila = await _client
+          .from('perfiles')
+          .update({'foto_path': null})
+          .eq('id', uid)
+          .select(MiPerfil.columnas)
+          .single();
       if (anterior != null) await _client.storage.from(_bucket).remove([anterior]);
       return Ok(await _guardar(MiPerfil.fromJson(fila)));
     } on Object catch (e) {

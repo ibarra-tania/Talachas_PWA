@@ -9,19 +9,21 @@ class _MockRemoto extends Mock implements PerfilRemoteDataSource {}
 class _MockCache extends Mock implements PerfilCacheDataSource {}
 
 PerfilPublico _perfil({int trabajos = 3}) => PerfilPublico(
-      slug: 'm-ana',
-      nombre: 'Ana Maestra',
-      oficio: 'plomero',
-      reputacion: 4.6,
-      numResenas: 5,
-      trabajosVerificados: trabajos,
-      numAvales: 3,
-      insigniaAvalado: true,
-      verificado: true,
-      miembroDesde: DateTime.utc(2026, 10, 20),
-      trabajos: [TrabajoPublico(id: 't1', titulo: 'Tinaco', verificadoEn: DateTime.utc(2026, 10, 30), fotos: const ['u'])],
-      resenas: [ResenaPublica(id: 'r1', calificacion: 5, fecha: DateTime.utc(2026, 10, 31), comentario: 'Bien')],
-    );
+  slug: 'm-ana',
+  nombre: 'Ana Maestra',
+  oficio: 'plomero',
+  reputacion: 4.6,
+  numResenas: 5,
+  trabajosVerificados: trabajos,
+  numAvales: 3,
+  insigniaAvalado: true,
+  verificado: true,
+  miembroDesde: DateTime.utc(2026, 10, 20),
+  trabajos: [
+    TrabajoPublico(id: 't1', titulo: 'Tinaco', verificadoEn: DateTime.utc(2026, 10, 30), fotos: const ['u']),
+  ],
+  resenas: [ResenaPublica(id: 'r1', calificacion: 5, fecha: DateTime.utc(2026, 10, 31), comentario: 'Bien')],
+);
 
 void main() {
   late _MockRemoto remoto;

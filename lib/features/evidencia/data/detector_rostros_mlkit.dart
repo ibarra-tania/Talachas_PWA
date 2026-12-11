@@ -17,12 +17,9 @@ DetectorRostros crearDetectorRostros() => DetectorRostrosMlKit();
 class DetectorRostrosMlKit implements DetectorRostros {
   /// Crea el detector.
   DetectorRostrosMlKit()
-      : _detector = FaceDetector(
-          options: FaceDetectorOptions(
-            performanceMode: FaceDetectorMode.accurate,
-            minFaceSize: 0.05,
-          ),
-        );
+    : _detector = FaceDetector(
+        options: FaceDetectorOptions(performanceMode: FaceDetectorMode.accurate, minFaceSize: 0.05),
+      );
 
   final FaceDetector _detector;
 

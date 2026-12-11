@@ -12,12 +12,7 @@ import '../theme/breakpoints.dart';
 /// Usa una región "live" para que los lectores de pantalla anuncien cambios.
 class BannerConectividad extends StatelessWidget {
   /// Crea el banner.
-  const BannerConectividad({
-    super.key,
-    required this.red,
-    this.sincronizando = false,
-    this.pendientes = 0,
-  });
+  const BannerConectividad({super.key, required this.red, this.sincronizando = false, this.pendientes = 0});
 
   /// Estado de la red.
   final EstadoRed red;
@@ -32,13 +27,22 @@ class BannerConectividad extends StatelessWidget {
   Widget build(BuildContext context) {
     final (Color color, IconData icono, String texto, bool visible) = switch ((red, sincronizando, pendientes)) {
       (EstadoRed.sinConexion, _, final p) => (
-          context.colores.ladrillo,
-          Icons.cloud_off_rounded,
-          p > 0 ? 'Sin conexión. $p ${p == 1 ? 'trabajo guardado' : 'trabajos guardados'} en el teléfono' : (kIsWeb ? 'Sin conexión. Te mostramos lo último que viste.' : 'Sin conexión. Todo se guarda en el teléfono'),
-          true,
-        ),
+        context.colores.ladrillo,
+        Icons.cloud_off_rounded,
+        p > 0
+            ? 'Sin conexión. $p ${p == 1 ? 'trabajo guardado' : 'trabajos guardados'} en el teléfono'
+            : (kIsWeb
+                  ? 'Sin conexión. Te mostramos lo último que viste.'
+                  : 'Sin conexión. Todo se guarda en el teléfono'),
+        true,
+      ),
       (EstadoRed.enLinea, true, final p) => (context.colores.primario, Icons.sync_rounded, 'Sincronizando $p…', true),
-      (EstadoRed.enLinea, false, final p) when p > 0 => (context.colores.primario, Icons.schedule_rounded, '$p pendientes de enviar', true),
+      (EstadoRed.enLinea, false, final p) when p > 0 => (
+        context.colores.primario,
+        Icons.schedule_rounded,
+        '$p pendientes de enviar',
+        true,
+      ),
       _ => (context.colores.sello, Icons.cloud_done_rounded, 'En línea', false),
     };
     final duracion = context.sinAnimaciones ? Duration.zero : const Duration(milliseconds: 280);

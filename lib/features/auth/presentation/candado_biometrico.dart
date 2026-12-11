@@ -119,7 +119,10 @@ class _CandadoBiometricoState extends State<CandadoBiometrico> with WidgetsBindi
                     const SizedBox(height: 16),
                     Text('Talachas está protegido', style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 8),
-                    Text('Usa tu huella o Face ID para continuar.', style: TextStyle(color: context.colores.tintaSuave)),
+                    Text(
+                      'Usa tu huella o Face ID para continuar.',
+                      style: TextStyle(color: context.colores.tintaSuave),
+                    ),
                     const SizedBox(height: 24),
                     FilledButton.icon(
                       onPressed: _verificando ? null : _desbloquear,

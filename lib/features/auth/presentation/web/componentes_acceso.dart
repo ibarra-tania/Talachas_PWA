@@ -96,7 +96,10 @@ class _PanelContexto extends StatelessWidget {
       (Icons.lock_outline_rounded, 'Tu teléfono y tus direcciones nunca se publican.'),
     ];
     return Container(
-      decoration: BoxDecoration(color: c.fondoAlterno, border: Border(right: BorderSide(color: c.borde))),
+      decoration: BoxDecoration(
+        color: c.fondoAlterno,
+        border: Border(right: BorderSide(color: c.borde)),
+      ),
       padding: const EdgeInsets.all(Espacio.s6),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +121,9 @@ class _PanelContexto extends StatelessWidget {
                   children: [
                     Icon(icono, size: 22, color: c.tinta),
                     const SizedBox(width: Espacio.s2),
-                    Expanded(child: Text(texto, style: t.bodyLarge?.copyWith(color: c.tintaSuave))),
+                    Expanded(
+                      child: Text(texto, style: t.bodyLarge?.copyWith(color: c.tintaSuave)),
+                    ),
                   ],
                 ),
               ),
@@ -126,7 +131,13 @@ class _PanelContexto extends StatelessWidget {
           const Spacer(),
           const Align(
             alignment: Alignment.bottomRight,
-            child: Sello(tamano: 112, semilla: 'acceso', arriba: 'PASAPORTE DE OFICIOS', abajo: 'TALACHAS', etiquetaAccesible: 'Sello de Talachas'),
+            child: Sello(
+              tamano: 112,
+              semilla: 'acceso',
+              arriba: 'PASAPORTE DE OFICIOS',
+              abajo: 'TALACHAS',
+              etiquetaAccesible: 'Sello de Talachas',
+            ),
           ),
         ],
       ),
@@ -166,7 +177,9 @@ class ErrorFormulario extends StatelessWidget {
                     children: [
                       Icon(Icons.error_outline_rounded, color: c.peligro, size: 20),
                       const SizedBox(width: Espacio.s1),
-                      Expanded(child: Text(mensaje!, style: TextStyle(color: c.tinta))),
+                      Expanded(
+                        child: Text(mensaje!, style: TextStyle(color: c.tinta)),
+                      ),
                     ],
                   ),
                 ),
@@ -192,15 +205,15 @@ class BotonEnviar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FilledButton(
-        onPressed: cargando ? null : alTocar,
-        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-        child: cargando
-            ? SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(strokeWidth: 2.5, color: context.colores.tintaSuave),
-              )
-            : Text(texto),
-      );
+    onPressed: cargando ? null : alTocar,
+    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
+    child: cargando
+        ? SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2.5, color: context.colores.tintaSuave),
+          )
+        : Text(texto),
+  );
 }
 
 /// Campo de correo con autocompletado.
@@ -219,17 +232,17 @@ class CampoCorreo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextFormField(
-        controller: controlador,
-        autofocus: autofocus,
-        keyboardType: TextInputType.emailAddress,
-        autofillHints: const [AutofillHints.email],
-        autocorrect: false,
-        textInputAction: TextInputAction.next,
-        autovalidateMode: AutovalidateMode.onUnfocus,
-        decoration: const InputDecoration(labelText: 'Correo'),
-        validator: validarCorreo,
-        onFieldSubmitted: alEnviar == null ? null : (_) => alEnviar!(),
-      );
+    controller: controlador,
+    autofocus: autofocus,
+    keyboardType: TextInputType.emailAddress,
+    autofillHints: const [AutofillHints.email],
+    autocorrect: false,
+    textInputAction: TextInputAction.next,
+    autovalidateMode: AutovalidateMode.onUnfocus,
+    decoration: const InputDecoration(labelText: 'Correo'),
+    validator: validarCorreo,
+    onFieldSubmitted: alEnviar == null ? null : (_) => alEnviar!(),
+  );
 }
 
 /// Campo de contraseña con "mostrar". Si [nueva], enseña los requisitos y
@@ -303,25 +316,27 @@ class _CampoContrasenaState extends State<CampoContrasena> {
               runSpacing: Espacio.s05,
               children: [
                 for (final r in RequisitoContrasena.values)
-                  Builder(builder: (_) {
-                    final ok = r.cumple(widget.controlador.text);
-                    return Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          ok ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                          size: 16,
-                          color: ok ? c.sello : c.tintaSuave,
-                        ),
-                        const SizedBox(width: Espacio.s05),
-                        Text(
-                          r.texto,
-                          style: t.bodySmall?.copyWith(color: ok ? c.tinta : c.tintaSuave),
-                          semanticsLabel: '${r.texto}: ${ok ? 'cumplido' : 'pendiente'}',
-                        ),
-                      ],
-                    );
-                  }),
+                  Builder(
+                    builder: (_) {
+                      final ok = r.cumple(widget.controlador.text);
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            ok ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                            size: 16,
+                            color: ok ? c.sello : c.tintaSuave,
+                          ),
+                          const SizedBox(width: Espacio.s05),
+                          Text(
+                            r.texto,
+                            style: t.bodySmall?.copyWith(color: ok ? c.tinta : c.tintaSuave),
+                            semanticsLabel: '${r.texto}: ${ok ? 'cumplido' : 'pendiente'}',
+                          ),
+                        ],
+                      );
+                    },
+                  ),
               ],
             ),
           ),
@@ -373,7 +388,13 @@ class SelectorRol extends StatelessWidget {
 }
 
 class _FichaRol extends StatelessWidget {
-  const _FichaRol({required this.icono, required this.titulo, required this.detalle, required this.elegida, required this.alTocar});
+  const _FichaRol({
+    required this.icono,
+    required this.titulo,
+    required this.detalle,
+    required this.elegida,
+    required this.alTocar,
+  });
 
   final IconData icono;
   final String titulo;

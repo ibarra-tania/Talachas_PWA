@@ -155,7 +155,11 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                     // Campo trampa: fuera de la vista, del foco y de los lectores de pantalla.
                     Offstage(
                       child: ExcludeSemantics(
-                        child: TextField(controller: _trampa, enableInteractiveSelection: false, canRequestFocus: false),
+                        child: TextField(
+                          controller: _trampa,
+                          enableInteractiveSelection: false,
+                          canRequestFocus: false,
+                        ),
                       ),
                     ),
                     CheckboxListTile(

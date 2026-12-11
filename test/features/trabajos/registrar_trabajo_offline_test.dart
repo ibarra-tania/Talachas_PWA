@@ -24,9 +24,9 @@ void main() {
   });
 
   String? codigo(Result<Trabajo> r) => switch (r) {
-        Err(failure: ValidationFailure(:final codigo)) => codigo,
-        _ => null,
-      };
+    Err(failure: ValidationFailure(:final codigo)) => codigo,
+    _ => null,
+  };
 
   group('RegistrarTrabajoOffline (HU-03/HU-04)', () {
     test('guarda un trabajo válido en el repositorio offline', () async {

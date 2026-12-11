@@ -78,16 +78,17 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                       autofocus: true,
                       textCapitalization: TextCapitalization.sentences,
                       maxLength: 120,
-                      decoration: const InputDecoration(labelText: '¿Qué hiciste?', hintText: 'Cambio de tinaco de 1100 L'),
+                      decoration: const InputDecoration(
+                        labelText: '¿Qué hiciste?',
+                        hintText: 'Cambio de tinaco de 1100 L',
+                      ),
                       validator: (v) => (v ?? '').trim().length < 3 ? 'Escribe al menos 3 letras' : null,
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
                       initialValue: _oficio,
                       decoration: const InputDecoration(labelText: 'Oficio'),
-                      items: [
-                        for (final e in oficios.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
-                      ],
+                      items: [for (final e in oficios.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
                       onChanged: (v) => setState(() => _oficio = v ?? _oficio),
                     ),
                     const SizedBox(height: 12),
@@ -124,13 +125,15 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                       label: const Text('Guardar trabajo'),
                       onPressed: () {
                         if (!_form.currentState!.validate()) return;
-                        Navigator.of(context).pop(DatosTrabajo(
-                          titulo: _titulo.text.trim(),
-                          oficio: _oficio,
-                          descripcion: _limpio(_descripcion),
-                          colonia: _limpio(_colonia),
-                          municipio: _limpio(_municipio),
-                        ));
+                        Navigator.of(context).pop(
+                          DatosTrabajo(
+                            titulo: _titulo.text.trim(),
+                            oficio: _oficio,
+                            descripcion: _limpio(_descripcion),
+                            colonia: _limpio(_colonia),
+                            municipio: _limpio(_municipio),
+                          ),
+                        );
                       },
                     ),
                   ],

@@ -12,8 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// token en texto plano.
 class AlmacenSesionSeguro extends LocalStorage {
   /// Crea el almacén. Se puede inyectar [storage] en pruebas.
-  AlmacenSesionSeguro({FlutterSecureStorage? storage})
-      : _storage = storage ?? almacenSeguroPorDefecto;
+  AlmacenSesionSeguro({FlutterSecureStorage? storage}) : _storage = storage ?? almacenSeguroPorDefecto;
 
   /// Configuración común del Keystore / Keychain (la comparte [BovedaSesion]).
   static const almacenSeguroPorDefecto = FlutterSecureStorage(
@@ -37,8 +36,7 @@ class AlmacenSesionSeguro extends LocalStorage {
   Future<String?> accessToken() => _storage.read(key: _llave);
 
   @override
-  Future<void> persistSession(String persistSessionString) =>
-      _storage.write(key: _llave, value: persistSessionString);
+  Future<void> persistSession(String persistSessionString) => _storage.write(key: _llave, value: persistSessionString);
 
   @override
   Future<void> removePersistedSession() => _storage.delete(key: _llave);

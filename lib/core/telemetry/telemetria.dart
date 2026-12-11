@@ -19,21 +19,18 @@ abstract final class Telemetria {
       await appRunner();
       return;
     }
-    await SentryFlutter.init(
-      (o) {
-        o.dsn = Env.sentryDsn;
-        o.environment = Env.appEnv;
-        o.sendDefaultPii = false;
-        o.tracesSampleRate = Env.appEnv == 'prod' ? 0.2 : 1.0;
-        o.beforeSend = (event, hint) => limpiar(event);
-        o.beforeBreadcrumb = (crumb, hint) {
-          if (crumb == null) return null;
-          crumb.message = crumb.message == null ? null : depurar(crumb.message!);
-          return crumb;
-        };
-      },
-      appRunner: appRunner,
-    );
+    await SentryFlutter.init((o) {
+      o.dsn = Env.sentryDsn;
+      o.environment = Env.appEnv;
+      o.sendDefaultPii = false;
+      o.tracesSampleRate = Env.appEnv == 'prod' ? 0.2 : 1.0;
+      o.beforeSend = (event, hint) => limpiar(event);
+      o.beforeBreadcrumb = (crumb, hint) {
+        if (crumb == null) return null;
+        crumb.message = crumb.message == null ? null : depurar(crumb.message!);
+        return crumb;
+      };
+    }, appRunner: appRunner);
   }
 
   /// Quita datos personales del [event].
@@ -48,10 +45,8 @@ abstract final class Telemetria {
   }
 
   /// Reemplaza teléfonos, correos y coordenadas por marcadores.
-  static String depurar(String texto) => texto
-      .replaceAll(_correo, '[correo]')
-      .replaceAll(_coordenada, '[coord]')
-      .replaceAll(_telefono, '[tel]');
+  static String depurar(String texto) =>
+      texto.replaceAll(_correo, '[correo]').replaceAll(_coordenada, '[coord]').replaceAll(_telefono, '[tel]');
 
   /// Reporta un error manejado.
   static Future<void> reportar(Object error, StackTrace stack) async {
