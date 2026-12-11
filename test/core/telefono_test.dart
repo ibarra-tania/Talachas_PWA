@@ -9,11 +9,14 @@ void main() {
       expect(normalizarTelefono('55.1234.5678'), '+525512345678');
     });
 
-    test('quita prefijos heredados de México (044/045 y el 1 de celulares)', () {
-      expect(normalizarTelefono('044 55 1234 5678'), '+525512345678');
-      expect(normalizarTelefono('+52 1 55 1234 5678'), '+525512345678');
-      expect(normalizarTelefono('521 55 1234 5678'), '+525512345678');
-    });
+    test(
+      'quita prefijos heredados de México (044/045 y el 1 de celulares)',
+      () {
+        expect(normalizarTelefono('044 55 1234 5678'), '+525512345678');
+        expect(normalizarTelefono('+52 1 55 1234 5678'), '+525512345678');
+        expect(normalizarTelefono('521 55 1234 5678'), '+525512345678');
+      },
+    );
 
     test('acepta 52 sin + y el formato 00 internacional', () {
       expect(normalizarTelefono('52 55 1234 5678'), '+525512345678');

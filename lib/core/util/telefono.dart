@@ -18,20 +18,25 @@ String? normalizarTelefono(String entrada) {
 
   // México: 10 dígitos nacionales.
   if (!internacional) {
-    if (digitos.length == 13 && (digitos.startsWith('044') || digitos.startsWith('045'))) {
+    if (digitos.length == 13 &&
+        (digitos.startsWith('044') || digitos.startsWith('045'))) {
       digitos = digitos.substring(3);
     }
     if (digitos.length == 10) return '+52$digitos';
     if (digitos.length == 12 && digitos.startsWith('52')) return '+$digitos';
-    if (digitos.length == 13 && digitos.startsWith('521')) return '+52${digitos.substring(3)}';
+    if (digitos.length == 13 && digitos.startsWith('521'))
+      return '+52${digitos.substring(3)}';
     return null;
   }
 
-  if (digitos.startsWith('521') && digitos.length == 13) return '+52${digitos.substring(3)}';
-  if (digitos.startsWith('52')) return digitos.length == 12 ? '+$digitos' : null;
+  if (digitos.startsWith('521') && digitos.length == 13)
+    return '+52${digitos.substring(3)}';
+  if (digitos.startsWith('52'))
+    return digitos.length == 12 ? '+$digitos' : null;
   // Otros países: E.164 permite de 8 a 15 dígitos; exigimos 11+ para evitar
   // números nacionales sin código de país.
-  if (digitos.length >= 11 && digitos.length <= 15 && !digitos.startsWith('0')) return '+$digitos';
+  if (digitos.length >= 11 && digitos.length <= 15 && !digitos.startsWith('0'))
+    return '+$digitos';
   return null;
 }
 

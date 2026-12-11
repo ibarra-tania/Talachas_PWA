@@ -11,7 +11,10 @@ void main() {
 
   test('validarContrasenaNueva enumera lo que falta', () {
     expect(validarContrasenaNueva(''), 'Crea una contraseña.');
-    expect(validarContrasenaNueva('abc'), 'Falta: 8 caracteres o más, un número.');
+    expect(
+      validarContrasenaNueva('abc'),
+      'Falta: 8 caracteres o más, un número.',
+    );
     expect(validarContrasenaNueva('12345678'), 'Falta: una letra.');
     expect(validarContrasenaNueva('tinaco2026'), isNull);
     expect(validarContrasenaNueva('añilñ1234'), isNull);

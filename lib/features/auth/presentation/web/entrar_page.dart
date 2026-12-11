@@ -22,7 +22,8 @@ class EntrarPage extends StatefulWidget {
   State<EntrarPage> createState() => _EntrarPageState();
 }
 
-class _EntrarPageState extends State<EntrarPage> with SingleTickerProviderStateMixin {
+class _EntrarPageState extends State<EntrarPage>
+    with SingleTickerProviderStateMixin {
   late final _pestanas = TabController(length: 2, vsync: this);
 
   @override
@@ -35,7 +36,11 @@ class _EntrarPageState extends State<EntrarPage> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     return MarcoAcceso(
       titulo: 'Entra a tu cuenta',
-      pie: const EnlaceAcceso(prefijo: '¿Todavía no tienes cuenta?', texto: 'Crear cuenta', ruta: '/registro'),
+      pie: const EnlaceAcceso(
+        prefijo: '¿Todavía no tienes cuenta?',
+        texto: 'Crear cuenta',
+        ruta: '/registro',
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -44,7 +49,10 @@ class _EntrarPageState extends State<EntrarPage> with SingleTickerProviderStateM
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             labelPadding: const EdgeInsets.only(right: Espacio.s3),
-            tabs: const [Tab(text: 'Con correo'), Tab(text: 'Con celular')],
+            tabs: const [
+              Tab(text: 'Con correo'),
+              Tab(text: 'Con celular'),
+            ],
           ),
           const SizedBox(height: Espacio.s3),
           AnimatedBuilder(
@@ -53,8 +61,16 @@ class _EntrarPageState extends State<EntrarPage> with SingleTickerProviderStateM
               index: _pestanas.index,
               sizing: StackFit.loose,
               children: [
-                Visibility(visible: _pestanas.index == 0, maintainState: true, child: const _FormCorreo()),
-                Visibility(visible: _pestanas.index == 1, maintainState: true, child: const _FormCelular()),
+                Visibility(
+                  visible: _pestanas.index == 0,
+                  maintainState: true,
+                  child: const _FormCorreo(),
+                ),
+                Visibility(
+                  visible: _pestanas.index == 1,
+                  maintainState: true,
+                  child: const _FormCelular(),
+                ),
               ],
             ),
           ),
@@ -90,7 +106,10 @@ class _FormCorreoState extends State<_FormCorreo> {
     setState(() => _error = null);
     if (!_form.currentState!.validate()) return;
     setState(() => _cargando = true);
-    final r = await _auth.entrarConCorreo(correo: _correo.text, contrasena: _contrasena.text);
+    final r = await _auth.entrarConCorreo(
+      correo: _correo.text,
+      contrasena: _contrasena.text,
+    );
     if (!mounted) return;
     setState(() => _cargando = false);
     if (r case Err(:final failure)) {
@@ -103,23 +122,26 @@ class _FormCorreoState extends State<_FormCorreo> {
 
   @override
   Widget build(BuildContext context) => Form(
-        key: _form,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            CampoCorreo(controlador: _correo),
-            const SizedBox(height: Espacio.s2),
-            CampoContrasena(controlador: _contrasena, alEnviar: _entrar),
-            const Align(
-              alignment: Alignment.centerRight,
-              child: EnlaceAcceso(texto: '¿Olvidaste tu contraseña?', ruta: '/recuperar'),
-            ),
-            const SizedBox(height: Espacio.s1),
-            ErrorFormulario(_error),
-            BotonEnviar(texto: 'Entrar', cargando: _cargando, alTocar: _entrar),
-          ],
+    key: _form,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        CampoCorreo(controlador: _correo),
+        const SizedBox(height: Espacio.s2),
+        CampoContrasena(controlador: _contrasena, alEnviar: _entrar),
+        const Align(
+          alignment: Alignment.centerRight,
+          child: EnlaceAcceso(
+            texto: '¿Olvidaste tu contraseña?',
+            ruta: '/recuperar',
+          ),
         ),
-      );
+        const SizedBox(height: Espacio.s1),
+        ErrorFormulario(_error),
+        BotonEnviar(texto: 'Entrar', cargando: _cargando, alTocar: _entrar),
+      ],
+    ),
+  );
 }
 
 class _FormCelular extends StatefulWidget {
@@ -185,9 +207,15 @@ class _FormCelularState extends State<_FormCelular> {
                   controller: _tel,
                   keyboardType: TextInputType.phone,
                   autofillHints: const [AutofillHints.telephoneNumberNational],
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(10),
+                  ],
                   onSubmitted: (_) => _continuar(),
-                  decoration: const InputDecoration(labelText: 'Celular a 10 dígitos', prefixText: '+52 '),
+                  decoration: const InputDecoration(
+                    labelText: 'Celular a 10 dígitos',
+                    prefixText: '+52 ',
+                  ),
                 )
               : Column(
                   key: const ValueKey('otp'),
@@ -198,11 +226,17 @@ class _FormCelularState extends State<_FormCelular> {
                       autofocus: true,
                       keyboardType: TextInputType.number,
                       autofillHints: const [AutofillHints.oneTimeCode],
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(6),
+                      ],
                       textAlign: TextAlign.center,
                       onSubmitted: (_) => _continuar(),
-                      style: AppTheme.cifras(t.headlineMedium).copyWith(letterSpacing: 8),
-                      decoration: const InputDecoration(labelText: 'Código de 6 dígitos'),
+                      style: AppTheme.cifras(t.headlineMedium)
+                          .copyWith(letterSpacing: 8),
+                      decoration: const InputDecoration(
+                        labelText: 'Código de 6 dígitos',
+                      ),
                     ),
                     Align(
                       alignment: Alignment.centerLeft,
@@ -219,7 +253,11 @@ class _FormCelularState extends State<_FormCelular> {
         ),
         const SizedBox(height: Espacio.s2),
         ErrorFormulario(_error),
-        BotonEnviar(texto: _codigoEnviado ? 'Entrar' : 'Enviarme el código', cargando: _cargando, alTocar: _continuar),
+        BotonEnviar(
+          texto: _codigoEnviado ? 'Entrar' : 'Enviarme el código',
+          cargando: _cargando,
+          alTocar: _continuar,
+        ),
       ],
     );
   }

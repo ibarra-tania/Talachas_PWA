@@ -36,7 +36,10 @@ class _RecuperarPageState extends State<RecuperarPage> {
     setState(() => _error = null);
     if (!_form.currentState!.validate()) return;
     setState(() => _cargando = true);
-    final r = await _auth.enviarRecuperacion(correo: _correo.text, redireccion: Uri.base.resolve('/nueva-contrasena'));
+    final r = await _auth.enviarRecuperacion(
+      correo: _correo.text,
+      redireccion: Uri.base.resolve('/nueva-contrasena'),
+    );
     if (!mounted) return;
     setState(() {
       _cargando = false;
@@ -59,15 +62,25 @@ class _RecuperarPageState extends State<RecuperarPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text.rich(
-              TextSpan(children: [
-                const TextSpan(text: 'Si '),
-                TextSpan(text: _correo.text.trim(), style: const TextStyle(fontWeight: FontWeight.w600)),
-                const TextSpan(text: ' tiene cuenta, le llegará un enlace para crear una contraseña nueva. Vence en una hora.'),
-              ]),
+              TextSpan(
+                children: [
+                  const TextSpan(text: 'Si '),
+                  TextSpan(
+                    text: _correo.text.trim(),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  const TextSpan(
+                    text: ' tiene cuenta, le llegará un enlace para crear una contraseña nueva. Vence en una hora.',
+                  ),
+                ],
+              ),
               style: t.bodyLarge,
             ),
             const SizedBox(height: Espacio.s4),
-            OutlinedButton(onPressed: () => context.go('/entrar'), child: const Text('Volver a entrar')),
+            OutlinedButton(
+              onPressed: () => context.go('/entrar'),
+              child: const Text('Volver a entrar'),
+            ),
           ],
         ),
       );
@@ -75,16 +88,28 @@ class _RecuperarPageState extends State<RecuperarPage> {
     return MarcoAcceso(
       titulo: 'Recupera tu acceso',
       bajada: 'Escribe el correo de tu cuenta y te mandamos un enlace para crear otra contraseña.',
-      pie: const EnlaceAcceso(prefijo: '¿Te acordaste?', texto: 'Volver a entrar', ruta: '/entrar'),
+      pie: const EnlaceAcceso(
+        prefijo: '¿Te acordaste?',
+        texto: 'Volver a entrar',
+        ruta: '/entrar',
+      ),
       child: Form(
         key: _form,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CampoCorreo(controlador: _correo, autofocus: true, alEnviar: _enviar),
+            CampoCorreo(
+              controlador: _correo,
+              autofocus: true,
+              alEnviar: _enviar,
+            ),
             const SizedBox(height: Espacio.s3),
             ErrorFormulario(_error),
-            BotonEnviar(texto: 'Enviar enlace', cargando: _cargando, alTocar: _enviar),
+            BotonEnviar(
+              texto: 'Enviar enlace',
+              cargando: _cargando,
+              alTocar: _enviar,
+            ),
             const SizedBox(height: Espacio.s2),
             Text(
               '¿Entraste con tu celular? No necesitas contraseña: usa "Con celular" en Entrar.',
@@ -131,7 +156,11 @@ class _NuevaContrasenaPageState extends State<NuevaContrasenaPage> {
     setState(() => _cargando = false);
     switch (r) {
       case Ok():
-        Avisos.mostrar(context, 'Contraseña actualizada', tipo: TipoAviso.exito);
+        Avisos.mostrar(
+          context,
+          'Contraseña actualizada',
+          tipo: TipoAviso.exito,
+        );
         context.go('/cuenta');
       case Err(:final failure):
         setState(() => _error = failure.mensaje);
@@ -144,7 +173,10 @@ class _NuevaContrasenaPageState extends State<NuevaContrasenaPage> {
       return MarcoAcceso(
         titulo: 'El enlace ya no sirve',
         bajada: 'Venció o ya se usó. Pide otro: llega en un minuto.',
-        child: FilledButton(onPressed: () => context.go('/recuperar'), child: const Text('Pedir otro enlace')),
+        child: FilledButton(
+          onPressed: () => context.go('/recuperar'),
+          child: const Text('Pedir otro enlace'),
+        ),
       );
     }
     return MarcoAcceso(
@@ -155,17 +187,26 @@ class _NuevaContrasenaPageState extends State<NuevaContrasenaPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CampoContrasena(controlador: _nueva, nueva: true, etiqueta: 'Contraseña nueva'),
+            CampoContrasena(
+              controlador: _nueva,
+              nueva: true,
+              etiqueta: 'Contraseña nueva',
+            ),
             const SizedBox(height: Espacio.s2),
             CampoContrasena(
               controlador: _repetida,
               etiqueta: 'Escríbela otra vez',
               alEnviar: _guardar,
-              validador: (v) => v != _nueva.text ? 'No coincide con la anterior.' : null,
+              validador: (v) =>
+                  v != _nueva.text ? 'No coincide con la anterior.' : null,
             ),
             const SizedBox(height: Espacio.s3),
             ErrorFormulario(_error),
-            BotonEnviar(texto: 'Guardar contraseña', cargando: _cargando, alTocar: _guardar),
+            BotonEnviar(
+              texto: 'Guardar contraseña',
+              cargando: _cargando,
+              alTocar: _guardar,
+            ),
           ],
         ),
       ),

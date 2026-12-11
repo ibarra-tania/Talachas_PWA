@@ -20,13 +20,14 @@ void main() {
   setUp(() {
     repo = _MockRepo();
     registrar = RegistrarTrabajoOffline(repo, precisionMaximaM: 50);
-    when(() => repo.registrarOffline(any())).thenAnswer((i) async => Ok(i.positionalArguments.first as Trabajo));
+    when(() => repo.registrarOffline(any()))
+        .thenAnswer((i) async => Ok(i.positionalArguments.first as Trabajo));
   });
 
   String? codigo(Result<Trabajo> r) => switch (r) {
-        Err(failure: ValidationFailure(:final codigo)) => codigo,
-        _ => null,
-      };
+    Err(failure: ValidationFailure(:final codigo)) => codigo,
+    _ => null,
+  };
 
   group('RegistrarTrabajoOffline (HU-03/HU-04)', () {
     test('guarda un trabajo válido en el repositorio offline', () async {
@@ -38,11 +39,26 @@ void main() {
     final casos = <String, (Trabajo, String)>{
       'título demasiado corto': (trabajo(titulo: ' a '), 'TITULO'),
       'sin fotos': (trabajo(fotos: const []), 'SIN_FOTOS'),
-      'más de 9 fotos': (trabajo(fotos: List.generate(10, (i) => foto(id: 'f$i'))), 'DEMASIADAS_FOTOS'),
-      'sin foto de "después"': (trabajo(fotos: [foto(etapa: EtapaFoto.antes)]), 'SIN_DESPUES'),
-      'foto de otro trabajo': (trabajo(fotos: [foto(trabajo: 'otro')]), 'FOTO_AJENA'),
-      'foto mayor a 500 KB': (trabajo(fotos: [foto(tamano: 512001)]), 'FOTO_PESADA'),
-      'GPS impreciso': (trabajo(fotos: [foto(precision: 120)]), 'GPS_IMPRECISO'),
+      'más de 9 fotos': (
+        trabajo(fotos: List.generate(10, (i) => foto(id: 'f$i'))),
+        'DEMASIADAS_FOTOS',
+      ),
+      'sin foto de "después"': (
+        trabajo(fotos: [foto(etapa: EtapaFoto.antes)]),
+        'SIN_DESPUES',
+      ),
+      'foto de otro trabajo': (
+        trabajo(fotos: [foto(trabajo: 'otro')]),
+        'FOTO_AJENA',
+      ),
+      'foto mayor a 500 KB': (
+        trabajo(fotos: [foto(tamano: 512001)]),
+        'FOTO_PESADA',
+      ),
+      'GPS impreciso': (
+        trabajo(fotos: [foto(precision: 120)]),
+        'GPS_IMPRECISO',
+      ),
     };
 
     for (final MapEntry(key: nombre, value: (t, esperado)) in casos.entries) {
@@ -54,12 +70,15 @@ void main() {
     }
 
     test('acepta exactamente 500 KB (límite inclusivo)', () async {
-      final r = await registrar(trabajo(fotos: [foto(tamano: FotoEvidencia.tamanoMaximoBytes)]));
+      final r = await registrar(
+        trabajo(fotos: [foto(tamano: FotoEvidencia.tamanoMaximoBytes)]),
+      );
       expect(r.isOk, isTrue);
     });
 
     test('propaga el fallo del almacenamiento local', () async {
-      when(() => repo.registrarOffline(any())).thenAnswer((_) async => const Err(CacheFailure()));
+      when(() => repo.registrarOffline(any()))
+          .thenAnswer((_) async => const Err(CacheFailure()));
       final r = await registrar(trabajo());
       expect(r, isA<Err<Trabajo>>());
     });

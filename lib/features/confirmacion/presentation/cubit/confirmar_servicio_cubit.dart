@@ -24,7 +24,11 @@ enum FaseConfirmar {
 /// Estado de la confirmación del cliente.
 final class ConfirmarState extends Equatable {
   /// Crea el estado.
-  const ConfirmarState({this.fase = FaseConfirmar.inicial, this.respuesta, this.error});
+  const ConfirmarState({
+    this.fase = FaseConfirmar.inicial,
+    this.respuesta,
+    this.error,
+  });
 
   /// Fase.
   final FaseConfirmar fase;
@@ -48,21 +52,27 @@ final class ConfirmarState extends Equatable {
 /// Lógica de la pantalla web del cliente: confirmar y luego reseñar.
 class ConfirmarServicioCubit extends Cubit<ConfirmarState> {
   /// Crea el cubit.
-  ConfirmarServicioCubit({required ConfirmarServicio confirmar, required PublicarResena resenar})
-      : _confirmar = confirmar,
-        _resenar = resenar,
-        super(const ConfirmarState());
+  ConfirmarServicioCubit({
+    required ConfirmarServicio confirmar,
+    required PublicarResena resenar,
+  }) : _confirmar = confirmar,
+       _resenar = resenar,
+       super(const ConfirmarState());
 
   final ConfirmarServicio _confirmar;
   final PublicarResena _resenar;
 
   /// Confirma con el token del QR.
-  Future<void> conToken(String token) => _ejecutar(() => _confirmar.conToken(token));
+  Future<void> conToken(String token) =>
+      _ejecutar(() => _confirmar.conToken(token));
 
   /// Confirma con slug + OTP.
-  Future<void> conOtp(String slug, String otp) => _ejecutar(() => _confirmar.conOtp(slug: slug, otp: otp));
+  Future<void> conOtp(String slug, String otp) =>
+      _ejecutar(() => _confirmar.conOtp(slug: slug, otp: otp));
 
-  Future<void> _ejecutar(Future<Result<RespuestaConfirmacion>> Function() accion) async {
+  Future<void> _ejecutar(
+    Future<Result<RespuestaConfirmacion>> Function() accion,
+  ) async {
     if (state.fase == FaseConfirmar.enviando) return;
     emit(const ConfirmarState(fase: FaseConfirmar.enviando));
     switch (await accion()) {
@@ -77,10 +87,21 @@ class ConfirmarServicioCubit extends Cubit<ConfirmarState> {
   Future<void> resenar({required int estrellas, String? comentario}) async {
     final trabajoId = state.respuesta?.trabajoId;
     if (!state.puedeResenar || trabajoId == null) return;
-    final r = await _resenar(trabajoId: trabajoId, calificacion: estrellas, comentario: comentario);
+    final r = await _resenar(
+      trabajoId: trabajoId,
+      calificacion: estrellas,
+      comentario: comentario,
+    );
     emit(switch (r) {
-      Ok() => ConfirmarState(fase: FaseConfirmar.resenado, respuesta: state.respuesta),
-      Err(:final failure) => ConfirmarState(fase: FaseConfirmar.resuelto, respuesta: state.respuesta, error: failure),
+      Ok() => ConfirmarState(
+        fase: FaseConfirmar.resenado,
+        respuesta: state.respuesta,
+      ),
+      Err(:final failure) => ConfirmarState(
+        fase: FaseConfirmar.resuelto,
+        respuesta: state.respuesta,
+        error: failure,
+      ),
     });
   }
 }

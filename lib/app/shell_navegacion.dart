@@ -66,20 +66,32 @@ class _ShellNavegacionState extends State<ShellNavegacion> {
           mainAxisSize: MainAxisSize.min,
           children: [
             BlocBuilder<SyncBloc, SyncState>(
-              builder: (_, s) => BannerConectividad(red: s.red, sincronizando: s.sincronizando, pendientes: s.pendientes),
+              builder: (_, s) => BannerConectividad(
+                red: s.red,
+                sincronizando: s.sincronizando,
+                pendientes: s.pendientes,
+              ),
             ),
             NavigationBarTheme(
               data: NavigationBarThemeData(
                 backgroundColor: context.colores.superficie,
                 indicatorColor: context.colores.primario,
                 iconTheme: WidgetStateProperty.resolveWith(
-                  (s) => IconThemeData(color: s.contains(WidgetState.selected) ? context.colores.sobrePrimario : context.colores.tintaSuave),
+                  (s) => IconThemeData(
+                    color: s.contains(WidgetState.selected)
+                        ? context.colores.sobrePrimario
+                        : context.colores.tintaSuave,
+                  ),
                 ),
                 labelTextStyle: WidgetStateProperty.resolveWith(
                   (s) => TextStyle(
                     fontSize: 12,
-                    fontWeight: s.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
-                    color: s.contains(WidgetState.selected) ? context.colores.primario : context.colores.tintaSuave,
+                    fontWeight: s.contains(WidgetState.selected)
+                        ? FontWeight.w800
+                        : FontWeight.w600,
+                    color: s.contains(WidgetState.selected)
+                        ? context.colores.primario
+                        : context.colores.tintaSuave,
                   ),
                 ),
               ),

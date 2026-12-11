@@ -23,12 +23,18 @@ Future<void> mostrarOpcionesDescarga(BuildContext context) async {
   final puente = sl<PuenteWeb>();
   if (!kIsWeb) return;
   if (puente.estadoInstalacion == EstadoInstalacion.instalada) {
-    Avisos.mostrar(context, 'Ya estás usando Talachas como app en este dispositivo.');
+    Avisos.mostrar(
+      context,
+      'Ya estás usando Talachas como app en este dispositivo.',
+    );
     return;
   }
   switch (puente.plataforma) {
     case PlataformaVisitante.escritorio:
-      await showDialog<void>(context: context, builder: (_) => const _DialogoEscritorio());
+      await showDialog<void>(
+        context: context,
+        builder: (_) => const _DialogoEscritorio(),
+      );
     case PlataformaVisitante.android:
     case PlataformaVisitante.ios:
     case PlataformaVisitante.movil:
@@ -41,7 +47,8 @@ Future<void> mostrarOpcionesDescarga(BuildContext context) async {
 }
 
 /// `true` si tiene sentido mostrar "Descargar app" (web y no instalada).
-bool get descargaDisponible => kIsWeb && sl<PuenteWeb>().estadoInstalacion != EstadoInstalacion.instalada;
+bool get descargaDisponible =>
+    kIsWeb && sl<PuenteWeb>().estadoInstalacion != EstadoInstalacion.instalada;
 
 /// Estilo del botón de descarga.
 enum EstiloBotonDescarga {
@@ -58,7 +65,11 @@ enum EstiloBotonDescarga {
 /// Botón "Descargar app". Se oculta si la app ya está instalada.
 class BotonDescarga extends StatelessWidget {
   /// Crea el botón.
-  const BotonDescarga({super.key, this.estilo = EstiloBotonDescarga.contorno, this.texto = 'Descargar app'});
+  const BotonDescarga({
+    super.key,
+    this.estilo = EstiloBotonDescarga.contorno,
+    this.texto = 'Descargar app',
+  });
 
   /// Variante visual.
   final EstiloBotonDescarga estilo;
@@ -71,12 +82,21 @@ class BotonDescarga extends StatelessWidget {
     if (!descargaDisponible) return const SizedBox.shrink();
     void tocar() => mostrarOpcionesDescarga(context);
     return switch (estilo) {
-      EstiloBotonDescarga.principal =>
-        FilledButton.icon(onPressed: tocar, icon: const Icon(Icons.download_rounded, size: 20), label: Text(texto)),
-      EstiloBotonDescarga.contorno =>
-        OutlinedButton.icon(onPressed: tocar, icon: const Icon(Icons.download_rounded, size: 20), label: Text(texto)),
-      EstiloBotonDescarga.icono =>
-        IconButton(onPressed: tocar, tooltip: texto, icon: const Icon(Icons.download_rounded)),
+      EstiloBotonDescarga.principal => FilledButton.icon(
+        onPressed: tocar,
+        icon: const Icon(Icons.download_rounded, size: 20),
+        label: Text(texto),
+      ),
+      EstiloBotonDescarga.contorno => OutlinedButton.icon(
+        onPressed: tocar,
+        icon: const Icon(Icons.download_rounded, size: 20),
+        label: Text(texto),
+      ),
+      EstiloBotonDescarga.icono => IconButton(
+        onPressed: tocar,
+        tooltip: texto,
+        icon: const Icon(Icons.download_rounded),
+      ),
     };
   }
 }
@@ -96,17 +116,27 @@ class _AvisoDescargaState extends State<AvisoDescarga> {
   @override
   void initState() {
     super.initState();
-    if (kIsWeb) sl<PuenteWeb>().escucharInstalacion(() => mounted ? setState(() {}) : null);
+    if (kIsWeb)
+      sl<PuenteWeb>().escucharInstalacion(
+        () => mounted ? setState(() {}) : null,
+      );
   }
 
   @override
   Widget build(BuildContext context) {
-    final movil = kIsWeb && sl<PuenteWeb>().plataforma != PlataformaVisitante.escritorio;
-    if (_cerrado || !descargaDisponible || !movil) return const SizedBox.shrink();
+    final movil =
+        kIsWeb && sl<PuenteWeb>().plataforma != PlataformaVisitante.escritorio;
+    if (_cerrado || !descargaDisponible || !movil)
+      return const SizedBox.shrink();
     final c = context.colores;
     return Container(
       margin: const EdgeInsets.only(top: Espacio.s3),
-      padding: const EdgeInsets.fromLTRB(Espacio.s2, Espacio.s1, Espacio.s05, Espacio.s1),
+      padding: const EdgeInsets.fromLTRB(
+        Espacio.s2,
+        Espacio.s1,
+        Espacio.s05,
+        Espacio.s1,
+      ),
       constraints: const BoxConstraints(maxWidth: 560),
       decoration: BoxDecoration(
         color: c.superficie,
@@ -117,8 +147,15 @@ class _AvisoDescargaState extends State<AvisoDescarga> {
         children: [
           Icon(Icons.install_mobile_rounded, color: c.tinta),
           const SizedBox(width: Espacio.s2),
-          const Expanded(child: Text('Abre el directorio desde tu pantalla de inicio, como cualquier app.')),
-          TextButton(onPressed: () => mostrarOpcionesDescarga(context), child: const Text('Instalar')),
+          const Expanded(
+            child: Text(
+              'Abre el directorio desde tu pantalla de inicio, como cualquier app.',
+            ),
+          ),
+          TextButton(
+            onPressed: () => mostrarOpcionesDescarga(context),
+            child: const Text('Instalar'),
+          ),
           IconButton(
             tooltip: 'Cerrar',
             icon: Icon(Icons.close_rounded, size: 20, color: c.tintaSuave),
@@ -148,22 +185,36 @@ class _HojaMovilState extends State<_HojaMovil> {
   bool _verPasos = false;
 
   bool get _ios => widget.plataforma == PlataformaVisitante.ios;
-  bool get _apk => widget.plataforma == PlataformaVisitante.android && Env.apkUrl.isNotEmpty;
+  bool get _apk =>
+      widget.plataforma == PlataformaVisitante.android && Env.apkUrl.isNotEmpty;
 
   Future<void> _instalarPwa() async {
     if (_puente.estadoInstalacion == EstadoInstalacion.disponible) {
       final aceptada = await _puente.instalarApp();
       if (!mounted) return;
       Navigator.pop(context);
-      if (aceptada) Avisos.mostrar(context, 'Talachas se está instalando en tu pantalla de inicio.', tipo: TipoAviso.exito);
+      if (aceptada)
+        Avisos.mostrar(
+          context,
+          'Talachas se está instalando en tu pantalla de inicio.',
+          tipo: TipoAviso.exito,
+        );
     } else {
       setState(() => _verPasos = true);
     }
   }
 
   Future<void> _bajarApk() async {
-    final ok = await launchUrl(Uri.parse(Env.apkUrl), mode: LaunchMode.externalApplication);
-    if (!ok && mounted) Avisos.mostrar(context, 'No se pudo abrir la descarga. Intenta desde Chrome.', tipo: TipoAviso.error);
+    final ok = await launchUrl(
+      Uri.parse(Env.apkUrl),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!ok && mounted)
+      Avisos.mostrar(
+        context,
+        'No se pudo abrir la descarga. Intenta desde Chrome.',
+        tipo: TipoAviso.error,
+      );
   }
 
   @override
@@ -172,7 +223,12 @@ class _HojaMovilState extends State<_HojaMovil> {
     final c = context.colores;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Espacio.s3, 0, Espacio.s3, Espacio.s3),
+        padding: const EdgeInsets.fromLTRB(
+          Espacio.s3,
+          0,
+          Espacio.s3,
+          Espacio.s3,
+        ),
         child: AnimatedSize(
           duration: Duracion.media,
           alignment: Alignment.topCenter,
@@ -186,8 +242,8 @@ class _HojaMovilState extends State<_HojaMovil> {
                 _ios
                     ? 'En iPhone se instala desde Safari y queda en tu pantalla de inicio, sin pasar por la App Store.'
                     : (_apk
-                        ? 'Elige cómo instalarla.'
-                        : 'Queda en tu pantalla de inicio y abre como cualquier otra app.'),
+                          ? 'Elige cómo instalarla.'
+                          : 'Queda en tu pantalla de inicio y abre como cualquier otra app.'),
                 style: t.bodyMedium?.copyWith(color: c.tintaSuave),
               ),
               const SizedBox(height: Espacio.s3),
@@ -207,7 +263,8 @@ class _HojaMovilState extends State<_HojaMovil> {
                   _Opcion(
                     icono: Icons.android_rounded,
                     titulo: 'Descargar el instalador (APK)',
-                    detalle: 'Para maestros: incluye cámara con sello de ubicación y trabajo sin señal. '
+                    detalle:
+                        'Para maestros: incluye cámara con sello de ubicación y trabajo sin señal. '
                         'Android te pedirá permitir instalar desde Chrome.',
                     accion: 'Descargar APK',
                     alTocar: _bajarApk,
@@ -287,12 +344,21 @@ class _Pasos extends StatelessWidget {
     final pasos = ios
         ? const [
             (Icons.ios_share_rounded, 'Toca Compartir en la barra de Safari.'),
-            (Icons.add_box_outlined, 'Desliza y elige "Agregar a pantalla de inicio".'),
-            (Icons.check_rounded, 'Toca "Agregar". Talachas queda junto a tus apps.'),
+            (
+              Icons.add_box_outlined,
+              'Desliza y elige "Agregar a pantalla de inicio".',
+            ),
+            (
+              Icons.check_rounded,
+              'Toca "Agregar". Talachas queda junto a tus apps.',
+            ),
           ]
         : const [
             (Icons.more_vert_rounded, 'Abre el menú del navegador (⋮).'),
-            (Icons.install_mobile_rounded, 'Elige "Instalar app" o "Agregar a pantalla principal".'),
+            (
+              Icons.install_mobile_rounded,
+              'Elige "Instalar app" o "Agregar a pantalla principal".',
+            ),
             (Icons.check_rounded, 'Confirma. Talachas queda junto a tus apps.'),
           ];
     return Column(
@@ -301,12 +367,19 @@ class _Pasos extends StatelessWidget {
         for (final (i, (icono, texto)) in pasos.indexed)
           Container(
             padding: const EdgeInsets.symmetric(vertical: Espacio.s2),
-            decoration: BoxDecoration(border: i == 0 ? null : Border(top: BorderSide(color: c.borde))),
+            decoration: BoxDecoration(
+              border: i == 0 ? null : Border(top: BorderSide(color: c.borde)),
+            ),
             child: Row(
               children: [
                 SizedBox(
                   width: Espacio.s4,
-                  child: Text('${i + 1}', style: t.titleMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                  child: Text(
+                    '${i + 1}',
+                    style: t.titleMedium?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
                 ),
                 Expanded(child: Text(texto, style: t.bodyLarge)),
                 const SizedBox(width: Espacio.s2),
@@ -316,10 +389,16 @@ class _Pasos extends StatelessWidget {
           ),
         if (ios) ...[
           const SizedBox(height: Espacio.s1),
-          Text('¿Usas Chrome en el iPhone? Abre esta página en Safari: solo Safari puede instalarla.', style: t.bodySmall),
+          Text(
+            '¿Usas Chrome en el iPhone? Abre esta página en Safari: solo Safari puede instalarla.',
+            style: t.bodySmall,
+          ),
         ],
         const SizedBox(height: Espacio.s3),
-        FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Listo')),
+        FilledButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Listo'),
+        ),
       ],
     );
   }
@@ -349,7 +428,12 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
     final aceptada = await _puente.instalarApp();
     if (!mounted) return;
     Navigator.pop(context);
-    if (aceptada) Avisos.mostrar(context, 'Talachas quedó instalada en esta computadora.', tipo: TipoAviso.exito);
+    if (aceptada)
+      Avisos.mostrar(
+        context,
+        'Talachas quedó instalada en esta computadora.',
+        tipo: TipoAviso.exito,
+      );
   }
 
   @override
@@ -357,7 +441,8 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
     final t = Theme.of(context).textTheme;
     final c = context.colores;
     final enlace = '${Env.publicBaseUrl}/descargar';
-    final puedeInstalar = _puente.estadoInstalacion == EstadoInstalacion.disponible;
+    final puedeInstalar =
+        _puente.estadoInstalacion == EstadoInstalacion.disponible;
     return Dialog(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 560),
@@ -370,8 +455,17 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: Text('Llévala en tu teléfono', style: t.headlineSmall)),
-                  IconButton(tooltip: 'Cerrar', onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded)),
+                  Expanded(
+                    child: Text(
+                      'Llévala en tu teléfono',
+                      style: t.headlineSmall,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Cerrar',
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
                 ],
               ),
               const SizedBox(height: Espacio.s3),
@@ -393,8 +487,14 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
                         data: enlace,
                         size: 168,
                         padding: EdgeInsets.zero,
-                        eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: Color(0xFF0F172A)),
-                        dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: Color(0xFF0F172A)),
+                        eyeStyle: const QrEyeStyle(
+                          eyeShape: QrEyeShape.square,
+                          color: Color(0xFF0F172A),
+                        ),
+                        dataModuleStyle: const QrDataModuleStyle(
+                          dataModuleShape: QrDataModuleShape.square,
+                          color: Color(0xFF0F172A),
+                        ),
                       ),
                     ),
                   ),
@@ -403,14 +503,20 @@ class _DialogoEscritorioState extends State<_DialogoEscritorio> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Escanéalo con la cámara de tu teléfono.', style: t.titleMedium),
+                        Text(
+                          'Escanéalo con la cámara de tu teléfono.',
+                          style: t.titleMedium,
+                        ),
                         const SizedBox(height: Espacio.s1),
                         Text(
                           'Se abre esta misma página con la opción de instalar para Android o iPhone.',
                           style: t.bodyMedium?.copyWith(color: c.tintaSuave),
                         ),
                         const SizedBox(height: Espacio.s2),
-                        SelectableText(enlace.replaceFirst('https://', ''), style: t.bodySmall),
+                        SelectableText(
+                          enlace.replaceFirst('https://', ''),
+                          style: t.bodySmall,
+                        ),
                       ],
                     ),
                   ),

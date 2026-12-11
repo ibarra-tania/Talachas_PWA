@@ -25,14 +25,17 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
   final _repo = sl<MiPerfilRepository>();
   final _form = GlobalKey<FormState>();
   late final _p = _repo.actual.value;
-  late final _nombre = TextEditingController(text: _esGenerico ? '' : _p?.nombre);
+  late final _nombre = TextEditingController(
+    text: _esGenerico ? '' : _p?.nombre,
+  );
   late final _colonia = TextEditingController(text: _p?.colonia);
   late final _municipio = TextEditingController(text: _p?.municipio);
   late final _bio = TextEditingController(text: _p?.bio);
   late String? _oficio = _p?.oficio;
   bool _guardando = false;
 
-  bool get _esGenerico => _p?.pendientes.contains('Escribe tu nombre real o de negocio') ?? false;
+  bool get _esGenerico =>
+      _p?.pendientes.contains('Escribe tu nombre real o de negocio') ?? false;
 
   @override
   void dispose() {
@@ -45,7 +48,8 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
   Future<void> _guardar() async {
     if (!_form.currentState!.validate()) return;
     if (_oficio == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Elige tu oficio')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Elige tu oficio')));
       return;
     }
     setState(() => _guardando = true);
@@ -62,10 +66,12 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
       case Ok():
         await Haptics.exito();
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Perfil actualizado')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Perfil actualizado')));
         context.pop();
       case Err(:final failure):
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failure.mensaje)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(failure.mensaje)));
     }
   }
 
@@ -74,7 +80,9 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
     if (_p == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Editar perfil')),
-        body: const Center(child: Text('Conéctate a internet para cargar tu perfil.')),
+        body: const Center(
+          child: Text('Conéctate a internet para cargar tu perfil.'),
+        ),
       );
     }
     return Scaffold(
@@ -94,23 +102,34 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
                 hintText: 'Ej. Juan Pérez o Plomería Pérez',
                 prefixIcon: Icon(Icons.badge_outlined),
               ),
-              validator: (v) => (v ?? '').trim().length < 2 ? 'Escribe al menos 2 letras' : null,
+              validator: (v) => (v ?? '').trim().length < 2
+                  ? 'Escribe al menos 2 letras'
+                  : null,
             ),
             const SizedBox(height: 8),
-            Text('Oficio principal', style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700)),
+            Text(
+              'Oficio principal',
+              style: TextStyle(
+                color: context.colores.tintaSuave,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final MapEntry(key: llave, value: nombre) in oficios.entries)
+                for (final MapEntry(key: llave, value: nombre)
+                    in oficios.entries)
                   ChoiceChip(
                     label: Text(nombre),
                     selected: _oficio == llave,
                     showCheckmark: false,
                     labelStyle: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: _oficio == llave ? context.colores.sobrePrimario : context.colores.tinta,
+                      color: _oficio == llave
+                          ? context.colores.sobrePrimario
+                          : context.colores.tinta,
                     ),
                     onSelected: (_) => setState(() => _oficio = llave),
                   ),
@@ -122,14 +141,20 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
               controller: _colonia,
               textCapitalization: TextCapitalization.words,
               maxLength: 80,
-              decoration: const InputDecoration(labelText: 'Colonia', prefixIcon: Icon(Icons.place_outlined)),
+              decoration: const InputDecoration(
+                labelText: 'Colonia',
+                prefixIcon: Icon(Icons.place_outlined),
+              ),
             ),
             const SizedBox(height: 8),
             TextFormField(
               controller: _municipio,
               textCapitalization: TextCapitalization.words,
               maxLength: 80,
-              decoration: const InputDecoration(labelText: 'Municipio', prefixIcon: Icon(Icons.location_city_outlined)),
+              decoration: const InputDecoration(
+                labelText: 'Municipio',
+                prefixIcon: Icon(Icons.location_city_outlined),
+              ),
             ),
             const AvisoInfo(
               icono: Icons.lock_outline_rounded,
@@ -159,7 +184,10 @@ class _EditarPerfilPageState extends State<EditarPerfilPage> {
             icon: _guardando
                 ? SizedBox.square(
                     dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: context.colores.sobrePrimario),
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: context.colores.sobrePrimario,
+                    ),
                   )
                 : const Icon(Icons.check_rounded),
             label: const Text('Guardar'),

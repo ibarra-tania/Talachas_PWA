@@ -9,12 +9,16 @@ class PreferenciaTema extends ValueNotifier<ThemeMode> {
   PreferenciaTema._(this._caja) : super(_leer(_caja.get(_llave)));
 
   /// Abre la caja y crea la preferencia (llamar tras `Hive.initFlutter()`).
-  static Future<PreferenciaTema> abrir() async => PreferenciaTema._(await Hive.openBox<String>('ajustes'));
+  static Future<PreferenciaTema> abrir() async =>
+      PreferenciaTema._(await Hive.openBox<String>('ajustes'));
 
   static const _llave = 'tema';
   final Box<String> _caja;
 
-  static ThemeMode _leer(String? v) => ThemeMode.values.firstWhere((m) => m.name == v, orElse: () => ThemeMode.system);
+  static ThemeMode _leer(String? v) => ThemeMode.values.firstWhere(
+    (m) => m.name == v,
+    orElse: () => ThemeMode.system,
+  );
 
   /// Cambia y guarda el modo.
   Future<void> cambiar(ThemeMode modo) async {

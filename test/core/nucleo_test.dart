@@ -11,7 +11,9 @@ import 'package:talachas/core/theme/breakpoints.dart';
 void main() {
   group('Telemetria.depurar (sin datos personales en Sentry)', () {
     test('oculta teléfonos, correos y coordenadas', () {
-      final limpio = Telemetria.depurar('Fallo para +52 55 1234 5678 / ana@correo.mx en 19.432608,-99.133209');
+      final limpio = Telemetria.depurar(
+        'Fallo para +52 55 1234 5678 / ana@correo.mx en 19.432608,-99.133209',
+      );
       expect(limpio, isNot(contains('5678')));
       expect(limpio, isNot(contains('ana@')));
       expect(limpio, isNot(contains('19.432608')));
@@ -23,22 +25,35 @@ void main() {
 
   group('mapearError', () {
     test('RLS → ServerFailure 42501', () {
-      final f = mapearError(const PostgrestException(message: 'x', code: '42501'));
-      expect(f, isA<ServerFailure>().having((s) => s.codigo, 'codigo', '42501'));
+      final f = mapearError(
+        const PostgrestException(message: 'x', code: '42501'),
+      );
+      expect(
+        f,
+        isA<ServerFailure>().having((s) => s.codigo, 'codigo', '42501'),
+      );
     });
 
     test('mensajes de negocio del SQL se traducen', () {
-      final f = mapearError(const PostgrestException(message: 'AVAL_NO_PERMITIDO', code: 'P0001'));
+      final f = mapearError(
+        const PostgrestException(message: 'AVAL_NO_PERMITIDO', code: 'P0001'),
+      );
       expect(f.mensaje, contains('5 trabajos verificados'));
     });
 
     test('timeouts y sockets son NetworkFailure (reintentables)', () {
       expect(mapearError(TimeoutException('t')), isA<NetworkFailure>());
-      expect(mapearError(Exception('SocketException: Network is unreachable')), isA<NetworkFailure>());
+      expect(
+        mapearError(Exception('SocketException: Network is unreachable')),
+        isA<NetworkFailure>(),
+      );
     });
 
     test('auth expirada → AuthFailure', () {
-      expect(mapearError(const AuthException('jwt expired')), isA<AuthFailure>());
+      expect(
+        mapearError(const AuthException('jwt expired')),
+        isA<AuthFailure>(),
+      );
     });
   });
 
@@ -46,7 +61,10 @@ void main() {
     test('map conserva el fallo', () {
       const Result<int> e = Err(NetworkFailure());
       expect(e.map((v) => v * 2), isA<Err<int>>());
-      expect(const Ok(2).map((v) => v * 2), isA<Ok<int>>().having((o) => o.value, 'value', 4));
+      expect(
+        const Ok(2).map((v) => v * 2),
+        isA<Ok<int>>().having((o) => o.value, 'value', 4),
+      );
     });
   });
 

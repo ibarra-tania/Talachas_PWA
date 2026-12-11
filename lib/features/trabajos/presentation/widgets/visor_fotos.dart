@@ -9,7 +9,12 @@ import 'foto_trabajo.dart';
 /// Visor a pantalla completa: deslizar entre fotos y pellizcar para acercar.
 class VisorFotos extends StatefulWidget {
   /// Crea el visor.
-  const VisorFotos({super.key, required this.fotos, required this.fuentes, this.inicial = 0});
+  const VisorFotos({
+    super.key,
+    required this.fotos,
+    required this.fuentes,
+    this.inicial = 0,
+  });
 
   /// Abre el visor sobre la ruta actual.
   static Future<void> abrir(
@@ -17,15 +22,16 @@ class VisorFotos extends StatefulWidget {
     required List<FotoEvidencia> fotos,
     required Map<String, FuenteFoto> fuentes,
     int inicial = 0,
-  }) =>
-      Navigator.of(context, rootNavigator: true).push(
-        PageRouteBuilder<void>(
-          opaque: false,
-          barrierColor: Colors.black,
-          pageBuilder: (_, _, _) => VisorFotos(fotos: fotos, fuentes: fuentes, inicial: inicial),
-          transitionsBuilder: (_, anim, _, child) => FadeTransition(opacity: anim, child: child),
-        ),
-      );
+  }) => Navigator.of(context, rootNavigator: true).push(
+    PageRouteBuilder<void>(
+      opaque: false,
+      barrierColor: Colors.black,
+      pageBuilder: (_, _, _) =>
+          VisorFotos(fotos: fotos, fuentes: fuentes, inicial: inicial),
+      transitionsBuilder: (_, anim, _, child) =>
+          FadeTransition(opacity: anim, child: child),
+    ),
+  );
 
   /// Fotos a mostrar.
   final List<FotoEvidencia> fotos;
@@ -58,7 +64,9 @@ class _VisorFotosState extends State<VisorFotos> {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
-        title: Text('${foto.etapa.etiqueta}, foto ${_indice + 1} de ${widget.fotos.length}'),
+        title: Text(
+          '${foto.etapa.etiqueta}, foto ${_indice + 1} de ${widget.fotos.length}',
+        ),
       ),
       body: Column(
         children: [
@@ -70,7 +78,10 @@ class _VisorFotosState extends State<VisorFotos> {
               itemBuilder: (_, i) => InteractiveViewer(
                 maxScale: 5,
                 child: Center(
-                  child: FotoTrabajo(fuente: widget.fuentes[widget.fotos[i].id], fit: BoxFit.contain),
+                  child: FotoTrabajo(
+                    fuente: widget.fuentes[widget.fotos[i].id],
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ),
@@ -81,13 +92,20 @@ class _VisorFotosState extends State<VisorFotos> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Row(
                 children: [
-                  Icon(Icons.verified_user_rounded, color: context.colores.primario, size: 18),
+                  Icon(
+                    Icons.verified_user_rounded,
+                    color: context.colores.primario,
+                    size: 18,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       'Sellada ${DateFormat.yMMMd('es_MX').add_Hm().format(sello.capturadoEn.toLocal())}'
                       ', GPS ±${sello.precisionM.round()} m',
-                      style: TextStyle(color: context.colores.tintaSuave, fontSize: 13),
+                      style: TextStyle(
+                        color: context.colores.tintaSuave,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                 ],

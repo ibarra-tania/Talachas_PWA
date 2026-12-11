@@ -15,10 +15,10 @@ enum EtapaFoto {
 
   /// Etiqueta para la interfaz.
   String get etiqueta => switch (this) {
-        EtapaFoto.antes => 'Antes',
-        EtapaFoto.durante => 'Durante',
-        EtapaFoto.despues => 'Después',
-      };
+    EtapaFoto.antes => 'Antes',
+    EtapaFoto.durante => 'Durante',
+    EtapaFoto.despues => 'Después',
+  };
 }
 
 /// Fotografía sellada tomada con la cámara de la app.
@@ -71,17 +71,27 @@ class FotoEvidencia extends Equatable {
 
   /// Copia con cambios.
   FotoEvidencia copyWith({bool? subida}) => FotoEvidencia(
-        id: id,
-        trabajoId: trabajoId,
-        etapa: etapa,
-        rutaLocal: rutaLocal,
-        sha256: sha256,
-        phashHex: phashHex,
-        tamanoBytes: tamanoBytes,
-        sello: sello,
-        subida: subida ?? this.subida,
-      );
+    id: id,
+    trabajoId: trabajoId,
+    etapa: etapa,
+    rutaLocal: rutaLocal,
+    sha256: sha256,
+    phashHex: phashHex,
+    tamanoBytes: tamanoBytes,
+    sello: sello,
+    subida: subida ?? this.subida,
+  );
 
   @override
-  List<Object?> get props => [id, trabajoId, etapa, rutaLocal, sha256, phashHex, tamanoBytes, sello, subida];
+  List<Object?> get props => [
+    id,
+    trabajoId,
+    etapa,
+    rutaLocal,
+    sha256,
+    phashHex,
+    tamanoBytes,
+    sello,
+    subida,
+  ];
 }

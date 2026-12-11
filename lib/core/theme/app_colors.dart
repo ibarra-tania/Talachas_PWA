@@ -162,23 +162,23 @@ class AppColors extends ThemeExtension<AppColors> {
 
   @override
   AppColors copyWith({Color? acento, Color? primario}) => AppColors(
-        brillo: brillo,
-        fondo: fondo,
-        fondoAlterno: fondoAlterno,
-        superficie: superficie,
-        superficieAlta: superficieAlta,
-        borde: borde,
-        tinta: tinta,
-        tintaSuave: tintaSuave,
-        acento: acento ?? this.acento,
-        sobreAcento: sobreAcento,
-        primario: primario ?? this.primario,
-        sobrePrimario: sobrePrimario,
-        sello: sello,
-        alerta: alerta,
-        ladrillo: ladrillo,
-        peligro: peligro,
-      );
+    brillo: brillo,
+    fondo: fondo,
+    fondoAlterno: fondoAlterno,
+    superficie: superficie,
+    superficieAlta: superficieAlta,
+    borde: borde,
+    tinta: tinta,
+    tintaSuave: tintaSuave,
+    acento: acento ?? this.acento,
+    sobreAcento: sobreAcento,
+    primario: primario ?? this.primario,
+    sobrePrimario: sobrePrimario,
+    sello: sello,
+    alerta: alerta,
+    ladrillo: ladrillo,
+    peligro: peligro,
+  );
 
   @override
   AppColors lerp(AppColors? other, double t) {
@@ -208,5 +208,6 @@ class AppColors extends ThemeExtension<AppColors> {
 /// Acceso corto a la paleta del tema actual.
 extension ColoresContext on BuildContext {
   /// Paleta del modo vigente (claro u oscuro).
-  AppColors get colores => Theme.of(this).extension<AppColors>() ?? AppColors.claro;
+  AppColors get colores =>
+      Theme.of(this).extension<AppColors>() ?? AppColors.claro;
 }

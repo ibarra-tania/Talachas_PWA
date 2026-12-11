@@ -2,7 +2,9 @@ import 'dart:typed_data';
 
 /// No disponible en web.
 Future<String> guardarEvidencia(String nombre, Uint8List bytes) =>
-    throw UnsupportedError('La captura de evidencia solo existe en la app nativa.');
+    throw UnsupportedError(
+      'La captura de evidencia solo existe en la app nativa.',
+    );
 
 /// No disponible en web.
 Future<Uint8List> leerArchivo(String ruta) =>

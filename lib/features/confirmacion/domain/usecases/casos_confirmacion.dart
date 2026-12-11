@@ -30,16 +30,23 @@ class ConfirmarServicio {
   Future<Result<RespuestaConfirmacion>> conToken(String token) {
     final t = token.trim().toLowerCase();
     if (!ConfirmacionQr.formatoToken.hasMatch(t)) {
-      return Future.value(const Ok(RespuestaConfirmacion(ResultadoConfirmacion.invalido)));
+      return Future.value(
+        const Ok(RespuestaConfirmacion(ResultadoConfirmacion.invalido)),
+      );
     }
     return _repo.confirmarConToken(t);
   }
 
   /// Confirma con el código de 6 dígitos.
-  Future<Result<RespuestaConfirmacion>> conOtp({required String slug, required String otp}) {
+  Future<Result<RespuestaConfirmacion>> conOtp({
+    required String slug,
+    required String otp,
+  }) {
     final o = otp.replaceAll(RegExp(r'\s'), '');
     if (!ConfirmacionQr.formatoOtp.hasMatch(o)) {
-      return Future.value(const Err(ValidationFailure('El código tiene 6 dígitos.')));
+      return Future.value(
+        const Err(ValidationFailure('El código tiene 6 dígitos.')),
+      );
     }
     return _repo.confirmarConOtp(slug: slug, otp: o);
   }
@@ -53,14 +60,26 @@ class PublicarResena {
   final ConfirmacionRepository _repo;
 
   /// Ejecuta con validación de rango y longitud.
-  Future<Result<void>> call({required String trabajoId, required int calificacion, String? comentario}) {
+  Future<Result<void>> call({
+    required String trabajoId,
+    required int calificacion,
+    String? comentario,
+  }) {
     if (calificacion < 1 || calificacion > 5) {
-      return Future.value(const Err(ValidationFailure('Elige de 1 a 5 estrellas.')));
+      return Future.value(
+        const Err(ValidationFailure('Elige de 1 a 5 estrellas.')),
+      );
     }
     final c = comentario?.trim();
     if (c != null && c.length > 1000) {
-      return Future.value(const Err(ValidationFailure('Máximo 1000 caracteres.')));
+      return Future.value(
+        const Err(ValidationFailure('Máximo 1000 caracteres.')),
+      );
     }
-    return _repo.publicarResena(trabajoId: trabajoId, calificacion: calificacion, comentario: c);
+    return _repo.publicarResena(
+      trabajoId: trabajoId,
+      calificacion: calificacion,
+      comentario: c,
+    );
   }
 }

@@ -6,7 +6,13 @@ import '../../../../core/theme/app_colors.dart';
 /// Datos capturados en el formulario del trabajo.
 class DatosTrabajo {
   /// Crea los datos.
-  const DatosTrabajo({required this.titulo, required this.oficio, this.descripcion, this.colonia, this.municipio});
+  const DatosTrabajo({
+    required this.titulo,
+    required this.oficio,
+    this.descripcion,
+    this.colonia,
+    this.municipio,
+  });
 
   /// Título.
   final String titulo;
@@ -49,7 +55,8 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
     super.dispose();
   }
 
-  String? _limpio(TextEditingController c) => c.text.trim().isEmpty ? null : c.text.trim();
+  String? _limpio(TextEditingController c) =>
+      c.text.trim().isEmpty ? null : c.text.trim();
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +73,10 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Datos del trabajo', style: Theme.of(context).textTheme.titleLarge),
+                    Text(
+                      'Datos del trabajo',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       'Tu cliente verá esto en tu perfil. La ubicación exacta nunca se publica.',
@@ -78,15 +88,21 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                       autofocus: true,
                       textCapitalization: TextCapitalization.sentences,
                       maxLength: 120,
-                      decoration: const InputDecoration(labelText: '¿Qué hiciste?', hintText: 'Cambio de tinaco de 1100 L'),
-                      validator: (v) => (v ?? '').trim().length < 3 ? 'Escribe al menos 3 letras' : null,
+                      decoration: const InputDecoration(
+                        labelText: '¿Qué hiciste?',
+                        hintText: 'Cambio de tinaco de 1100 L',
+                      ),
+                      validator: (v) => (v ?? '').trim().length < 3
+                          ? 'Escribe al menos 3 letras'
+                          : null,
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
                       initialValue: _oficio,
                       decoration: const InputDecoration(labelText: 'Oficio'),
                       items: [
-                        for (final e in oficios.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
+                        for (final e in oficios.entries)
+                          DropdownMenuItem(value: e.key, child: Text(e.value)),
                       ],
                       onChanged: (v) => setState(() => _oficio = v ?? _oficio),
                     ),
@@ -97,7 +113,9 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                           child: TextFormField(
                             controller: _colonia,
                             textCapitalization: TextCapitalization.words,
-                            decoration: const InputDecoration(labelText: 'Colonia'),
+                            decoration: const InputDecoration(
+                              labelText: 'Colonia',
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -105,7 +123,9 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                           child: TextFormField(
                             controller: _municipio,
                             textCapitalization: TextCapitalization.words,
-                            decoration: const InputDecoration(labelText: 'Municipio'),
+                            decoration: const InputDecoration(
+                              labelText: 'Municipio',
+                            ),
                           ),
                         ),
                       ],
@@ -116,7 +136,9 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                       maxLines: 3,
                       maxLength: 1000,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(labelText: 'Detalles (opcional)'),
+                      decoration: const InputDecoration(
+                        labelText: 'Detalles (opcional)',
+                      ),
                     ),
                     const SizedBox(height: 8),
                     FilledButton.icon(
@@ -124,13 +146,15 @@ class _FormularioTrabajoSheetState extends State<FormularioTrabajoSheet> {
                       label: const Text('Guardar trabajo'),
                       onPressed: () {
                         if (!_form.currentState!.validate()) return;
-                        Navigator.of(context).pop(DatosTrabajo(
-                          titulo: _titulo.text.trim(),
-                          oficio: _oficio,
-                          descripcion: _limpio(_descripcion),
-                          colonia: _limpio(_colonia),
-                          municipio: _limpio(_municipio),
-                        ));
+                        Navigator.of(context).pop(
+                          DatosTrabajo(
+                            titulo: _titulo.text.trim(),
+                            oficio: _oficio,
+                            descripcion: _limpio(_descripcion),
+                            colonia: _limpio(_colonia),
+                            municipio: _limpio(_municipio),
+                          ),
+                        );
                       },
                     ),
                   ],

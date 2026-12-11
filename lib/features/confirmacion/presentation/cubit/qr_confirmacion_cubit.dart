@@ -77,10 +77,10 @@ class QrConfirmacionCubit extends Cubit<QrState> {
     required GenerarQrConfirmacion generar,
     required ConfirmacionRepository repo,
     DateTime Function()? reloj,
-  })  : _generar = generar,
-        _repo = repo,
-        _reloj = reloj ?? DateTime.now,
-        super(const QrCargando());
+  }) : _generar = generar,
+       _repo = repo,
+       _reloj = reloj ?? DateTime.now,
+       super(const QrCargando());
 
   final GenerarQrConfirmacion _generar;
   final ConfirmacionRepository _repo;

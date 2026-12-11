@@ -59,7 +59,8 @@ class RespuestaConfirmacion extends Equatable {
   final String? trabajoId;
 
   /// Construye desde el JSON `{estado, trabajo_id}`.
-  factory RespuestaConfirmacion.desdeJson(Map<String, dynamic> json) => RespuestaConfirmacion(
+  factory RespuestaConfirmacion.desdeJson(Map<String, dynamic> json) =>
+      RespuestaConfirmacion(
         ResultadoConfirmacion.desdeApi(json['estado'] as String? ?? ''),
         trabajoId: json['trabajo_id'] as String?,
       );
@@ -77,7 +78,9 @@ enum ResultadoConfirmacion {
   yaConfirmado('Ya habías confirmado este trabajo.'),
 
   /// Sin red: quedó guardado y se enviará solo (Background Sync).
-  encolado('Sin conexión. Tu confirmación se enviará en cuanto vuelva la señal.'),
+  encolado(
+    'Sin conexión. Tu confirmación se enviará en cuanto vuelva la señal.',
+  ),
 
   /// Código inexistente.
   invalido('El código no es válido.'),
@@ -100,16 +103,17 @@ enum ResultadoConfirmacion {
   final String mensaje;
 
   /// `true` si el trabajo quedó (o quedará) confirmado.
-  bool get exitoso => this == confirmado || this == yaConfirmado || this == encolado;
+  bool get exitoso =>
+      this == confirmado || this == yaConfirmado || this == encolado;
 
   /// Convierte el `estado` del backend.
   static ResultadoConfirmacion desdeApi(String estado) => switch (estado) {
-        'confirmado' => confirmado,
-        'ya_confirmado' => yaConfirmado,
-        'propio' => propio,
-        'usado' => usado,
-        'expirado' => expirado,
-        'bloqueado' => bloqueado,
-        _ => invalido,
-      };
+    'confirmado' => confirmado,
+    'ya_confirmado' => yaConfirmado,
+    'propio' => propio,
+    'usado' => usado,
+    'expirado' => expirado,
+    'bloqueado' => bloqueado,
+    _ => invalido,
+  };
 }

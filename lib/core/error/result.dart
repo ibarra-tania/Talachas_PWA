@@ -16,9 +16,9 @@ sealed class Result<T> {
 
   /// Atajo para mapear el valor exitoso conservando el fallo.
   Result<R> map<R>(R Function(T value) f) => switch (this) {
-        Ok(:final value) => Ok(f(value)),
-        Err(:final failure) => Err(failure),
-      };
+    Ok(:final value) => Ok(f(value)),
+    Err(:final failure) => Err(failure),
+  };
 
   /// `true` si la operación fue exitosa.
   bool get isOk => this is Ok<T>;

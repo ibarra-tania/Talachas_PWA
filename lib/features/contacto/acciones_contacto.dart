@@ -15,7 +15,12 @@ import 'formulario_cotizacion.dart';
 /// "Contactar por WhatsApp" (si el maestro lo autorizó) y "Pedir cotización".
 class AccionesContacto extends StatefulWidget {
   /// Crea las acciones.
-  const AccionesContacto({super.key, required this.slug, required this.nombre, required this.aceptaWhatsapp});
+  const AccionesContacto({
+    super.key,
+    required this.slug,
+    required this.nombre,
+    required this.aceptaWhatsapp,
+  });
 
   /// Maestro.
   final String slug;
@@ -47,7 +52,11 @@ class _AccionesContactoState extends State<AccionesContacto> {
   }
 
   Future<void> _cotizar() async {
-    final enviado = await mostrarFormularioCotizacion(context, slug: widget.slug, nombreMaestro: widget.nombre);
+    final enviado = await mostrarFormularioCotizacion(
+      context,
+      slug: widget.slug,
+      nombreMaestro: widget.nombre,
+    );
     if (enviado == true && mounted) {
       Avisos.mostrar(
         context,
@@ -67,16 +76,31 @@ class _AccionesContactoState extends State<AccionesContacto> {
     if (!widget.aceptaWhatsapp) return cotizar;
 
     final whatsapp = FilledButton.icon(
-      style: FilledButton.styleFrom(backgroundColor: AppColors.whatsapp, foregroundColor: context.colores.tinta),
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.whatsapp,
+        foregroundColor: context.colores.tinta,
+      ),
       onPressed: _abriendo ? null : () => unawaited(_whatsapp()),
       icon: _abriendo
-          ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2.5))
+          ? const SizedBox.square(
+              dimension: 18,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            )
           : const Icon(Icons.chat_rounded),
       label: const Text('Escribir por WhatsApp'),
     );
     // En pantallas medianas, lado a lado; en móvil, apiladas a todo el ancho.
     return context.claseTamano == ClaseTamano.media
-        ? Row(children: [Expanded(child: whatsapp), const SizedBox(width: 8), Expanded(child: cotizar)])
-        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [whatsapp, const SizedBox(height: 8), cotizar]);
+        ? Row(
+            children: [
+              Expanded(child: whatsapp),
+              const SizedBox(width: 8),
+              Expanded(child: cotizar),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [whatsapp, const SizedBox(height: 8), cotizar],
+          );
   }
 }

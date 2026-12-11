@@ -66,8 +66,9 @@ class _InicioPageState extends State<InicioPage> {
                     _SiguientePaso(trabajos),
                     ValueListenableBuilder<MiPerfil?>(
                       valueListenable: _perfil.actual,
-                      builder: (_, p, _) =>
-                          p == null || p.pendientes.isEmpty ? const SizedBox.shrink() : _CompletarPerfil(p),
+                      builder: (_, p, _) => p == null || p.pendientes.isEmpty
+                          ? const SizedBox.shrink()
+                          : _CompletarPerfil(p),
                     ),
                     const SizedBox(height: 8),
                     const TituloSeccion('¿Cómo se verifica un trabajo?'),
@@ -76,10 +77,16 @@ class _InicioPageState extends State<InicioPage> {
                       const SizedBox(height: 20),
                       TituloSeccion(
                         'Recientes',
-                        accion: TextButton(onPressed: () => context.go('/trabajos'), child: const Text('Ver todos')),
+                        accion: TextButton(
+                          onPressed: () => context.go('/trabajos'),
+                          child: const Text('Ver todos'),
+                        ),
                       ),
                       for (final t in trabajos.take(3))
-                        Padding(padding: const EdgeInsets.only(bottom: 12), child: TarjetaTrabajo(t)),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: TarjetaTrabajo(t),
+                        ),
                     ],
                   ],
                 ],
@@ -109,7 +116,10 @@ class _Encabezado extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Hola,', style: TextStyle(color: context.colores.tintaSuave)),
+              Text(
+                'Hola,',
+                style: TextStyle(color: context.colores.tintaSuave),
+              ),
               Text(
                 nombre,
                 style: Theme.of(context).textTheme.titleLarge,
@@ -117,8 +127,13 @@ class _Encabezado extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               if (oficio != null)
-                Text(oficio,
-                    style: TextStyle(color: context.colores.tintaSuave, fontWeight: FontWeight.w700)),
+                Text(
+                  oficio,
+                  style: TextStyle(
+                    color: context.colores.tintaSuave,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
             ],
           ),
         ),
@@ -185,46 +200,60 @@ class _SiguientePaso extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final porConfirmar = trabajos.where(FiltroTrabajos.confirmar.incluye).toList();
+    final porConfirmar = trabajos
+        .where(FiltroTrabajos.confirmar.incluye)
+        .toList();
     final sinSubir = trabajos.where(FiltroTrabajos.telefono.incluye).length;
 
-    final (IconData icono, Color color, String titulo, String texto, String boton, VoidCallback accion) =
-        switch ((trabajos.isEmpty, porConfirmar.isNotEmpty, sinSubir > 0)) {
+    final (
+      IconData icono,
+      Color color,
+      String titulo,
+      String texto,
+      String boton,
+      VoidCallback accion,
+    ) = switch ((trabajos.isEmpty, porConfirmar.isNotEmpty, sinSubir > 0)) {
       (true, _, _) => (
-          Icons.photo_camera_rounded,
-          context.colores.primario,
-          'Registra tu primer trabajo',
-          'Toma fotos del antes, durante y después. Quedan selladas con hora y ubicación.',
-          'Nuevo trabajo',
-          () => context.push('/captura'),
-        ),
+        Icons.photo_camera_rounded,
+        context.colores.primario,
+        'Registra tu primer trabajo',
+        'Toma fotos del antes, durante y después. Quedan selladas con hora y ubicación.',
+        'Nuevo trabajo',
+        () => context.push('/captura'),
+      ),
       (_, true, _) => (
-          Icons.qr_code_2_rounded,
-          context.colores.alerta,
-          porConfirmar.length == 1 ? '1 trabajo espera a tu cliente' : '${porConfirmar.length} trabajos esperan a tu cliente',
-          'Muéstrale el QR de "${porConfirmar.first.titulo}". Al escanearlo, el trabajo queda verificado y aparece en tu perfil.',
-          'Mostrar QR',
-          () async {
-            final ok = await AccionCritica.confirmar(context, motivo: 'Confirma que eres tú para generar el código del cliente');
-            if (ok && context.mounted) unawaited(context.push('/trabajo/${porConfirmar.first.id}/qr'));
-          },
-        ),
+        Icons.qr_code_2_rounded,
+        context.colores.alerta,
+        porConfirmar.length == 1
+            ? '1 trabajo espera a tu cliente'
+            : '${porConfirmar.length} trabajos esperan a tu cliente',
+        'Muéstrale el QR de "${porConfirmar.first.titulo}". Al escanearlo, el trabajo queda verificado y aparece en tu perfil.',
+        'Mostrar QR',
+        () async {
+          final ok = await AccionCritica.confirmar(
+            context,
+            motivo: 'Confirma que eres tú para generar el código del cliente',
+          );
+          if (ok && context.mounted)
+            unawaited(context.push('/trabajo/${porConfirmar.first.id}/qr'));
+        },
+      ),
       (_, _, true) => (
-          Icons.cloud_upload_rounded,
-          context.colores.ladrillo,
-          '$sinSubir sin subir',
-          'Están seguros en tu teléfono. Se suben solos con señal; puedes intentarlo ahora.',
-          'Enviar ahora',
-          () => context.read<SyncBloc>().add(const SyncSolicitado()),
-        ),
+        Icons.cloud_upload_rounded,
+        context.colores.ladrillo,
+        '$sinSubir sin subir',
+        'Están seguros en tu teléfono. Se suben solos con señal; puedes intentarlo ahora.',
+        'Enviar ahora',
+        () => context.read<SyncBloc>().add(const SyncSolicitado()),
+      ),
       _ => (
-          Icons.add_a_photo_rounded,
-          context.colores.sello,
-          '¡Todo al día!',
-          'Cada trabajo verificado sube tu reputación. Registra el siguiente al terminar.',
-          'Nuevo trabajo',
-          () => context.push('/captura'),
-        ),
+        Icons.add_a_photo_rounded,
+        context.colores.sello,
+        '¡Todo al día!',
+        'Cada trabajo verificado sube tu reputación. Registra el siguiente al terminar.',
+        'Nuevo trabajo',
+        () => context.push('/captura'),
+      ),
     };
 
     return Card(
@@ -245,11 +274,22 @@ class _SiguientePaso extends StatelessWidget {
               children: [
                 Icon(icono, color: color, size: 28),
                 const SizedBox(width: 12),
-                Expanded(child: Text(titulo, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
+                Expanded(
+                  child: Text(
+                    titulo,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 17,
+                    ),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
-            Text(texto, style: TextStyle(color: context.colores.tintaSuave, height: 1.4)),
+            Text(
+              texto,
+              style: TextStyle(color: context.colores.tintaSuave, height: 1.4),
+            ),
             const SizedBox(height: 14),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: color),
@@ -270,48 +310,63 @@ class _CompletarPerfil extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: Card(
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => context.push('/editar-perfil'),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    padding: const EdgeInsets.only(top: 12),
+    child: Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push('/editar-perfil'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Row(
-                    children: [
-                      Icon(Icons.badge_outlined, color: context.colores.primario),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Text('Completa tu perfil', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                  Icon(Icons.badge_outlined, color: context.colores.primario),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Text(
+                      'Completa tu perfil',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
                       ),
-                      Text('${(p.completitud * 100).round()} %',
-                          style: TextStyle(color: context.colores.primario, fontWeight: FontWeight.w800)),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      value: p.completitud,
-                      minHeight: 8,
-                      backgroundColor: context.colores.borde,
-                      color: context.colores.primario,
                     ),
                   ),
-                  const SizedBox(height: 10),
                   Text(
-                    'Falta: ${p.pendientes.join(', ')}',
-                    style: TextStyle(color: context.colores.tintaSuave, fontSize: 13, height: 1.4),
+                    '${(p.completitud * 100).round()} %',
+                    style: TextStyle(
+                      color: context.colores.primario,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ],
               ),
-            ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(4),
+                child: LinearProgressIndicator(
+                  value: p.completitud,
+                  minHeight: 8,
+                  backgroundColor: context.colores.borde,
+                  color: context.colores.primario,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Falta: ${p.pendientes.join(', ')}',
+                style: TextStyle(
+                  color: context.colores.tintaSuave,
+                  fontSize: 13,
+                  height: 1.4,
+                ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Explica el recorrido completo de la evidencia (la duda más común).
@@ -319,44 +374,79 @@ class _ComoFunciona extends StatelessWidget {
   const _ComoFunciona();
 
   static const _pasos = [
-    (Icons.photo_camera_rounded, 'Tomas las fotos', 'Antes, durante y después, con la cámara de la app. Se sellan con hora y GPS.'),
-    (Icons.cloud_upload_rounded, 'Se suben solas', 'Con señal se suben al servidor. Sin señal esperan seguras en tu teléfono.'),
-    (Icons.qr_code_scanner_rounded, 'Tu cliente confirma', 'Abre el trabajo y muestra el QR. Tu cliente lo escanea con su cámara.'),
-    (Icons.public_rounded, 'Aparece en tu perfil', 'Solo los trabajos confirmados se publican. Así nadie puede inventar evidencia.'),
+    (
+      Icons.photo_camera_rounded,
+      'Tomas las fotos',
+      'Antes, durante y después, con la cámara de la app. Se sellan con hora y GPS.',
+    ),
+    (
+      Icons.cloud_upload_rounded,
+      'Se suben solas',
+      'Con señal se suben al servidor. Sin señal esperan seguras en tu teléfono.',
+    ),
+    (
+      Icons.qr_code_scanner_rounded,
+      'Tu cliente confirma',
+      'Abre el trabajo y muestra el QR. Tu cliente lo escanea con su cámara.',
+    ),
+    (
+      Icons.public_rounded,
+      'Aparece en tu perfil',
+      'Solo los trabajos confirmados se publican. Así nadie puede inventar evidencia.',
+    ),
   ];
 
   @override
   Widget build(BuildContext context) => Card(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Column(
-            children: [
-              for (var i = 0; i < _pasos.length; i++)
-                ListTile(
-                  leading: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      CircleAvatar(
-                        backgroundColor: context.colores.superficieAlta,
-                        child: Icon(_pasos[i].$1, color: context.colores.primario, size: 22),
-                      ),
-                      Positioned(
-                        right: -4,
-                        top: -4,
-                        child: CircleAvatar(
-                          radius: 9,
-                          backgroundColor: context.colores.primario,
-                          child: Text('${i + 1}',
-                              style: TextStyle(color: context.colores.sobrePrimario, fontSize: 11, fontWeight: FontWeight.w800)),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        children: [
+          for (var i = 0; i < _pasos.length; i++)
+            ListTile(
+              leading: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  CircleAvatar(
+                    backgroundColor: context.colores.superficieAlta,
+                    child: Icon(
+                      _pasos[i].$1,
+                      color: context.colores.primario,
+                      size: 22,
+                    ),
+                  ),
+                  Positioned(
+                    right: -4,
+                    top: -4,
+                    child: CircleAvatar(
+                      radius: 9,
+                      backgroundColor: context.colores.primario,
+                      child: Text(
+                        '${i + 1}',
+                        style: TextStyle(
+                          color: context.colores.sobrePrimario,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                  title: Text(_pasos[i].$2, style: const TextStyle(fontWeight: FontWeight.w800)),
-                  subtitle: Text(_pasos[i].$3, style: TextStyle(color: context.colores.tintaSuave, height: 1.35)),
+                ],
+              ),
+              title: Text(
+                _pasos[i].$2,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              subtitle: Text(
+                _pasos[i].$3,
+                style: TextStyle(
+                  color: context.colores.tintaSuave,
+                  height: 1.35,
                 ),
-            ],
-          ),
-        ),
-      );
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }

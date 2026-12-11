@@ -11,7 +11,9 @@ abstract final class Env {
   static const String supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 
   /// Llave pública `anon`. Es segura de distribuir porque RLS protege los datos.
-  static const String supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  static const String supabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+  );
 
   /// Origen público de la PWA; base de los enlaces de perfil y de QR.
   static const String publicBaseUrl = String.fromEnvironment(
@@ -23,17 +25,25 @@ abstract final class Env {
   static const String sentryDsn = String.fromEnvironment('SENTRY_DSN');
 
   /// Llave pública VAPID para suscribirse a Web Push.
-  static const String vapidPublicKey = String.fromEnvironment('VAPID_PUBLIC_KEY');
+  static const String vapidPublicKey = String.fromEnvironment(
+    'VAPID_PUBLIC_KEY',
+  );
 
   /// Enlace directo al instalador de Android (APK firmado, p. ej. un asset de
   /// GitHub Releases). Vacío = la web solo ofrece instalar la PWA.
   static const String apkUrl = String.fromEnvironment('APK_URL');
 
   /// `dev`, `staging` o `prod`.
-  static const String appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
+  static const String appEnv = String.fromEnvironment(
+    'APP_ENV',
+    defaultValue: 'dev',
+  );
 
   /// Precisión GPS máxima aceptada para sellar evidencia, en metros.
-  static const int gpsPrecisionMaximaM = int.fromEnvironment('GPS_MAX_ACCURACY_M', defaultValue: 50);
+  static const int gpsPrecisionMaximaM = int.fromEnvironment(
+    'GPS_MAX_ACCURACY_M',
+    defaultValue: 50,
+  );
 
   /// Falla rápido si falta configuración obligatoria.
   ///

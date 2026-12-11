@@ -27,7 +27,8 @@ class GeoSello extends Equatable {
   /// Coordenadas redondeadas a ~1 km para la marca de agua visible.
   ///
   /// La foto puede publicarse; la coordenada exacta no (privacidad por diseño).
-  String get aproximado => '${latitud.toStringAsFixed(2)}, ${longitud.toStringAsFixed(2)}';
+  String get aproximado =>
+      '${latitud.toStringAsFixed(2)}, ${longitud.toStringAsFixed(2)}';
 
   @override
   List<Object?> get props => [latitud, longitud, precisionM, capturadoEn];

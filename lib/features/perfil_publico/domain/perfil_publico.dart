@@ -66,7 +66,8 @@ class PerfilPublico extends Equatable {
   /// Texto de reputación para mostrar al público. Sin reseñas, el promedio
   /// bayesiano vale exactamente el valor previo (4.0): mostrarlo haría creer
   /// al cliente que alguien ya calificó al maestro, así que se dice "Nuevo".
-  String get reputacionVisible => numResenas == 0 ? 'Nuevo' : reputacion.toStringAsFixed(1);
+  String get reputacionVisible =>
+      numResenas == 0 ? 'Nuevo' : reputacion.toStringAsFixed(1);
 
   /// Trabajos confirmados por clientes.
   final int trabajosVerificados;
@@ -94,61 +95,77 @@ class PerfilPublico extends Equatable {
 
   /// Serializa para la caché IndexedDB.
   Map<String, Object?> toJson() => {
-        'slug': slug,
-        'nombre': nombre,
-        'oficio': oficio,
-        'colonia': colonia,
-        'municipio': municipio,
-        'foto_url': fotoUrl,
-        'bio': bio,
-        'reputacion': reputacion,
-        'num_resenas': numResenas,
-        'trabajos_verificados': trabajosVerificados,
-        'num_avales': numAvales,
-        'insignia_avalado': insigniaAvalado,
-        'verificado': verificado,
-        'miembro_desde': miembroDesde.toIso8601String(),
-        'trabajos': [for (final t in trabajos) t.toJson()],
-        'resenas': [for (final r in resenas) r.toJson()],
-        'acepta_whatsapp': aceptaWhatsapp,
-      };
+    'slug': slug,
+    'nombre': nombre,
+    'oficio': oficio,
+    'colonia': colonia,
+    'municipio': municipio,
+    'foto_url': fotoUrl,
+    'bio': bio,
+    'reputacion': reputacion,
+    'num_resenas': numResenas,
+    'trabajos_verificados': trabajosVerificados,
+    'num_avales': numAvales,
+    'insignia_avalado': insigniaAvalado,
+    'verificado': verificado,
+    'miembro_desde': miembroDesde.toIso8601String(),
+    'trabajos': [for (final t in trabajos) t.toJson()],
+    'resenas': [for (final r in resenas) r.toJson()],
+    'acepta_whatsapp': aceptaWhatsapp,
+  };
 
   /// Deserializa desde la caché.
   factory PerfilPublico.fromJson(Map<String, dynamic> j) => PerfilPublico(
-        slug: j['slug'] as String,
-        nombre: j['nombre'] as String,
-        oficio: j['oficio'] as String?,
-        colonia: j['colonia'] as String?,
-        municipio: j['municipio'] as String?,
-        fotoUrl: j['foto_url'] as String?,
-        bio: j['bio'] as String?,
-        reputacion: (j['reputacion'] as num).toDouble(),
-        numResenas: j['num_resenas'] as int,
-        trabajosVerificados: j['trabajos_verificados'] as int,
-        numAvales: j['num_avales'] as int,
-        insigniaAvalado: j['insignia_avalado'] as bool,
-        verificado: j['verificado'] as bool,
-        miembroDesde: DateTime.parse(j['miembro_desde'] as String),
-        trabajos: [
-          for (final t in (j['trabajos'] as List<dynamic>? ?? const []))
-            TrabajoPublico.fromJson(t as Map<String, dynamic>),
-        ],
-        resenas: [
-          for (final r in (j['resenas'] as List<dynamic>? ?? const []))
-            ResenaPublica.fromJson(r as Map<String, dynamic>),
-        ],
-        aceptaWhatsapp: j['acepta_whatsapp'] as bool? ?? false,
-      );
+    slug: j['slug'] as String,
+    nombre: j['nombre'] as String,
+    oficio: j['oficio'] as String?,
+    colonia: j['colonia'] as String?,
+    municipio: j['municipio'] as String?,
+    fotoUrl: j['foto_url'] as String?,
+    bio: j['bio'] as String?,
+    reputacion: (j['reputacion'] as num).toDouble(),
+    numResenas: j['num_resenas'] as int,
+    trabajosVerificados: j['trabajos_verificados'] as int,
+    numAvales: j['num_avales'] as int,
+    insigniaAvalado: j['insignia_avalado'] as bool,
+    verificado: j['verificado'] as bool,
+    miembroDesde: DateTime.parse(j['miembro_desde'] as String),
+    trabajos: [
+      for (final t in (j['trabajos'] as List<dynamic>? ?? const []))
+        TrabajoPublico.fromJson(t as Map<String, dynamic>),
+    ],
+    resenas: [
+      for (final r in (j['resenas'] as List<dynamic>? ?? const []))
+        ResenaPublica.fromJson(r as Map<String, dynamic>),
+    ],
+    aceptaWhatsapp: j['acepta_whatsapp'] as bool? ?? false,
+  );
 
   @override
-  List<Object?> get props =>
-      [slug, nombre, reputacion, numResenas, trabajosVerificados, numAvales, trabajos, resenas, colonia, aceptaWhatsapp];
+  List<Object?> get props => [
+    slug,
+    nombre,
+    reputacion,
+    numResenas,
+    trabajosVerificados,
+    numAvales,
+    trabajos,
+    resenas,
+    colonia,
+    aceptaWhatsapp,
+  ];
 }
 
 /// Trabajo verificado visible al público.
 class TrabajoPublico extends Equatable {
   /// Crea el trabajo.
-  const TrabajoPublico({required this.id, required this.titulo, required this.verificadoEn, this.descripcion, this.fotos = const []});
+  const TrabajoPublico({
+    required this.id,
+    required this.titulo,
+    required this.verificadoEn,
+    this.descripcion,
+    this.fotos = const [],
+  });
 
   /// Id.
   final String id;
@@ -166,17 +183,22 @@ class TrabajoPublico extends Equatable {
   final List<String> fotos;
 
   /// Serializa.
-  Map<String, Object?> toJson() =>
-      {'id': id, 'titulo': titulo, 'descripcion': descripcion, 'verificado_en': verificadoEn.toIso8601String(), 'fotos': fotos};
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'titulo': titulo,
+    'descripcion': descripcion,
+    'verificado_en': verificadoEn.toIso8601String(),
+    'fotos': fotos,
+  };
 
   /// Deserializa.
   factory TrabajoPublico.fromJson(Map<String, dynamic> j) => TrabajoPublico(
-        id: j['id'] as String,
-        titulo: j['titulo'] as String,
-        descripcion: j['descripcion'] as String?,
-        verificadoEn: DateTime.parse(j['verificado_en'] as String),
-        fotos: (j['fotos'] as List<dynamic>? ?? const []).cast<String>(),
-      );
+    id: j['id'] as String,
+    titulo: j['titulo'] as String,
+    descripcion: j['descripcion'] as String?,
+    verificadoEn: DateTime.parse(j['verificado_en'] as String),
+    fotos: (j['fotos'] as List<dynamic>? ?? const []).cast<String>(),
+  );
 
   @override
   List<Object?> get props => [id, titulo, verificadoEn, fotos];
@@ -185,7 +207,12 @@ class TrabajoPublico extends Equatable {
 /// Reseña verificada (autor anónimo).
 class ResenaPublica extends Equatable {
   /// Crea la reseña.
-  const ResenaPublica({required this.id, required this.calificacion, required this.fecha, this.comentario});
+  const ResenaPublica({
+    required this.id,
+    required this.calificacion,
+    required this.fecha,
+    this.comentario,
+  });
 
   /// Id.
   final String id;
@@ -200,16 +227,20 @@ class ResenaPublica extends Equatable {
   final DateTime fecha;
 
   /// Serializa.
-  Map<String, Object?> toJson() =>
-      {'id': id, 'calificacion': calificacion, 'comentario': comentario, 'created_at': fecha.toIso8601String()};
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'calificacion': calificacion,
+    'comentario': comentario,
+    'created_at': fecha.toIso8601String(),
+  };
 
   /// Deserializa (misma forma que `resenas_publicas_view`).
   factory ResenaPublica.fromJson(Map<String, dynamic> j) => ResenaPublica(
-        id: j['id'] as String,
-        calificacion: j['calificacion'] as int,
-        comentario: j['comentario'] as String?,
-        fecha: DateTime.parse(j['created_at'] as String),
-      );
+    id: j['id'] as String,
+    calificacion: j['calificacion'] as int,
+    comentario: j['comentario'] as String?,
+    fecha: DateTime.parse(j['created_at'] as String),
+  );
 
   @override
   List<Object?> get props => [id, calificacion, comentario, fecha];
@@ -253,5 +284,9 @@ abstract interface class PerfilRepository {
   Stream<void> verificacionesEnVivo(String slug);
 
   /// Busca maestros por oficio y colonia (HU-09).
-  Future<List<PerfilPublico>> buscar({String? oficio, String? colonia, int pagina = 0});
+  Future<List<PerfilPublico>> buscar({
+    String? oficio,
+    String? colonia,
+    int pagina = 0,
+  });
 }

@@ -29,12 +29,19 @@ class CuentaRepository {
     final uid = _uid;
     if (uid == null) return _sinSesion();
     try {
-      final fila =
-          await _client.from('contactos_privados').select('telefono_whatsapp').eq('usuario_id', uid).maybeSingle();
+      final fila = await _client
+          .from('contactos_privados')
+          .select('telefono_whatsapp')
+          .eq('usuario_id', uid)
+          .maybeSingle();
       final guardado = fila?['telefono_whatsapp'] as String?;
       if (guardado != null) return Ok(guardado);
       final deAcceso = _client.auth.currentUser?.phone;
-      return Ok((deAcceso == null || deAcceso.isEmpty) ? null : normalizarTelefono('+$deAcceso'));
+      return Ok(
+        (deAcceso == null || deAcceso.isEmpty)
+            ? null
+            : normalizarTelefono('+$deAcceso'),
+      );
     } on Object catch (e) {
       return Err(mapearError(e));
     }
@@ -49,7 +56,10 @@ class CuentaRepository {
       return Err(ValidationFailure(validarTelefono(entrada)!));
     }
     try {
-      await _client.from('contactos_privados').upsert({'usuario_id': uid, 'telefono_whatsapp': e164});
+      await _client.from('contactos_privados').upsert({
+        'usuario_id': uid,
+        'telefono_whatsapp': e164,
+      });
       return Ok(e164);
     } on Object catch (e) {
       return Err(mapearError(e));
@@ -82,8 +92,17 @@ class CuentaRepository {
     if (_uid == null) return _sinSesion();
     try {
       final fila = d.id == null
-          ? await _client.from('direcciones').insert(d.toJson()).select(Direccion.columnas).single()
-          : await _client.from('direcciones').update(d.toJson()).eq('id', d.id!).select(Direccion.columnas).single();
+          ? await _client
+                .from('direcciones')
+                .insert(d.toJson())
+                .select(Direccion.columnas)
+                .single()
+          : await _client
+                .from('direcciones')
+                .update(d.toJson())
+                .eq('id', d.id!)
+                .select(Direccion.columnas)
+                .single();
       return Ok(Direccion.fromJson(fila));
     } on Object catch (e) {
       return Err(mapearError(e));
@@ -105,7 +124,10 @@ class CuentaRepository {
   Future<Result<void>> marcarPredeterminada(String id) async {
     if (_uid == null) return _sinSesion();
     try {
-      await _client.rpc<void>('marcar_direccion_predeterminada', params: {'p_id': id});
+      await _client.rpc<void>(
+        'marcar_direccion_predeterminada',
+        params: {'p_id': id},
+      );
       return const Ok(null);
     } on Object catch (e) {
       return Err(mapearError(e));

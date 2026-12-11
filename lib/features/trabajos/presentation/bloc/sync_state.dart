@@ -48,14 +48,13 @@ final class SyncState extends Equatable {
     int? pendientes,
     ReporteSync? ultimoReporte,
     DateTime? ultimaSync,
-  }) =>
-      SyncState(
-        red: red ?? this.red,
-        fase: fase ?? this.fase,
-        pendientes: pendientes ?? this.pendientes,
-        ultimoReporte: ultimoReporte ?? this.ultimoReporte,
-        ultimaSync: ultimaSync ?? this.ultimaSync,
-      );
+  }) => SyncState(
+    red: red ?? this.red,
+    fase: fase ?? this.fase,
+    pendientes: pendientes ?? this.pendientes,
+    ultimoReporte: ultimoReporte ?? this.ultimoReporte,
+    ultimaSync: ultimaSync ?? this.ultimaSync,
+  );
 
   @override
   List<Object?> get props => [red, fase, pendientes, ultimoReporte, ultimaSync];

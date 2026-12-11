@@ -9,7 +9,11 @@ import '../domain/direccion.dart';
 /// Estado de la lista de direcciones.
 class DireccionesState extends Equatable {
   /// Crea el estado.
-  const DireccionesState({this.cargando = true, this.direcciones = const [], this.error});
+  const DireccionesState({
+    this.cargando = true,
+    this.direcciones = const [],
+    this.error,
+  });
 
   /// Primera carga en curso.
   final bool cargando;
@@ -41,7 +45,11 @@ class DireccionesCubit extends Cubit<DireccionesState> {
     if (isClosed) return;
     emit(switch (r) {
       Ok(:final value) => DireccionesState(cargando: false, direcciones: value),
-      Err(:final failure) => DireccionesState(cargando: false, direcciones: state.direcciones, error: failure),
+      Err(:final failure) => DireccionesState(
+        cargando: false,
+        direcciones: state.direcciones,
+        error: failure,
+      ),
     });
   }
 

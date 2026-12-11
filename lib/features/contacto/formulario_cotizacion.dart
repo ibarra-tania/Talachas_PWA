@@ -11,8 +11,15 @@ import 'contacto_repository.dart';
 /// Abre el formulario de cotización adaptado al dispositivo:
 /// hoja inferior en móvil y diálogo centrado en tableta/escritorio.
 /// Devuelve `true` si se envió.
-Future<bool?> mostrarFormularioCotizacion(BuildContext context, {required String slug, required String nombreMaestro}) {
-  final formulario = FormularioCotizacion(slug: slug, nombreMaestro: nombreMaestro);
+Future<bool?> mostrarFormularioCotizacion(
+  BuildContext context, {
+  required String slug,
+  required String nombreMaestro,
+}) {
+  final formulario = FormularioCotizacion(
+    slug: slug,
+    nombreMaestro: nombreMaestro,
+  );
   if (context.claseTamano == ClaseTamano.compacta) {
     return showModalBottomSheet<bool>(
       context: context,
@@ -27,7 +34,10 @@ Future<bool?> mostrarFormularioCotizacion(BuildContext context, {required String
     builder: (_) => Dialog(
       backgroundColor: context.colores.superficieAlta,
       clipBehavior: Clip.antiAlias,
-      child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: formulario),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: formulario,
+      ),
     ),
   );
 }
@@ -35,7 +45,11 @@ Future<bool?> mostrarFormularioCotizacion(BuildContext context, {required String
 /// Formulario "Pedir cotización" para visitantes sin cuenta.
 class FormularioCotizacion extends StatefulWidget {
   /// Crea el formulario.
-  const FormularioCotizacion({super.key, required this.slug, required this.nombreMaestro});
+  const FormularioCotizacion({
+    super.key,
+    required this.slug,
+    required this.nombreMaestro,
+  });
 
   /// Maestro destinatario.
   final String slug;
@@ -66,7 +80,8 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
     super.dispose();
   }
 
-  String? _errorDe(String codigo) => _invalido?.codigo == codigo ? _invalido!.mensaje : null;
+  String? _errorDe(String codigo) =>
+      _invalido?.codigo == codigo ? _invalido!.mensaje : null;
 
   Future<void> _enviar() async {
     final s = SolicitudCotizacion(
@@ -110,7 +125,10 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text('Pedir cotización', style: Theme.of(context).textTheme.titleLarge),
+                    Text(
+                      'Pedir cotización',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       'Sin crear cuenta. Tus datos solo los verá ${widget.nombreMaestro} y se borran a los 90 días.',
@@ -121,13 +139,19 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                       controller: _nombre,
                       textCapitalization: TextCapitalization.words,
                       autofillHints: const [AutofillHints.name],
-                      decoration: InputDecoration(labelText: 'Tu nombre', errorText: _errorDe('NOMBRE')),
+                      decoration: InputDecoration(
+                        labelText: 'Tu nombre',
+                        errorText: _errorDe('NOMBRE'),
+                      ),
                     ),
                     const SizedBox(height: 12),
                     TextField(
                       controller: _contacto,
                       keyboardType: TextInputType.emailAddress,
-                      autofillHints: const [AutofillHints.telephoneNumber, AutofillHints.email],
+                      autofillHints: const [
+                        AutofillHints.telephoneNumber,
+                        AutofillHints.email,
+                      ],
                       decoration: InputDecoration(
                         labelText: 'Teléfono o correo',
                         helperText: 'Para que el maestro te responda',
@@ -138,7 +162,9 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                     TextField(
                       controller: _colonia,
                       textCapitalization: TextCapitalization.words,
-                      decoration: const InputDecoration(labelText: 'Colonia (opcional)'),
+                      decoration: const InputDecoration(
+                        labelText: 'Colonia (opcional)',
+                      ),
                     ),
                     const SizedBox(height: 12),
                     TextField(
@@ -155,7 +181,11 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                     // Campo trampa: fuera de la vista, del foco y de los lectores de pantalla.
                     Offstage(
                       child: ExcludeSemantics(
-                        child: TextField(controller: _trampa, enableInteractiveSelection: false, canRequestFocus: false),
+                        child: TextField(
+                          controller: _trampa,
+                          enableInteractiveSelection: false,
+                          canRequestFocus: false,
+                        ),
                       ),
                     ),
                     CheckboxListTile(
@@ -171,24 +201,38 @@ class _FormularioCotizacionState extends State<FormularioCotizacion> {
                             onTap: () => context.push('/aviso'),
                             child: Text(
                               'aviso de privacidad',
-                              style: TextStyle(color: context.colores.primario, decoration: TextDecoration.underline),
+                              style: TextStyle(
+                                color: context.colores.primario,
+                                decoration: TextDecoration.underline,
+                              ),
                             ),
                           ),
                         ],
                       ),
                       subtitle: _errorDe('AVISO') == null
                           ? null
-                          : Text(_errorDe('AVISO')!, style: TextStyle(color: context.colores.peligro)),
+                          : Text(
+                              _errorDe('AVISO')!,
+                              style: TextStyle(color: context.colores.peligro),
+                            ),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 4),
-                      Text(_error!, style: TextStyle(color: context.colores.peligro)),
+                      Text(
+                        _error!,
+                        style: TextStyle(color: context.colores.peligro),
+                      ),
                     ],
                     const SizedBox(height: 12),
                     FilledButton.icon(
                       onPressed: _enviando ? null : _enviar,
                       icon: _enviando
-                          ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2.5))
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                              ),
+                            )
                           : const Icon(Icons.send_rounded),
                       label: const Text('Enviar solicitud'),
                     ),
